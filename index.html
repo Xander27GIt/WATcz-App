@@ -169,6 +169,9 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 {
+/* Map key: paste your free CARTO key between the quotes for the clean light/dark map.
+   Leave it empty to use the standard OpenStreetMap map (no key needed). */
+const CARTO_KEY='';
 const API='https://api.transitous.org/api';
 const KORDIS='wss://gis.brno.cz/geoevent/ws/services/Kordis_stream/StreamServer/subscribe?outSR=4326';
 const BRNO={lat:49.1951,lon:16.6068};
@@ -415,7 +418,8 @@ function ensureMap(){
   if(map||!window.L)return;
   map=L.map('map',{zoomControl:false});
   const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light';
-  L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'light_all'}/{z}/{x}/{y}{r}.png`,{maxZoom:19,attribution:'&copy; OpenStreetMap, &copy; CARTO'}).addTo(map);
+  if(CARTO_KEY)L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/${dark?'dark_all':'light_all'}/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(CARTO_KEY)}`,{maxZoom:19,attribution:'&copy; OpenStreetMap contributors, &copy; CARTO'}).addTo(map);
+  else L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
   routeLayer=L.layerGroup().addTo(map);vehLayer=L.layerGroup().addTo(map);
   map.on('zoomend',()=>{const z=map.getZoom();$('#map').style.setProperty('--vs',Math.max(.55,Math.min(1.15,(z-10)/5)))});
 }
