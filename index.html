@@ -79,6 +79,9 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
 .retry{margin-top:10px;border:0;background:var(--red);color:#fff;border-radius:10px;padding:10px 16px;font-weight:700}
 .skel{height:92px;border-radius:16px;background:linear-gradient(90deg,var(--card),var(--line),var(--card));background-size:200% 100%;animation:sh 1.2s infinite;margin-bottom:10px}
 @keyframes sh{to{background-position:-200% 0}}
+.gone{opacity:.55}
+.pager{display:block;width:100%;border:1px dashed var(--line);background:transparent;color:var(--ink);border-radius:14px;min-height:44px;font-weight:600;margin-bottom:10px}
+.pager.sm{border:0;border-top:1px solid var(--line);border-radius:0;margin:0;color:var(--red);min-height:44px}
 .stop{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px}
 .stop .hd{display:flex;justify-content:space-between;gap:8px;font-weight:700;margin-bottom:4px}
 .stop .hd small{color:var(--mute);font-weight:500;white-space:nowrap}
@@ -102,10 +105,14 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
 .step .tm{font-weight:700;text-align:right;white-space:nowrap}
 .step small{display:block;color:var(--mute);font-size:13px}
 .wk{display:inline-block;width:40px;border-top:3px dotted var(--walk);margin-top:10px}
-.vb{transform:scale(var(--vs,1));transform-origin:center;transition:transform .2s}
+.vb{position:relative;width:44px;height:26px;display:flex;align-items:center;justify-content:center;transform:scale(var(--vs,1));transform-origin:center;transition:transform .2s}
+.vb .hd{position:absolute;left:50%;top:50%;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:9px solid #fff;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.8))}
 .vb .ln{box-shadow:0 2px 6px rgba(0,0,0,.35);border:2px solid #fff;font-size:13px;padding:3px 5px}
 .vb.mine .ln{font-size:16px;padding:5px 8px;outline:3px solid #ffb300}
 .vb.dim{opacity:.55}
+.livebtn{display:flex;align-items:center;gap:8px;border:0;background:#fff;color:#111;border-radius:999px;padding:0 16px;min-height:40px;font-weight:700;font-size:15px}
+.vrow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 0;text-align:left;min-height:44px}
+.vrow .mn{font-weight:700;white-space:nowrap}
 .me{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)}
 .leaflet-container{font-family:Barlow,system-ui,sans-serif}
 
@@ -127,6 +134,7 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
 <body>
 <header class="top"><div class="in">
   <div class="brand">WAT<span>cz</span></div>
+  <button class="livebtn" id="liveBtn" aria-label="Live vehicles around you"><span class="pulse"></span>Live</button>
   <button class="icon" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div></header>
 
@@ -171,7 +179,7 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
 {
 /* Map key: paste your free CARTO key between the quotes for the clean light/dark map.
    Leave it empty to use the standard OpenStreetMap map (no key needed). */
-const CARTO_KEY='cb1_5iix_1_716e7100f0068780881e6189';
+const CARTO_KEY='';
 const API='https://api.transitous.org/api';
 const KORDIS='wss://gis.brno.cz/geoevent/ws/services/Kordis_stream/StreamServer/subscribe?outSR=4326';
 const BRNO={lat:49.1951,lon:16.6068};
@@ -183,7 +191,7 @@ let store={};
 try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 store.recents=store.recents||[];store.walk=store.walk||10;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
-const S={here:null,from:null,to:null,when:'now',time:null,groups:[],trip:null};
+const S={here:null,from:null,to:null,when:'now',time:null,groups:[],itins:[],trip:null,open:new Set()};
 const out=$('#out');
 
 /* ---------- helpers ---------- */
@@ -196,7 +204,7 @@ async function getJSON(urls){
 }
 const hm=t=>new Date(t).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'});
 const minsTo=t=>Math.round((new Date(t)-Date.now())/60000);
-function countdown(t){const m=minsTo(t);if(m>59)return hm(t);if(m<=0)return 'Now';return m+' min'}
+function countdown(t){const m=minsTo(t);if(m>59||m<-59)return hm(t);if(m<0)return -m+' min ago';if(m===0)return 'Now';return m+' min'}
 function dist(a,b){const R=6371000,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r;const x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
 const km=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
 const lineOf=l=>String(l.routeShortName||l.displayName||l.tripShortName||'').trim();
@@ -208,6 +216,14 @@ function kind(mode,line){
   if(/RAIL|SUBURBAN|METRO|LONG|HIGHSPEED|NIGHT/.test(mode))return 'train';
   return 'other';
 }
+function vKind(line){
+  const n=+line;
+  if(/^(S|R|Os|Sp|EC|IC|Ex)\d*$/i.test(line)&&!/^\d/.test(line))return 'train';
+  if(n>=1&&n<=12)return 'tram';
+  if(n>=25&&n<=40)return 'trolley';
+  return 'bus';
+}
+const VMODE={tram:'TRAM',trolley:'TROLLEYBUS',bus:'BUS',train:'RAIL'};
 function badge(mode,line){
   const k=kind(mode,line),pre={tram:'Š',trolley:'T',bus:'B'}[k];
   const txt=pre&&/^\d/.test(line)?pre+line:(line||'?');
@@ -329,9 +345,10 @@ $('#whenIn').onchange=()=>{if($('#whenIn').value){S.time=new Date($('#whenIn').v
 
 /* ---------- results ---------- */
 let refreshTimer;
+function auto(){if(!$('#trip').hidden||document.hidden){refreshTimer=setTimeout(auto,60000);return}if(S.to&&S.paged){renderPlan();refreshTimer=setTimeout(auto,60000)}else refresh()}
 function refresh(){
   clearTimeout(refreshTimer);
-  (S.to?plan():nearby()).finally(()=>{refreshTimer=setTimeout(()=>{if($('#trip').hidden&&!document.hidden)refresh()},60000)});
+  (S.to?plan():nearby()).finally(()=>{refreshTimer=setTimeout(auto,60000)});
 }
 const skel=n=>'<div class="skel"></div>'.repeat(n);
 function fail(msg){out.innerHTML=`<h2>&nbsp;</h2><div class="empty"><b>${esc(msg)}</b><br>Check your connection and try again.<br><button class="retry" id="retry">Try again</button></div>`;$('#retry').onclick=refresh}
@@ -343,38 +360,72 @@ async function plan(){
   const walk=store.walk*60;
   const when=S.when==='now'?new Date():new Date(S.time);
   const q=new URLSearchParams({fromPlace:`${from.lat},${from.lon}`,toPlace:`${S.to.lat},${S.to.lon}`,time:when.toISOString(),arriveBy:S.when==='arrive',maxPreTransitTime:walk,maxPostTransitTime:Math.max(walk,600),numItineraries:10,detailedTransfers:true});
+  S.planQ=q.toString();S.paged=false;
   let d;
-  try{d=await getJSON(['v5','v4','v3','v2'].map(v=>`${API}/${v}/plan?${q}`))}catch(e){return fail('Couldn’t get routes.')}
-  const groups=new Map();
-  (d.itineraries||[]).filter(it=>it.legs.some(l=>l.mode!=='WALK')).forEach(it=>{
-    const tl=it.legs.filter(l=>l.mode!=='WALK');
-    const sig=tl.map(l=>lineOf(l)+'@'+l.from.name).join('>');
-    if(groups.has(sig))groups.get(sig).more.push(it);else groups.set(sig,{it,more:[]});
-  });
-  S.groups=[...groups.values()].sort((a,b)=>new Date(a.it.endTime)-new Date(b.it.endTime));
-  const walkOnly=(d.direct||[]).find(it=>it.legs.every(l=>l.mode==='WALK')&&it.duration<=25*60);
-  if(!S.groups.length&&!walkOnly){out.innerHTML=`<h2>Ways to go</h2><div class="empty"><b>No connections found.</b><br>Try a longer walk, or a different time.</div>`;return}
-  const minCh=Math.min(...S.groups.map(g=>g.it.legs.filter(l=>l.mode!=='WALK').length));
-  out.innerHTML='<h2>Ways to go</h2>'+S.groups.map((g,i)=>card(g,i,minCh)).join('')
-    +(walkOnly?`<div class="card" style="cursor:default"><div class="lv"><span class="big">${Math.round(walkOnly.duration/60)}</span><span class="cap">min</span></div><div><div class="via"><b>Walk all the way</b></div><div class="meta">${km(walkOnly.legs.reduce((s,l)=>s+(l.distance||0),0))||''} · no waiting</div></div></div>`:'');
+  try{d=await fetchPlan(S.planQ)}catch(e){return fail('Couldn’t get routes.')}
+  S.itins=d.itineraries||[];S.prevCur=d.previousPageCursor;S.nextCur=d.nextPageCursor;
+  S.walkOnly=(d.direct||[]).find(it=>it.legs.every(l=>l.mode==='WALK')&&it.duration<=25*60);
+  renderPlan();
 }
-function card(g,i,minCh){
-  const it=g.it,tl=it.legs.filter(l=>l.mode!=='WALK'),f=tl[0];
+const fetchPlan=q=>getJSON(['v5','v4','v3','v2'].map(v=>`${API}/${v}/plan?${q}`));
+async function pagePlan(dir,btn){
+  const c=dir<0?S.prevCur:S.nextCur;if(!c)return;
+  btn.textContent='Loading…';btn.disabled=true;S.paged=true;
+  const q=new URLSearchParams(S.planQ);q.set('pageCursor',c);
+  try{
+    const d=await fetchPlan(q.toString()),its=d.itineraries||[];
+    if(dir<0){S.itins=its.concat(S.itins);S.prevCur=d.previousPageCursor}else{S.itins=S.itins.concat(its);S.nextCur=d.nextPageCursor}
+    renderPlan();
+  }catch(e){btn.textContent='Couldn’t load, tap to retry';btn.disabled=false}
+}
+const legsT=it=>it.legs.filter(l=>l.mode!=='WALK');
+function renderPlan(){
+  const groups=new Map(),seen=new Set();
+  S.itins.filter(it=>it.legs.some(l=>l.mode!=='WALK'))
+    .sort((a,b)=>new Date(legsT(a)[0].startTime)-new Date(legsT(b)[0].startTime))
+    .forEach(it=>{
+      const sig=legsT(it).map(l=>lineOf(l)+'@'+l.from.name).join('>');
+      const k=sig+legsT(it)[0].startTime;if(seen.has(k))return;seen.add(k);
+      if(!groups.has(sig))groups.set(sig,[]);groups.get(sig).push(it);
+    });
+  S.groups=[...groups.values()].map(items=>{
+    let mi=items.findIndex(it=>minsTo(it.startTime)>=0);if(mi<0)mi=items.length-1;
+    return {it:items[mi],past:items.slice(0,mi),more:items.slice(mi+1)};
+  }).sort((a,b)=>new Date(a.it.startTime)-new Date(b.it.startTime));
+  if(!S.groups.length&&!S.walkOnly){out.innerHTML=`<h2>Ways to go</h2><div class="empty"><b>No connections found.</b><br>Try a longer walk, or a different time.</div>`;return}
+  const up=S.groups.filter(g=>minsTo(g.it.startTime)>=0);
+  const fastest=up.reduce((b,g)=>!b||new Date(g.it.endTime)<new Date(b.it.endTime)?g:b,null);
+  const minCh=Math.min(...up.map(g=>legsT(g.it).length));
+  const fewest=fastest&&legsT(fastest.it).length>minCh?up.find(g=>legsT(g.it).length===minCh):null;
+  out.innerHTML='<h2>Ways to go</h2>'
+    +(S.prevCur?'<button class="pager" id="earlier">Earlier departures</button>':'')
+    +S.groups.map((g,i)=>card(g,i,g===fastest?'Fastest':g===fewest?'Fewest changes':'')).join('')
+    +(S.nextCur?'<button class="pager" id="later">Later departures</button>':'')
+    +(S.walkOnly?`<div class="card" style="cursor:default"><div class="lv"><span class="big">${Math.round(S.walkOnly.duration/60)}</span><span class="cap">min</span></div><div><div class="via"><b>Walk all the way</b></div><div class="meta">${km(S.walkOnly.legs.reduce((s,l)=>s+(l.distance||0),0))} · no waiting</div></div></div>`:'');
+  const e=$('#earlier'),l=$('#later');
+  if(e)e.onclick=()=>pagePlan(-1,e);
+  if(l)l.onclick=()=>pagePlan(1,l);
+}
+function card(g,i,tag){
+  const it=g.it,tl=legsT(it),f=tl[0];
   const w1=it.legs[0].mode==='WALK'?Math.round(it.legs[0].duration/60):0;
-  const ch=tl.length-1;
-  const tag=i===0?'Fastest':(tl.length===minCh&&ch<S.groups[0].it.legs.filter(l=>l.mode!=='WALK').length-1?'Fewest changes':'');
-  const more=g.more.slice(0,3).map(x=>hm(x.legs.find(l=>l.mode!=='WALK').startTime));
-  return `<button class="card" data-g="${i}">
-    <div class="lv"><span class="big" data-t="${esc(it.startTime)}">${countdown(it.startTime)}</span><span class="cap">leave</span></div>
+  const ch=tl.length-1,gone=minsTo(it.startTime)<0;
+  const more=g.more.slice(0,3).map(x=>hm(legsT(x)[0].startTime));
+  const last=g.past.at(-1);
+  return `<button class="card${gone?' gone':''}" data-g="${i}">
+    <div class="lv"><span class="big" data-t="${esc(it.startTime)}">${countdown(it.startTime)}</span><span class="cap">${gone?'left':'leave'}</span></div>
     <div><div class="chain">${tl.map(l=>badge(l.mode,lineOf(l))).join('<i class="arr"></i>')}</div>
       <div class="via">${w1?`Walk ${w1} min to `:'From '}<b>${esc(f.from.name)}</b>${f.from.track?' · stand '+esc(f.from.track):''}</div>
       <div class="meta">${hm(f.startTime)}${delayTag(f)} · arrive <b>${hm(it.endTime)}</b> · ${Math.round(it.duration/60)} min${ch?` · ${ch} change${ch>1?'s':''}`:''}</div>
+      ${last?`<div class="more">Last one left at ${hm(legsT(last)[0].startTime)} (<span data-t="${esc(legsT(last)[0].startTime)}">${countdown(legsT(last)[0].startTime)}</span>)</div>`:''}
       ${more.length?`<div class="more">Same way also at ${more.join(', ')}</div>`:''}
     </div>${tag?`<span class="tag">${tag}</span>`:''}</button>`;
 }
 out.addEventListener('click',e=>{
   const c=e.target.closest('.card[data-g]');
   if(c){const it=S.groups[+c.dataset.g].it;return openTrip(it.legs,`To ${S.to.label||S.to.name}`)}
+  const o=e.target.closest('[data-open]');
+  if(o){const n=o.dataset.open;S.open.has(n)?S.open.delete(n):S.open.add(n);o.textContent='Loading…';return nearby()}
   const d=e.target.closest('.dep');
   if(d){const x=S.deps[+d.dataset.d];openTrip([x],`${x.stopName}`)}
 });
@@ -391,20 +442,24 @@ async function nearby(){
   (stops||[]).forEach(s=>{const d=dist(h,s);if(d>r)return;const g=by.get(s.name)||{name:s.name,d:1e9,ids:[]};g.ids.push(s.stopId);if(d<g.d){g.d=d;g.lat=s.lat;g.lon=s.lon}by.set(s.name,g)});
   const near=[...by.values()].sort((a,b)=>a.d-b.d).slice(0,5);
   if(!near.length){out.innerHTML=`<h2>Leaving near you</h2><div class="empty"><b>No stops within a ${store.walk}-minute walk.</b><br>Try 15 min.</div>`;return}
-  const now=new Date().toISOString();
+  const base=S.when==='now'?Date.now():S.time;
+  const from=new Date(base-30*60000).toISOString();
   S.deps=[];
   const blocks=await Promise.all(near.map(async g=>{
-    const lists=await Promise.all(g.ids.slice(0,4).map(id=>getJSON(['v5','v4','v1'].map(v=>`${API}/${v}/stoptimes?stopId=${encodeURIComponent(id)}&n=6&time=${now}`)).then(x=>x.stopTimes||[]).catch(()=>[])));
+    const open=S.open.has(g.name),n=open?30:14;
+    const lists=await Promise.all(g.ids.slice(0,4).map(id=>getJSON(['v5','v4','v1'].map(v=>`${API}/${v}/stoptimes?stopId=${encodeURIComponent(id)}&n=${n}&time=${from}`)).then(x=>x.stopTimes||[]).catch(()=>[])));
     const seen=new Set();
-    const rows=lists.flat().map(st=>({mode:st.mode,routeShortName:st.routeShortName||st.displayName,headsign:st.headsign,realTime:st.realTime,startTime:st.place.departure,scheduledStartTime:st.place.scheduledDeparture,from:{name:g.name,lat:st.place.lat??g.lat,lon:st.place.lon??g.lon,track:st.place.track},stopName:g.name}))
-      .filter(x=>x.startTime&&minsTo(x.startTime)>=-1)
+    const all=lists.flat().map(st=>({mode:st.mode,routeShortName:st.routeShortName||st.displayName,headsign:st.headsign,realTime:st.realTime,startTime:st.place.departure,scheduledStartTime:st.place.scheduledDeparture,from:{name:g.name,lat:st.place.lat??g.lat,lon:st.place.lon??g.lon,track:st.place.track},stopName:g.name}))
+      .filter(x=>x.startTime)
       .sort((a,b)=>new Date(a.startTime)-new Date(b.startTime))
-      .filter(x=>{const k=lineOf(x)+x.headsign+x.startTime;if(seen.has(k))return false;seen.add(k);return true})
-      .slice(0,5);
-    return {g,rows};
+      .filter(x=>{const k=lineOf(x)+x.headsign+x.startTime;if(seen.has(k))return false;seen.add(k);return true});
+    const past=all.filter(x=>new Date(x.startTime)<base).slice(open?-4:-1);
+    const fut=all.filter(x=>new Date(x.startTime)>=base);
+    return {g,past,fut:fut.slice(0,open?20:5),hasMore:!open&&fut.length>5};
   }));
-  out.innerHTML='<h2>Leaving near you</h2>'+blocks.filter(b=>b.rows.length).map(({g,rows})=>`<div class="stop"><div class="hd"><span>${esc(g.name)}</span><small>${Math.max(1,Math.round(g.d/80))} min walk</small></div>${rows.map(x=>{S.deps.push(x);return `<button class="dep" data-d="${S.deps.length-1}"><span>${badge(x.mode,lineOf(x))}</span><span class="hs">${esc(x.headsign||'')}</span><span class="mn" data-t="${esc(x.startTime)}">${countdown(x.startTime)}</span></button>`}).join('')}</div>`).join('')
-    ||'<div class="empty">No departures in the next while.</div>';
+  const row=(x,gone)=>{S.deps.push(x);return `<button class="dep${gone?' gone':''}" data-d="${S.deps.length-1}"><span>${badge(x.mode,lineOf(x))}</span><span class="hs">${esc(x.headsign||'')}</span><span class="mn" data-t="${esc(x.startTime)}">${countdown(x.startTime)}</span></button>`};
+  out.innerHTML=`<h2>${S.when==='now'?'Leaving near you':'Near you from '+hm(base)}</h2>`+blocks.filter(b=>b.past.length||b.fut.length).map(({g,past,fut,hasMore})=>`<div class="stop"><div class="hd"><span>${esc(g.name)}</span><small>${Math.max(1,Math.round(g.d/80))} min walk</small></div>${past.map(x=>row(x,true)).join('')}${fut.map(x=>row(x,false)).join('')}<button class="pager sm" data-open="${esc(g.name)}">${S.open.has(g.name)?'Show less':'Show more (earlier and later)'}</button></div>`).join('')
+    ||'<div class="empty">No departures around this time.</div>';
 }
 
 /* tick countdowns */
@@ -445,7 +500,71 @@ function openTrip(legs,title){
   if(pts.length>1)map.fitBounds(pts,{padding:[30,30]});else map.setView(pts[0],15);
   renderSteps();connectLive();paintLive();
 }
-function closeTrip(){$('#trip').hidden=true;S.trip=null;if(ws)ws.close();refresh()}
+function openRadar(){
+  const c=S.from||S.here;
+  S.trip={radar:true,legs:[],center:c||BRNO,r:store.walk*80};
+  $('#tripT').textContent='Live around you';$('#trip').hidden=false;
+  history.pushState({trip:1},'');
+  ensureMap();
+  $('#steps').innerHTML='';
+  if(!map){$('#live').innerHTML='<div class="l1">Map couldn\u2019t load.</div>';return}
+  setTimeout(()=>map.invalidateSize(),50);
+  routeLayer.clearLayers();vehLayer.clearLayers();VM.clear();
+  const cc=[S.trip.center.lat,S.trip.center.lon];
+  const circle=L.circle(cc,{radius:S.trip.r,color:'#d6001c',weight:2,fillColor:'#d6001c',fillOpacity:.06,dashArray:'6 6'}).addTo(routeLayer);
+  if(S.here)meMarker=L.marker([S.here.lat,S.here.lon],{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18]})}).addTo(routeLayer);
+  map.fitBounds(circle.getBounds(),{padding:[20,20]});
+  connectLive();paintLive();
+}
+$('#liveBtn').onclick=openRadar;
+/* direction of travel, degrees clockwise from north */
+function heading(v){
+  if(v.prev&&dist(v.prev,v)>8){
+    const r=Math.PI/180,dy=v.lat-v.prev.lat,dx=(v.lon-v.prev.lon)*Math.cos(v.lat*r);
+    return (Math.atan2(dx,dy)/r+360)%360;
+  }
+  return v.bearing;
+}
+/* badge sits on the right-hand side of its direction of travel, with an arrow pointing the way it's going */
+function vIcon(v,html){
+  const h=heading(v),W=44,H=26,OFF=15;
+  let ax=W/2,ay=H/2;
+  if(h!=null){
+    const r=h*Math.PI/180;
+    ax-=Math.cos(r)*OFF;ay-=Math.sin(r)*OFF;
+    html=html.replace('</div>',`<i class="hd" style="transform:translate(-50%,-50%) rotate(${h.toFixed(0)}deg) translateY(-19px)"></i></div>`);
+  }
+  return L.divIcon({className:'',html,iconSize:[W,H],iconAnchor:[ax,ay]});
+}
+function paintRadar(){
+  const t=S.trip,c=t.center,list=[];
+  for(const v of V.values()){
+    if(Date.now()-v.t>180000||!v.line)continue;
+    const d=dist(v,c);if(d>t.r)continue;
+    list.push({v,d});
+  }
+  list.sort((a,b)=>a.d-b.d);
+  const keep=new Set();
+  if(map)list.forEach(({v})=>{
+    keep.add(v.id);
+    const html=`<div class="vb">${badge(VMODE[vKind(v.line)],v.line)}</div>`;
+    let mk=VM.get(v.id);
+    if(!mk){mk=L.marker([v.lat,v.lon],{icon:vIcon(v,html)}).addTo(vehLayer);VM.set(v.id,mk)}
+    else{mk.setLatLng([v.lat,v.lon]);mk.setIcon(vIcon(v,html))}
+  });
+  for(const [id,mk] of VM)if(!keep.has(id)){vehLayer.removeLayer(mk);VM.delete(id)}
+  const where=S.from?'around '+esc(S.from.label||S.from.name):'around you';
+  const n=list.length;
+  $('#live').innerHTML=`<div class="l1"><span class="pulse${S.liveOff?' off':''}"></span><span>${S.liveOff?'Connecting to live vehicles…':`<b>${n}</b> vehicle${n===1?'':'s'} moving ${where}`}</span></div><div class="l2">Within a ${store.walk}-minute walk (${km(t.r)}). Change it with \u201cWalk up to\u201d.${S.here||S.from?'':' Location is off, showing Brno centre.'}</div>`;
+  t.list=list;
+  $('#steps').innerHTML=list.map(({v,d},i)=>`<button class="vrow" data-v="${i}"><span>${badge(VMODE[vKind(v.line)],v.line)}</span><span>${km(d)} away${v.delay>0?` · <em class="late">+${v.delay} min late</em>`:v.delay===0?' · <em class="ok">on time</em>':''}</span><span class="mn">Show</span></button>`).join('')
+    ||(S.liveOff?'':'<div class="empty" style="margin-top:12px">Nothing moving inside the circle right now. Try a longer walk.</div>');
+}
+$('#steps').addEventListener('click',e=>{
+  const b=e.target.closest('.vrow');if(!b||!S.trip?.list||!map)return;
+  const x=S.trip.list[+b.dataset.v];if(x)map.setView([x.v.lat,x.v.lon],17);
+});
+function closeTrip(){$('#trip').hidden=true;S.trip=null;if(ws)ws.close();if(S.to&&S.paged)renderPlan();else refresh()}
 $('#back').onclick=()=>history.back();
 window.addEventListener('popstate',()=>{if(!$('#trip').hidden)closeTrip()});
 
@@ -476,10 +595,12 @@ function ingest(f){
   if(!isFinite(lat)||!isFinite(lon)||a.isinactive===true||a.isinactive==='true')return;
   const id=a.id??a.vehicleid??a.globalid;if(id==null)return;
   const old=V.get(id);
-  V.set(id,{id,line:String(a.linename??a.lineid??'').trim(),lat,lon,delay:+a.delay||0,prev:old&&(old.lat!==lat||old.lon!==lon)?{lat:old.lat,lon:old.lon}:old?.prev,t:Date.now()});
+  const br=a.bearing??a.course??a.heading;
+  V.set(id,{id,line:String(a.linename??a.lineid??'').trim(),lat,lon,bearing:br!=null&&br!==''&&isFinite(+br)?+br:null,delay:+a.delay||0,prev:old&&(old.lat!==lat||old.lon!==lon)?{lat:old.lat,lon:old.lon}:old?.prev,t:Date.now()});
 }
 function paintLive(){
   if(!S.trip)return;
+  if(S.trip.radar)return paintRadar();
   const tl=S.trip.legs.filter(l=>l.mode!=='WALK');
   const next=tl.find(l=>minsTo(l.endTime||l.startTime)>=0)||tl[0];
   if(!next){$('#live').innerHTML='<div class="l1">Walking route</div>';return}
@@ -502,8 +623,8 @@ function paintLive(){
       const mine=best&&best.v.id===v.id,mode=(tl.find(l=>lineOf(l)===v.line)||next).mode;
       const html=`<div class="vb ${mine?'mine':'dim'}">${badge(mode,v.line)}</div>`;
       let mk=VM.get(v.id);
-      if(!mk){mk=L.marker([v.lat,v.lon],{icon:L.divIcon({className:'',html,iconSize:[40,24]}),zIndexOffset:mine?1000:0}).addTo(vehLayer);VM.set(v.id,mk)}
-      else{mk.setLatLng([v.lat,v.lon]);mk.setIcon(L.divIcon({className:'',html,iconSize:[40,24]}));mk.setZIndexOffset(mine?1000:0)}
+      if(!mk){mk=L.marker([v.lat,v.lon],{icon:vIcon(v,html),zIndexOffset:mine?1000:0}).addTo(vehLayer);VM.set(v.id,mk)}
+      else{mk.setLatLng([v.lat,v.lon]);mk.setIcon(vIcon(v,html));mk.setZIndexOffset(mine?1000:0)}
     }
     for(const [id,mk] of VM)if(!keep.has(id)){vehLayer.removeLayer(mk);VM.delete(id)}
   }
