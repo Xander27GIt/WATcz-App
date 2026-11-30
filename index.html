@@ -125,9 +125,23 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
 #sheet .field input::placeholder{color:var(--mute)}
 #sheet .cur{font-size:13px;color:var(--mute);margin-top:4px}
 .row{display:flex;gap:8px;margin-top:18px}
+.frow{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:4px 4px 4px 12px;margin-bottom:6px}
+.frow input{flex:1;border:0;background:transparent;font-weight:700;font-size:16px;min-height:40px;padding:0}
+.frow small{color:var(--mute);font-size:13px;max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frow button{border:0;background:transparent;width:40px;height:40px;border-radius:10px;font-size:20px;color:var(--mute)}
+#sheet .field+.field{margin-top:8px}
 .btn{flex:1;border:0;border-radius:12px;min-height:48px;font-weight:700;background:var(--card)}
 .btn.pri{background:var(--red);color:#fff}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
+#dlg{position:fixed;inset:0;z-index:2500;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+#dlg[hidden]{display:none}
+#dlg .pane{background:var(--bg);border-radius:20px;padding:20px;width:100%;max-width:420px}
+#dlg h3{margin:0 0 10px;font-size:20px}
+#dlg ul{margin:0;padding-left:18px;color:var(--mute)}
+#dlg li b{color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3000;background:#111;color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:90vw}
+#toast[hidden]{display:none}
+.frow .sh{font-size:0}.frow .sh svg{width:20px;height:20px}
 @media (prefers-reduced-motion:reduce){.pulse,.skel{animation:none}.vb{transition:none}}
 </style>
 </head>
@@ -156,7 +170,7 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
 </main>
 
 <section id="trip" hidden>
-  <div class="bar"><button class="icon" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button><div class="t" id="tripT"></div></div>
+  <div class="bar"><button class="icon" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button><div class="t" id="tripT"></div><button class="icon" id="shareTrip" aria-label="Share this trip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div>
   <div id="map"></div>
   <div class="live" id="live"></div>
   <div class="steps" id="steps"></div>
@@ -170,16 +184,24 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
   <label for="workIn">Work</label>
   <div class="field"><input id="workIn" placeholder="Search a stop or address" autocomplete="off"><ul class="suggest" id="workList" hidden></ul></div>
   <div class="cur" id="workCur"></div>
+  <label>Other favourites</label>
+  <div id="favRows"></div>
+  <div class="field"><input id="favName" placeholder="Name it, e.g. Gym or Mum's" autocomplete="off" maxlength="24" aria-label="Favourite name"></div>
+  <div class="field"><input id="favIn" placeholder="Then search the stop or address" autocomplete="off" aria-label="Favourite place"><ul class="suggest" id="favList" hidden></ul></div>
+  <div class="cur">Typing a favourite's name in Start or Where to? finds it first.</div>
+  <div class="row"><button class="btn" id="shareFavs">Share all favourites</button></div>
   <div class="row"><button class="btn" id="clrRec">Clear recent trips</button><button class="btn pri" id="done">Done</button></div>
   <p class="note">Routes and stops: Transitous (open data for IDS JMK, DPMB and ČD). Live vehicles: KORDIS JMK. Everything you save stays on this phone.</p>
 </div></div>
 
+<div id="dlg" hidden><div class="pane"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="row"><button class="btn" id="dlgNo">Cancel</button><button class="btn pri" id="dlgYes">Add</button></div></div></div>
+<div id="toast" role="status" hidden></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 {
 /* Map key: paste your free CARTO key between the quotes for the clean light/dark map.
    Leave it empty to use the standard OpenStreetMap map (no key needed). */
-const CARTO_KEY='';
+const CARTO_KEY='cb1_5iix_1_716e7100f0068780881e6189';
 const API='https://api.transitous.org/api';
 const KORDIS='wss://gis.brno.cz/geoevent/ws/services/Kordis_stream/StreamServer/subscribe?outSR=4326';
 const BRNO={lat:49.1951,lon:16.6068};
@@ -189,7 +211,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const KEY='watcz.v3';
 let store={};
 try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-store.recents=store.recents||[];store.walk=store.walk||10;
+store.recents=store.recents||[];store.favs=store.favs||[];store.walk=store.walk||10;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
 const S={here:null,from:null,to:null,when:'now',time:null,groups:[],itins:[],trip:null,open:new Set()};
 const out=$('#out');
@@ -224,11 +246,11 @@ function vKind(line){
   return 'bus';
 }
 const VMODE={tram:'TRAM',trolley:'TROLLEYBUS',bus:'BUS',train:'RAIL'};
-function badge(mode,line){
+function lineText(mode,line){
   const k=kind(mode,line),pre={tram:'Š',trolley:'T',bus:'B'}[k];
-  const txt=pre&&/^\d/.test(line)?pre+line:(line||'?');
-  return `<b class="ln ${k}">${esc(txt)}</b>`;
+  return pre&&/^\d/.test(line)?pre+line:(line||'?');
 }
+function badge(mode,line){return `<b class="ln ${kind(mode,line)}">${esc(lineText(mode,line))}</b>`}
 function delayTag(l){
   if(!l.realTime||!l.scheduledStartTime)return '';
   const d=Math.round((new Date(l.startTime)-new Date(l.scheduledStartTime))/60000);
@@ -254,11 +276,16 @@ function startLocation(){
 }
 
 /* ---------- autocomplete ---------- */
+function recentsOnly(){
+  const saved=new Set([store.home?.name,store.work?.name,...store.favs.map(x=>x.name)]);
+  return store.recents.filter(r=>!saved.has(r.name));
+}
 function favs(){
   const f=[];
   if(store.home)f.push({...store.home,label:'Home'});
   if(store.work)f.push({...store.work,label:'Work'});
-  store.recents.forEach(r=>f.push({...r}));
+  store.favs.forEach(x=>f.push({...x}));
+  recentsOnly().forEach(r=>f.push({...r}));
   return f;
 }
 function autocomplete(input,list,onPick,withFavs=true){
@@ -314,15 +341,16 @@ function chips(){
   const c=[];
   c.push(store.home?`<button class="chip" data-k="home">Home</button>`:`<button class="chip ghost" data-k="set">+ Set Home</button>`);
   if(store.work)c.push(`<button class="chip" data-k="work">Work</button>`);
-  store.recents.filter(r=>r.name!==store.home?.name&&r.name!==store.work?.name).slice(0,4).forEach((r,i)=>c.push(`<button class="chip" data-r="${i}">${esc(r.name)}</button>`));
+  store.favs.forEach((x,i)=>c.push(`<button class="chip" data-f="${i}">${esc(x.label)}</button>`));
+  recentsOnly().slice(0,4).forEach((r,i)=>c.push(`<button class="chip ghost" data-r="${i}">${esc(r.name)}</button>`));
   $('#chips').innerHTML=c.join('');
 }
 $('#chips').onclick=e=>{
   const b=e.target.closest('.chip');if(!b)return;
   if(b.dataset.k==='set')return openSheet();
   if(b.dataset.k)return setTo({...store[b.dataset.k],label:b.dataset.k==='home'?'Home':'Work'});
-  const rs=store.recents.filter(r=>r.name!==store.home?.name&&r.name!==store.work?.name);
-  setTo({...rs[+b.dataset.r]});
+  if(b.dataset.f)return setTo({...store.favs[+b.dataset.f]});
+  setTo({...recentsOnly()[+b.dataset.r]});
 };
 
 function paintWalk(){for(const b of $('#walkSeg').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.m===store.walk)}
@@ -478,8 +506,9 @@ function ensureMap(){
   routeLayer=L.layerGroup().addTo(map);vehLayer=L.layerGroup().addTo(map);
   map.on('zoomend',()=>{const z=map.getZoom();$('#map').style.setProperty('--vs',Math.max(.55,Math.min(1.15,(z-10)/5)))});
 }
-function openTrip(legs,title){
-  S.trip={legs,approach:new Map()};
+function openTrip(legs,title,follow){
+  S.trip={legs,follow,shared:!!follow||follow===null};
+  $('#shareTrip').hidden=!!S.trip.shared;
   $('#tripT').textContent=title;$('#trip').hidden=false;
   history.pushState({trip:1},'');
   ensureMap();
@@ -503,7 +532,7 @@ function openTrip(legs,title){
 function openRadar(){
   const c=S.from||S.here;
   S.trip={radar:true,legs:[],center:c||BRNO,r:store.walk*80};
-  $('#tripT').textContent='Live around you';$('#trip').hidden=false;
+  $('#tripT').textContent='Live around you';$('#shareTrip').hidden=true;$('#trip').hidden=false;
   history.pushState({trip:1},'');
   ensureMap();
   $('#steps').innerHTML='';
@@ -607,7 +636,14 @@ function paintLive(){
   const lines=new Set(tl.map(lineOf)),line=lineOf(next),board=next.from;
   const isTrain=kind(next.mode,line)==='train';
   let best=null;
-  if(map)for(const v of V.values()){
+  const fresh=v=>v&&Date.now()-v.t<180000;
+  const fid=S.trip.follow||(minsTo(next.startTime)<=0?S.trip.mine:null);
+  let target=null;
+  if(fresh(V.get(fid))){
+    const v=V.get(fid),leg=tl.find(l=>lineOf(l)===v.line)||next;
+    target=leg.to||leg.from;best={v,d:dist(v,target)};
+  }
+  if(map&&!best)for(const v of V.values()){
     if(!lines.has(v.line)||Date.now()-v.t>180000)continue;
     if(v.line===line){
       const d=dist(v,board),dp=v.prev?dist(v.prev,board):null;
@@ -631,19 +667,109 @@ function paintLive(){
   const dep=minsTo(next.startTime);
   const l2=`${dep>0?`Departs in ${dep} min`:dep===0?'Departing now':'On board'} · ${hm(next.startTime)}${delayTag(next)} from ${esc(board.name)}`;
   let l1;
-  if(best)l1=`<span class="pulse"></span><span>${badge(next.mode,line)} is <b>${km(best.d)}</b> from ${esc(board.name)}${best.v.delay>0?` <em class="late">+${best.v.delay} min late</em>`:''}</span>`;
+  if(best&&!target)S.trip.mine=best.v.id;
+  if(best&&target)l1=`<span class="pulse"></span><span>${S.trip.shared?'Their ':'Your '}${badge(next.mode,best.v.line)} is <b>${km(best.d)}</b> from ${esc(target.name)}${best.v.delay>0?` <em class="late">+${best.v.delay} min late</em>`:''}</span>`;
+  else if(best)l1=`<span class="pulse"></span><span>${badge(next.mode,line)} is <b>${km(best.d)}</b> from ${esc(board.name)}${best.v.delay>0?` <em class="late">+${best.v.delay} min late</em>`:''}</span>`;
   else if(isTrain)l1=`<span class="pulse off"></span><span>Live position isn’t available for trains yet</span>`;
   else if(S.liveOff)l1=`<span class="pulse off"></span><span>Connecting to live vehicles…</span>`;
   else l1=`<span class="pulse"></span><span>Looking for ${badge(next.mode,line)} on its way to you…</span>`;
   $('#live').innerHTML=`<div class="l1">${l1}</div><div class="l2">${l2}</div>`;
 }
 
+/* ---------- sharing ---------- */
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+const base=()=>location.origin+location.pathname;
+const link=(k,o)=>`${base()}#${k}=${b64e(o)}`;
+const r5=n=>Math.round(n*1e5)/1e5;
+const packFav=x=>[x.label,x.name,r5(x.lat),r5(x.lon)];
+const P=p=>p?[p.name,r5(p.lat),r5(p.lon),p.track||'']:null;
+const UP=a=>a?{name:a[0],lat:a[1],lon:a[2],track:a[3]||undefined}:undefined;
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
+async function shareOut(title,text,url){
+  if(navigator.share){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(text+' '+url);toast('Link copied. Paste it into a message.')}
+  catch(e){toast('Couldn\u2019t share from this browser.')}
+}
+$('#shareFavs').onclick=()=>{
+  const all=[];
+  if(store.home)all.push(packFav({...store.home,label:'Home'}));
+  if(store.work)all.push(packFav({...store.work,label:'Work'}));
+  store.favs.forEach(x=>all.push(packFav(x)));
+  if(!all.length)return toast('No favourites to share yet.');
+  shareOut('WATcz favourites',`My ${all.length} WATcz favourite${all.length>1?'s':''}. Tap to add them:`,link('f',all));
+};
+function tripText(legs){
+  const tl=legs.filter(l=>l.mode!=='WALK');if(!tl.length)return 'My route:';
+  const f=tl[0],last=legs.at(-1),chain=tl.map(l=>lineText(l.mode,lineOf(l))).join(' → ');
+  return last.to?`I\u2019m taking ${chain}: leaving ${f.from.name} at ${hm(f.startTime)}, arriving ${last.to.name} at ${hm(last.endTime)}. Follow my tram live:`
+    :`I\u2019m catching ${chain} from ${f.from.name} at ${hm(f.startTime)}. Follow it live:`;
+}
+$('#shareTrip').onclick=()=>{
+  const t=S.trip;if(!t||t.radar)return;
+  const o={l:t.legs.map(l=>({m:l.mode,r:lineOf(l),h:l.headsign||'',f:P(l.from),t:P(l.to),s:l.startTime,e:l.endTime||'',c:l.scheduledStartTime||'',rt:l.realTime?1:0,di:Math.round(l.distance||0)})),v:t.mine??null};
+  shareOut('My trip',tripText(t.legs),link('t',o));
+};
+function ask(title,body,yes,onYes){
+  $('#dlgT').textContent=title;$('#dlgB').innerHTML=body;$('#dlgYes').textContent=yes;$('#dlg').hidden=false;
+  $('#dlgYes').onclick=()=>{$('#dlg').hidden=true;onYes()};
+  $('#dlgNo').onclick=()=>{$('#dlg').hidden=true};
+}
+function readLink(){
+  const h=location.hash.slice(1);if(!/^[ft]=/.test(h))return;
+  history.replaceState(null,'',base());
+  let o;try{o=b64d(h.slice(2))}catch(e){return toast('That link looks broken.')}
+  if(h[0]==='f'&&Array.isArray(o)){
+    const items=o.filter(a=>Array.isArray(a)&&a.length>=4&&isFinite(a[2])&&isFinite(a[3])).map(a=>({label:String(a[0]).slice(0,24),name:String(a[1]),lat:+a[2],lon:+a[3]}));
+    if(!items.length)return;
+    ask(items.length>1?`Add ${items.length} favourites?`:'Add this favourite?',`<ul>${items.map(x=>`<li><b>${esc(x.label)}</b> · ${esc(x.name)}</li>`).join('')}</ul>`,'Add',()=>{
+      items.forEach(x=>{
+        const p={name:x.name,sub:'',lat:x.lat,lon:x.lon};
+        if(x.label==='Home'&&!store.home)store.home=p;
+        else if(x.label==='Work'&&!store.work)store.work=p;
+        else{
+          let label=x.label;
+          if(label==='Home'||label==='Work'||store.favs.some(f=>f.label===label))label+=' (shared)';
+          store.favs.push({label,...p});
+        }
+      });
+      save();chips();toast(items.length>1?'Favourites added':'Favourite added');
+    });
+  }
+  if(h[0]==='t'&&o&&Array.isArray(o.l)){
+    const legs=o.l.map(x=>({mode:String(x.m||''),routeShortName:String(x.r||''),headsign:String(x.h||''),from:UP(x.f),to:UP(x.t),startTime:x.s,endTime:x.e||undefined,scheduledStartTime:x.c||undefined,realTime:!!x.rt,distance:+x.di||0,duration:x.e&&x.s?(new Date(x.e)-new Date(x.s))/1000:0}))
+      .filter(l=>l.from&&isFinite(l.from.lat)&&l.startTime);
+    if(!legs.length)return;
+    const last=legs.at(-1);
+    openTrip(legs,`Shared trip${last.to?' to '+last.to.name:''}`,o.v??null);
+    if(last.endTime&&minsTo(last.endTime)<-30)toast('This trip has already finished.');
+  }
+}
+window.addEventListener('hashchange',readLink);
+
 /* ---------- settings ---------- */
 function openSheet(){$('#sheet').hidden=false;paintSheet()}
 function paintSheet(){
   $('#homeCur').textContent=store.home?'Saved: '+store.home.name:'Not set';
   $('#workCur').textContent=store.work?'Saved: '+store.work.name:'Not set';
+  $('#favRows').innerHTML=store.favs.map((x,i)=>`<div class="frow"><input value="${esc(x.label)}" data-fi="${i}" maxlength="24" aria-label="Rename favourite"><small>${esc(x.name)}</small><button class="sh" data-fs="${i}" aria-label="Share ${esc(x.label)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button data-fx="${i}" aria-label="Remove ${esc(x.label)}">×</button></div>`).join('');
 }
+$('#favRows').addEventListener('change',e=>{
+  const i=e.target.dataset.fi;if(i==null)return;
+  const v=e.target.value.trim();if(v){store.favs[+i].label=v;save();chips()}else e.target.value=store.favs[+i].label;
+});
+$('#favRows').addEventListener('click',e=>{
+  const sb=e.target.closest('[data-fs]');
+  if(sb){const x=store.favs[+sb.dataset.fs];return shareOut(`${x.label} in WATcz`,`${x.label}: ${x.name}. Tap to add it to your WATcz favourites:`,link('f',[packFav(x)]))}
+  const b=e.target.closest('[data-fx]');if(!b)return;
+  store.favs.splice(+b.dataset.fx,1);save();paintSheet();chips();
+});
+autocomplete($('#favIn'),$('#favList'),p=>{
+  const label=$('#favName').value.trim()||p.name;
+  store.favs.push({label,name:p.name,sub:p.sub,lat:p.lat,lon:p.lon});save();
+  $('#favName').value='';$('#favIn').value='';paintSheet();chips();
+},false);
 $('#gear').onclick=openSheet;
 $('#done').onclick=()=>{$('#sheet').hidden=true;chips()};
 $('#sheet').onclick=e=>{if(e.target.id==='sheet'){$('#sheet').hidden=true;chips()}};
@@ -655,6 +781,7 @@ $('#clrRec').onclick=()=>{store.recents=[];save();chips();$('#clrRec').textConte
 paintWalk();paintWhen();chips();
 out.innerHTML='<h2>Leaving near you</h2>'+skel(2);
 startLocation();
+readLink();
 }
 </script>
 </body>
