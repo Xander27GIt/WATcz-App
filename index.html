@@ -27,6 +27,7 @@ header.top{position:sticky;top:0;z-index:1000;background:var(--red);color:#fff;p
 header.top .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
 .brand{font-weight:800;font-size:22px;letter-spacing:-.01em;flex:1}
 .brand span{font-weight:500;opacity:.85}
+.icon[hidden]{display:none}
 .icon{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;border-radius:12px}
 .icon:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
 .icon svg{width:24px;height:24px}
@@ -54,6 +55,9 @@ header.top .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap
 .kic{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff}
 .kic svg{width:19px;height:19px}
 .k-stop{background:#d6001c}.k-station{background:#1f5fbf}.k-town{background:#7a1f1f}.k-place{background:#5b5f66}.k-street{background:#e0a800;color:#111}.k-address{background:#e2557a}
+.pager.sm.top{border-top:0;border-bottom:1px solid var(--line)}
+.kt{flex:1}
+.kd{flex:none;align-self:flex-start;margin-top:2px;font-size:13px;color:var(--mute);white-space:nowrap}
 .lns{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
 .lns:empty{display:none}
 .mini{font-size:11px;font-weight:800;line-height:1;color:#fff;border-radius:4px;padding:3px 4px;background:var(--other)}
@@ -106,6 +110,7 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
 #trip .bar .t{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #map{height:52vh;min-height:260px;flex:none;background:var(--card)}
 .live{padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.vmode .l1{cursor:pointer}
 .live .l1{display:flex;align-items:center;gap:8px;font-size:17px}
 .eta{margin-left:auto;flex:none;background:var(--red);color:#fff;font-weight:800;font-size:24px;line-height:1;border-radius:10px;padding:6px 10px;font-variant-numeric:tabular-nums;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.75}}
@@ -167,6 +172,17 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
 .chk input{width:22px;height:22px;accent-color:var(--red)}
 .fbwhat{font-size:13px;color:var(--mute);margin:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.wver{font-size:14px;color:var(--mute)}
+.wver a,.note a{color:var(--red);font-weight:700}
+#notes{position:fixed;inset:0;z-index:2800;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+#notes[hidden]{display:none}
+#notes .pane{background:var(--bg);width:100%;max-width:560px;max-height:85vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+#notes h3{margin:0 0 4px;font-size:22px}
+#notes h4{margin:16px 0 4px;font-size:16px}
+#notes h5{margin:10px 0 2px;font-size:13px;color:var(--mute)}
+#notes ul{margin:0;padding-left:20px}
+#notes li{margin:4px 0}
+#notes .btn{width:100%;flex:none;margin-top:18px}
 #welcome{position:fixed;inset:0;z-index:2700;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 #welcome[hidden]{display:none}
 #welcome .pane{background:var(--bg);border-radius:22px;padding:22px 20px 18px;width:100%;max-width:420px;text-align:center}
@@ -250,7 +266,7 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
   <label class="chk"><input type="checkbox" id="statsOk"> <span data-i="stats_lbl"></span></label>
   <p class="fbwhat" data-i="stats_what"></p>
   <div class="row"><button class="btn" id="clrRec" data-i="clr_rec"></button><button class="btn pri" id="done" data-i="done"></button></div>
-  <p class="note"><span data-i="note"></span> · v0.8</p>
+  <p class="note"><span data-i="note"></span> · <a href="#" id="verLink"></a></p>
 </div></div>
 
 <div id="dlg" hidden><div class="pane"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="row"><button class="btn" id="dlgNo" data-i="cancel">Cancel</button><button class="btn pri" id="dlgYes"></button></div></div></div>
@@ -269,8 +285,14 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
   <h3 id="wT" data-i="w_title"></h3>
   <p data-i="w_body"></p>
   <p class="how"><span data-i="w_how"></span></p>
+  <p class="wver" id="wVer"></p>
   <p><a href="#" id="wLink" data-i="w_link"></a></p>
   <button class="btn pri" id="wOk">OK</button>
+</div></div>
+<div id="notes" hidden><div class="pane" role="dialog" aria-modal="true" aria-labelledby="nT">
+  <h3 id="nT" data-i="whats_new"></h3>
+  <div id="nBody"></div>
+  <button class="btn pri" id="nOk">OK</button>
 </div></div>
 <div id="toast" role="status" hidden></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -285,9 +307,8 @@ const FEEDBACK_KEY='cd29dc35-4c5b-4ae1-b160-c74fe7ad90aa';
 /* Usage stats: paste your Umami website ID here (cloud.umami.is). Empty = no tracking at all. */
 const UMAMI_ID='c4ae5b1a-9d0d-4188-8879-0bdffba30498';
 const APP_VERSION='0.8';
-/* The welcome popup shows once per phone for each value of WELCOME_ID.
-   Change it (e.g. to '0.7') when you want testers to see it again after an update. */
-const WELCOME_ID='0.6';
+/* The welcome popup shows once per device for each new version. */
+const WELCOME_ID=APP_VERSION;
 const API='https://api.transitous.org/api';
 const KORDIS='wss://gis.brno.cz/geoevent/ws/services/Kordis_stream/StreamServer/subscribe?outSR=4326';
 const BRNO={lat:49.1951,lon:16.6068};
@@ -297,7 +318,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const KEY='watcz.v3';
 let store={};
 try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-store.recents=store.recents||[];store.favs=store.favs||[];store.walk=store.walk||10;
+store.recents=store.recents||[];store.favs=store.favs||[];if(!store.walkSet||!store.walk)store.walk=5;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
 /* ---------- languages ---------- */
 const L10N={
@@ -308,14 +329,14 @@ min_ago:'{n} min ago',now_cd:'Now',searching:'Searching…',no_match:'No matches
 check_conn:'Check your connection and try again.',try_again:'Try again',loc_off_plan:'<b>Location is off.</b> Type where you are starting from in the first box.',finding_loc:'Finding your location…',ways:'Ways to go',err_routes:'Couldn’t get routes.',loading:'Loading…',err_retry:'Couldn’t load, tap to retry',
 no_conn:'<b>No connections found.</b><br>Try a longer walk, or a different time.',earlier:'Earlier departures',later:'Later departures',fastest:'Fastest',fewest:'Fewest changes',walk_all:'Walk all the way',no_wait:'no waiting',cap_left:'left',cap_leave:'leave',
 walk_to:'Walk {n} min to ',from_:'From ',stand:'platform {s}',arrive_l:'arrive',chg1:'{n} change',chg5:'{n} changes',last_left:'Last one left at {t}',same_way:'Same way also at {l}',
-leaving_near:'Leaving near you',near_from:'Near you from {t}',loc_off_near:'<b>Location is off.</b> Allow location to see departures around you, or type a destination above.',err_stops:'Couldn’t load nearby stops.',no_stops:'<b>No stops within a {n}-minute walk.</b><br>Try 15 min.',min_walk:'{n} min walk',show_less:'Show less',show_more:'Show more (earlier and later)',no_deps:'No departures around this time.',
+leaving_near:'Leaving near you',near_from:'Near you from {t}',loc_off_near:'<b>Location is off.</b> Allow location to see departures around you, or type a destination above.',err_stops:'Couldn’t load nearby stops.',no_stops:'<b>No stops within a {n}-minute walk.</b><br>Try 15 min.',min_walk:'{n} min walk',show_earlier:'\u25b4 Show earlier',hide_earlier:'\u25be Hide earlier',show_later:'\u25be Show later',hide_later:'\u25b4 Show fewer',no_deps:'No departures around this time.',
 map_fail:'Map couldn’t load.',live_around:'Live around you',connecting:'Connecting to live vehicles…',veh1:'<b>{n}</b> vehicle moving {w}',veh5:'<b>{n}</b> vehicles moving {w}',around_you:'around you',around_x:'around {x}',radius_note:'Within a {n}-minute walk ({d}). Change it with “Walk up to”.',loc_off_brno:' Location is off, showing Brno centre.',
 away:'{d} away',late:'+{n} min late',on_time:'on time',show:'Show',nothing_circle:'Nothing moving inside the circle right now. Try a longer walk.',toward:'Toward {h}',get_off:'get off at',stop1:'{n} stop',stop5:'{n} stops',arrive:'Arrive',walking_route:'Walking route',
 departs_in:'Departs in {n} min',departing_now:'Departing now',on_board:'On board',arriving_s:'Arriving in {n} s',left_ago:'Left {n} min ago',from_x:'from {x}',their_is:'Their {b} is <b>{d}</b> from {x}',your_is:'Your {b} is <b>{d}</b> from {x}',is_from:'{b} is <b>{d}</b> from {x}',no_train_live:'Live position isn’t available for trains yet',looking_for:'Looking for {b} on its way to you…',
 link_copied:'Link copied. Paste it into a message.',share_fail:'Couldn’t share from this browser.',no_favs:'No favourites to share yet.',favs_title:'WATcz-App favourites',favs_text:'My {n} WATcz-App favourites. Tap to add them:',my_route:'My route:',
 trip_text:'I’m taking {c}: leaving {f} at {t}, arriving {a} at {e}. Follow my tram live:',trip_text2:'I’m catching {c} from {f} at {t}. Follow it live:',my_trip:'My trip',bad_link:'That link looks broken.',add_n:'Add {n} favourites?',add_one:'Add this favourite?',shared_sfx:' (shared)',favs_added:'Favourites added',fav_added:'Favourite added',shared_trip:'Shared trip',to_x:' to {x}',trip_done:'This trip has already finished.',
 saved:'Saved: {x}',not_set:'Not set',rename_fav:'Rename favourite',share_x:'Share {x}',remove_x:'Remove {x}',fav_share_title:'{x} in WATcz-App',fav_share_text:'{x}: {n}. Tap to add it to your WATcz-App favourites:',
-fb_title:'Send feedback',fb_ph:'What works, what’s broken, what’s missing?',fb_reply_ph:'Your email, if you’d like a reply (optional)',fb_info:'Include device info',fb_what:'Device info is the app version, device model, browser, screen size, language and time zone. Never your location or favourites.',fb_send:'Send',fb_sending:'Sending…',fb_thanks:'Thanks! Your feedback was sent.',fb_fail:'Couldn’t send. Check your connection and try again.',fb_empty:'Write a few words first.',fb_off:'Feedback isn’t set up yet.',w_title:'Thanks for being a guinea pig!',w_body:'Please give me feedback, both good and bad are welcomed!',w_how:'Any time: tap ⚙ Settings (top right), then Send feedback.',w_link:'Send feedback now',destination:'Destination',start_pt:'Start',veh_loading:'Finding this vehicle’s route…',veh_fail:'Couldn’t match this vehicle to a timetable. It may be off its usual route or not in service.',veh_gone:'Lost the live signal for this vehicle.',veh_at:'At {x}',veh_between:'Between {a} and {b}',veh_next:'next stop {x} at {t}',veh_end:'At the last stop',veh_unknown:'Position on the route is unknown',now_here:'Now',all_stops:'All stops',tram_stops:'All stops of this vehicle',grp_stops:'Stops',grp_places:'Towns and places',grp_addr:'Streets and addresses',k_stop:'Stop',k_station:'Station',k_town:'Town',k_place:'Place',k_street:'Street',k_address:'Address',trip_to:'To {x}',stats_lbl:'Share anonymous usage stats',stats_what:'Helps improve the app: which features get used, and the type of device and browser. Never your location, places or favourites.',tap_veh:' Tap a vehicle to see its stops.'},
+fb_title:'Send feedback',fb_ph:'What works, what’s broken, what’s missing?',fb_reply_ph:'Your email, if you’d like a reply (optional)',fb_info:'Include device info',fb_what:'Device info is the app version, device model, browser, screen size, language and time zone. Never your location or favourites.',fb_send:'Send',fb_sending:'Sending…',fb_thanks:'Thanks! Your feedback was sent.',fb_fail:'Couldn’t send. Check your connection and try again.',fb_empty:'Write a few words first.',fb_off:'Feedback isn’t set up yet.',w_title:'Thanks for being a guinea pig!',w_body:'Please give me feedback, both good and bad are welcomed!',w_how:'Any time: tap ⚙ Settings (top right), then Send feedback.',w_link:'Send feedback now',w_ver:'You\u2019re now on version {v}.',whats_new:'What\u2019s new',ver_new:'Version {v}',sec_new:'New',sec_fix:'Fixed',destination:'Destination',start_pt:'Start',veh_loading:'Finding this vehicle’s route…',veh_fail:'Couldn’t match this vehicle to a timetable. It may be off its usual route or not in service.',veh_gone:'Lost the live signal for this vehicle.',veh_at:'At {x}',veh_between:'Between {a} and {b}',veh_next:'next stop {x} at {t}',veh_end:'At the last stop',veh_unknown:'Position on the route is unknown',now_here:'Now',all_stops:'All stops',tram_stops:'All stops of this vehicle',grp_stops:'Stops',grp_places:'Towns and places',grp_addr:'Streets and addresses',grp_far:'Further away',k_stop:'Stop',k_station:'Station',k_town:'Town',k_place:'Place',k_street:'Street',k_address:'Address',trip_to:'To {x}',stats_lbl:'Share anonymous usage stats',stats_what:'Helps improve the app: which features get used, and the type of device and browser. Never your location, places or favourites.',tap_veh:' Tap a vehicle to see its stops.'},
 cs:{live:'Živě',live_aria:'Živá vozidla kolem vás',settings:'Nastavení',from:'Odkud',from_ph:'Moje poloha',use_loc:'Použít moji polohu',to_ph:'Kam?',clear_to:'Smazat cíl',walk_upto:'Pěšky max.',now:'Teď',leave_at:'Odjezd v',arrive_by:'Příjezd do',date_time:'Datum a čas',back:'Zpět',share_trip:'Sdílet cestu',
 home:'Domov',work:'Práce',search_ph:'Hledat zastávku nebo adresu',other_favs:'Další oblíbená místa',fav_name_ph:'Pojmenujte, např. Posilovna nebo Máma',fav_name:'Název oblíbeného místa',fav_place_ph:'Pak vyhledejte zastávku nebo adresu',fav_place:'Oblíbené místo',fav_hint:'Když název oblíbeného místa napíšete do pole Odkud nebo Kam?, najde se jako první.',share_all:'Sdílet všechna oblíbená místa',clr_rec:'Smazat nedávné cesty',cleared:'Smazáno',done:'Hotovo',
 note:'Trasy a zastávky: Transitous (otevřená data IDS JMK, DPMB a ČD). Živá vozidla: KORDIS JMK. Vše, co uložíte, zůstává v tomto zařízení.',cancel:'Zrušit',add:'Přidat',language:'Jazyk',lang_auto:'Jazyk telefonu',feedback:'Poslat zpětnou vazbu',
@@ -323,14 +344,14 @@ min_ago:'před {n} min',now_cd:'Teď',searching:'Hledám…',no_match:'Nic nenal
 check_conn:'Zkontrolujte připojení a zkuste to znovu.',try_again:'Zkusit znovu',loc_off_plan:'<b>Poloha je vypnutá.</b> Do prvního pole napište, odkud jedete.',finding_loc:'Zjišťuji vaši polohu…',ways:'Možnosti cesty',err_routes:'Spojení se nepodařilo načíst.',loading:'Načítám…',err_retry:'Nepodařilo se načíst, klepněte znovu',
 no_conn:'<b>Žádné spojení.</b><br>Zkuste delší chůzi nebo jiný čas.',earlier:'Dřívější odjezdy',later:'Pozdější odjezdy',fastest:'Nejrychlejší',fewest:'Nejméně přestupů',walk_all:'Celou cestu pěšky',no_wait:'bez čekání',cap_left:'odjelo',cap_leave:'vyrazit',
 walk_to:'{n} min pěšky na ',from_:'Z ',stand:'nástupiště {s}',arrive_l:'příjezd',chg1:'{n} přestup',chg2:'{n} přestupy',chg5:'{n} přestupů',last_left:'Poslední odjel v {t}',same_way:'Stejnou cestou také v {l}',
-leaving_near:'Odjezdy kolem vás',near_from:'Kolem vás od {t}',loc_off_near:'<b>Poloha je vypnutá.</b> Povolte polohu a uvidíte odjezdy kolem sebe, nebo nahoře zadejte cíl.',err_stops:'Okolní zastávky se nepodařilo načíst.',no_stops:'<b>Do {n} min chůze není žádná zastávka.</b><br>Zkuste 15 min.',min_walk:'{n} min pěšky',show_less:'Méně',show_more:'Více (dřívější i pozdější)',no_deps:'V tuto dobu nic neodjíždí.',
+leaving_near:'Odjezdy kolem vás',near_from:'Kolem vás od {t}',loc_off_near:'<b>Poloha je vypnutá.</b> Povolte polohu a uvidíte odjezdy kolem sebe, nebo nahoře zadejte cíl.',err_stops:'Okolní zastávky se nepodařilo načíst.',no_stops:'<b>Do {n} min chůze není žádná zastávka.</b><br>Zkuste 15 min.',min_walk:'{n} min pěšky',show_earlier:'\u25b4 Dřívější odjezdy',hide_earlier:'\u25be Skrýt dřívější',show_later:'\u25be Pozdější odjezdy',hide_later:'\u25b4 Méně',no_deps:'V tuto dobu nic neodjíždí.',
 map_fail:'Mapu se nepodařilo načíst.',live_around:'Živě kolem vás',connecting:'Připojuji živá vozidla…',veh1:'<b>{n}</b> vozidlo v pohybu {w}',veh2:'<b>{n}</b> vozidla v pohybu {w}',veh5:'<b>{n}</b> vozidel v pohybu {w}',around_you:'kolem vás',around_x:'kolem místa {x}',radius_note:'Do {n} min chůze ({d}). Změníte volbou „Pěšky max.“.',loc_off_brno:' Poloha je vypnutá, ukazuji centrum Brna.',
 away:'{d} daleko',late:'zpoždění +{n} min',on_time:'včas',show:'Ukázat',nothing_circle:'V kruhu se teď nic nepohybuje. Zkuste delší chůzi.',toward:'Směr {h}',get_off:'vystupte na',stop1:'{n} zastávka',stop2:'{n} zastávky',stop5:'{n} zastávek',arrive:'Příjezd',walking_route:'Pěší trasa',
 departs_in:'Odjezd za {n} min',departing_now:'Právě odjíždí',on_board:'Ve voze',arriving_s:'Přijede za {n} s',left_ago:'Odjel před {n} min',from_x:'z {x}',their_is:'Jejich {b} je <b>{d}</b> od {x}',your_is:'Váš {b} je <b>{d}</b> od {x}',is_from:'{b} je <b>{d}</b> od {x}',no_train_live:'Živá poloha vlaků zatím není k dispozici',looking_for:'Hledám {b} na cestě k vám…',
 link_copied:'Odkaz zkopírován. Vložte ho do zprávy.',share_fail:'Z tohoto prohlížeče nejde sdílet.',no_favs:'Zatím nemáte žádná oblíbená místa.',favs_title:'Oblíbená místa WATcz-App',favs_text:'Moje oblíbená místa ve WATcz-App ({n}). Klepněte a přidejte si je:',my_route:'Moje trasa:',
 trip_text:'Jedu {c}: odjezd z {f} v {t}, příjezd {a} v {e}. Sledujte můj spoj živě:',trip_text2:'Chytám {c} z {f} v {t}. Sledujte ho živě:',my_trip:'Moje cesta',bad_link:'Odkaz je poškozený.',add_n:'Přidat oblíbená místa ({n})?',add_one:'Přidat toto oblíbené místo?',shared_sfx:' (sdílené)',favs_added:'Oblíbená místa přidána',fav_added:'Oblíbené místo přidáno',shared_trip:'Sdílená cesta',to_x:' do {x}',trip_done:'Tato cesta už skončila.',
 saved:'Uloženo: {x}',not_set:'Nenastaveno',rename_fav:'Přejmenovat',share_x:'Sdílet {x}',remove_x:'Odebrat {x}',fav_share_title:'{x} ve WATcz-App',fav_share_text:'{x}: {n}. Klepněte a přidejte si ho do WATcz-App:',
-fb_title:'Zpětná vazba',fb_ph:'Co funguje, co nefunguje, co chybí?',fb_reply_ph:'Váš e-mail, pokud chcete odpověď (nepovinné)',fb_info:'Přiložit informace o zařízení',fb_what:'Informace o zařízení: verze aplikace, model zařízení, prohlížeč, velikost obrazovky, jazyk a časové pásmo. Nikdy poloha ani oblíbená místa.',fb_send:'Odeslat',fb_sending:'Odesílám…',fb_thanks:'Díky! Zpětná vazba byla odeslána.',fb_fail:'Nepodařilo se odeslat. Zkontrolujte připojení a zkuste to znovu.',fb_empty:'Nejdřív napište pár slov.',fb_off:'Zpětná vazba zatím není nastavená.',w_title:'Díky, že jste můj pokusný králík!',w_body:'Pošlete mi prosím zpětnou vazbu, dobrá i špatná je vítána!',w_how:'Kdykoli: klepněte na ⚙ Nastavení (vpravo nahoře) a pak na Poslat zpětnou vazbu.',w_link:'Napsat zpětnou vazbu teď',destination:'Cíl',start_pt:'Start',veh_loading:'Hledám trasu tohoto spoje…',veh_fail:'Tento spoj se nepodařilo spárovat s jízdním řádem. Možná jede mimo trasu nebo není v provozu.',veh_gone:'Živý signál tohoto vozidla se ztratil.',veh_at:'Na zastávce {x}',veh_between:'Mezi {a} a {b}',veh_next:'příští zastávka {x} v {t}',veh_end:'Na konečné',veh_unknown:'Poloha na trase není známá',now_here:'Teď',all_stops:'Všechny zastávky',tram_stops:'Všechny zastávky tohoto spoje',grp_stops:'Zastávky',grp_places:'Obce a místa',grp_addr:'Ulice a adresy',k_stop:'Zastávka',k_station:'Stanice',k_town:'Obec',k_place:'Místo',k_street:'Ulice',k_address:'Adresa',trip_to:'Cíl: {x}',stats_lbl:'Sdílet anonymní statistiky používání',stats_what:'Pomáhá zlepšovat aplikaci: které funkce se používají a typ zařízení a prohlížeče. Nikdy poloha, místa ani oblíbená místa.',tap_veh:' Klepnutím na vozidlo uvidíte jeho zastávky.'}
+fb_title:'Zpětná vazba',fb_ph:'Co funguje, co nefunguje, co chybí?',fb_reply_ph:'Váš e-mail, pokud chcete odpověď (nepovinné)',fb_info:'Přiložit informace o zařízení',fb_what:'Informace o zařízení: verze aplikace, model zařízení, prohlížeč, velikost obrazovky, jazyk a časové pásmo. Nikdy poloha ani oblíbená místa.',fb_send:'Odeslat',fb_sending:'Odesílám…',fb_thanks:'Díky! Zpětná vazba byla odeslána.',fb_fail:'Nepodařilo se odeslat. Zkontrolujte připojení a zkuste to znovu.',fb_empty:'Nejdřív napište pár slov.',fb_off:'Zpětná vazba zatím není nastavená.',w_title:'Díky, že jste můj pokusný králík!',w_body:'Pošlete mi prosím zpětnou vazbu, dobrá i špatná je vítána!',w_how:'Kdykoli: klepněte na ⚙ Nastavení (vpravo nahoře) a pak na Poslat zpětnou vazbu.',w_link:'Napsat zpětnou vazbu teď',w_ver:'Teď máte verzi {v}.',whats_new:'Co je nového',ver_new:'Verze {v}',sec_new:'Novinky',sec_fix:'Opravy',destination:'Cíl',start_pt:'Start',veh_loading:'Hledám trasu tohoto spoje…',veh_fail:'Tento spoj se nepodařilo spárovat s jízdním řádem. Možná jede mimo trasu nebo není v provozu.',veh_gone:'Živý signál tohoto vozidla se ztratil.',veh_at:'Na zastávce {x}',veh_between:'Mezi {a} a {b}',veh_next:'příští zastávka {x} v {t}',veh_end:'Na konečné',veh_unknown:'Poloha na trase není známá',now_here:'Teď',all_stops:'Všechny zastávky',tram_stops:'Všechny zastávky tohoto spoje',grp_stops:'Zastávky',grp_places:'Obce a místa',grp_addr:'Ulice a adresy',grp_far:'Dál',k_stop:'Zastávka',k_station:'Stanice',k_town:'Obec',k_place:'Místo',k_street:'Ulice',k_address:'Adresa',trip_to:'Cíl: {x}',stats_lbl:'Sdílet anonymní statistiky používání',stats_what:'Pomáhá zlepšovat aplikaci: které funkce se používají a typ zařízení a prohlížeče. Nikdy poloha, místa ani oblíbená místa.',tap_veh:' Klepnutím na vozidlo uvidíte jeho zastávky.'}
 };
 let LANG='en';
 function pickLang(){
@@ -358,7 +379,7 @@ function applyStatic(){
   for(const el of document.querySelectorAll('[data-ia]'))el.setAttribute('aria-label',tr(el.dataset.ia));
 }
 LANG=pickLang();
-const S={here:null,from:null,to:null,when:'now',time:null,groups:[],itins:[],trip:null,open:new Set()};
+const S={here:null,from:null,to:null,when:'now',time:null,groups:[],itins:[],trip:null,early:new Set(),late:new Set()};
 const out=$('#out');
 
 /* ---------- helpers ---------- */
@@ -450,7 +471,7 @@ function autocomplete(input,list,onPick,withFavs=true){
     /* 1. favourites (and recent places) as chips */
     const local=withFavs?favs().filter(p=>norm((p.label||'')+' '+p.name).includes(qn)):[];
     render(local,[],true);
-    const b=S.here||BRNO,e=encodeURIComponent(q);
+    const b=origin(),e=encodeURIComponent(q);
     let res=[];
     try{
       const m=await getJSON([`${API}/v1/geocode?text=${e}&language=cs&place=${b.lat},${b.lon}`,`${API}/v1/geocode?text=${e}`]);
@@ -473,15 +494,20 @@ function autocomplete(input,list,onPick,withFavs=true){
     if(my===seq)render(local,res,false);
   }
   function render(local,res,loading){
-    const here=S.here||BRNO,seen=new Map();
-    const byDist=(a,b)=>dist(here,a)-dist(here,b);
+    const here=origin(),seen=new Map();
+    const byDist=(a,b)=>a.d-b.d;
+    res=res.map(x=>({...x,d:dist(here,x)})).filter(x=>x.d<FAR_MAX);
     /* one row per name; platforms of the same stop are merged (their ids kept for the line lookup) */
     const pick=ks=>{const out=[];for(const x of res){if(!ks.includes(x.k))continue;const key=x.k+norm(x.name)+(x.k==='town'?x.sub:'');const f=seen.get(key);if(f){if(x.id&&dist(f,x)<400)f.ids.push(x.id);continue}const c={...x,ids:x.id?[x.id]:[]};seen.set(key,c);out.push(c)}return out.sort(byDist)};
-    const groups=[['grp_stops',pick(['stop','station']).slice(0,6)],['grp_places',pick(['town','place']).sort((x,y)=>(x.k==='town'?0:1)-(y.k==='town'?0:1)).slice(0,4)],['grp_addr',pick(['street','address']).slice(0,5)]];
+    const near=x=>x.d<=FAR_NEAR,far=x=>x.d>FAR_NEAR;
+    const all={stops:pick(['stop','station']),places:pick(['town','place']),addr:pick(['street','address'])};
+    /* nearby results in their groups (closest first); far-away ones together at the bottom */
+    const groups=[['grp_stops',all.stops.filter(near).slice(0,6)],['grp_places',all.places.filter(near).sort((x,y)=>(x.k==='town'?0:1)-(y.k==='town'?0:1)||x.d-y.d).slice(0,4)],['grp_addr',all.addr.filter(near).slice(0,5)],
+      ['grp_far',[...all.stops,...all.places,...all.addr].filter(far).sort(byDist).slice(0,5)]];
     const items=[...local,...groups.flatMap(g=>g[1])];list._items=items;
     let i=0,h='';
     if(local.length)h+=`<li class="chiprow">${local.map(p=>`<button type="button" class="schip${p.label?'':' ghost'}" data-i="${i++}">${esc(p.label||p.name)}</button>`).join('')}</li>`;
-    const row=p=>`<li data-i="${i++}" role="option"><span class="kic k-${p.k}" aria-hidden="true">${KICON[p.k]}</span><span><b>${esc(p.name)}</b><small>${esc(p.sub)}</small>${p.k==='stop'||p.k==='station'?'<span class="lns"></span>':''}</span></li>`;
+    const row=p=>`<li data-i="${i++}" role="option"><span class="kic k-${p.k}" aria-hidden="true">${KICON[p.k]}</span><span class="kt"><b>${esc(p.name)}</b><small>${esc(p.sub)}</small>${p.k==='stop'||p.k==='station'?'<span class="lns"></span>':''}</span><span class="kd">${distText(p.d)}</span></li>`;
     for(const [g,list2] of groups)if(list2.length)h+=`<li class="grp">${tr(g)}</li>`+list2.map(row).join('');
     h+=loading?`<li class="muted">${tr('searching')}</li>`:items.length?'':`<li class="muted">${tr('no_match')}</li>`;
     list.innerHTML=h;list.hidden=false;
@@ -535,8 +561,13 @@ function osmKind(x){
   if(x.category==='railway')return 'station';
   return 'place';
 }
+const FAR_NEAR=50000,FAR_MAX=600000;
+/* where distances are measured from: the start you typed, else where you are */
+function origin(){const a=document.activeElement;return (a&&a.id==='fromIn'?null:S.from)||S.here||BRNO}
+function distText(m){return m<1000?Math.round(m/10)*10+' m':m<10000?(m/1000).toFixed(1)+' km':Math.round(m/1000)+' km'}
 function placeSub(k,areas,name){
-  const a=(areas||[]).map(y=>y.name).filter(n=>n&&norm(n)!==norm(name));
+  /* most specific areas first (city before region before country), country left out */
+  const a=[...(areas||[])].sort((x,y)=>(y.adminLevel||0)-(x.adminLevel||0)).filter(y=>!y.adminLevel||y.adminLevel>2).map(y=>y.name).filter(n=>n&&norm(n)!==norm(name));
   return [tr('k_'+k),...[...new Set(a)].slice(0,2)].join(' · ');
 }
 
@@ -595,7 +626,7 @@ $('#chips').onclick=e=>{
 };
 
 function paintWalk(){for(const b of $('#walkSeg').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.m===store.walk)}
-$('#walkSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;store.walk=+b.dataset.m;save();paintWalk();refresh()};
+$('#walkSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;store.walk=+b.dataset.m;store.walkSet=true;save();paintWalk();refresh()};
 
 function localISO(d){const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`}
 function paintWhen(){
@@ -695,13 +726,14 @@ out.addEventListener('click',e=>{
   const c=e.target.closest('.card[data-g]');
   if(c){const it=S.groups[+c.dataset.g].it;track('route-open',{changes:legsT(it).length-1,modes:legsT(it).map(l=>kind(l.mode,lineOf(l))).join('+')});return openTrip(it.legs,tr('trip_to',{x:S.to.label||S.to.name}))}
   const o=e.target.closest('[data-open]');
-  if(o){const n=o.dataset.open;if(!S.open.has(n))track('stop-more');S.open.has(n)?S.open.delete(n):S.open.add(n);o.textContent=tr('loading');return nearby()}
+  if(o){const n=o.dataset.open,set=o.dataset.dir==='early'?S.early:S.late;if(!set.has(n))track(o.dataset.dir==='early'?'stop-earlier':'stop-later');set.has(n)?set.delete(n):set.add(n);o.textContent=tr('loading');return nearby()}
   const d=e.target.closest('.dep');
   if(d){const x=S.deps[+d.dataset.d];track('departure-open',{type:kind(x.mode,lineOf(x))});openTrip([x],`${x.stopName}`)}
 });
 
 /* nearby departures when no destination */
 async function nearby(){
+  const my=S.nseq=(S.nseq||0)+1;
   const h=S.from||S.here;
   if(!h){out.innerHTML=`<h2>${tr('leaving_near')}</h2><div class="empty">${S.noGps?tr('loc_off_near'):tr('finding_loc')}</div>`;return}
   out.innerHTML=`<h2>${tr('leaving_near')}</h2>`+skel(3);
@@ -713,22 +745,23 @@ async function nearby(){
   const near=[...by.values()].sort((a,b)=>a.d-b.d).slice(0,5);
   if(!near.length){out.innerHTML=`<h2>${tr('leaving_near')}</h2><div class="empty">${tr('no_stops',{n:store.walk})}</div>`;return}
   const base=S.when==='now'?Date.now():S.time;
-  const from=new Date(base-30*60000).toISOString();
-  S.deps=[];
   const blocks=await Promise.all(near.map(async g=>{
-    const open=S.open.has(g.name),n=open?30:14;
+    const early=S.early.has(g.name),late=S.late.has(g.name),n=14+(early?16:0)+(late?20:0);
+    const from=new Date(base-(early?60:30)*60000).toISOString();
     const lists=await Promise.all(g.ids.slice(0,4).map(id=>getJSON(['v5','v4','v1'].map(v=>`${API}/${v}/stoptimes?stopId=${encodeURIComponent(id)}&n=${n}&time=${from}`)).then(x=>x.stopTimes||[]).catch(()=>[])));
     const seen=new Set();
     const all=lists.flat().map(st=>({mode:st.mode,routeShortName:st.routeShortName||st.displayName,headsign:st.headsign,realTime:st.realTime,startTime:st.place.departure,scheduledStartTime:st.place.scheduledDeparture,from:{name:g.name,lat:st.place.lat??g.lat,lon:st.place.lon??g.lon,track:st.place.track},stopName:g.name}))
       .filter(x=>x.startTime)
       .sort((a,b)=>new Date(a.startTime)-new Date(b.startTime))
       .filter(x=>{const k=lineOf(x)+x.headsign+x.startTime;if(seen.has(k))return false;seen.add(k);return true});
-    const past=all.filter(x=>new Date(x.startTime)<base).slice(open?-4:-1);
+    const past=all.filter(x=>new Date(x.startTime)<base).slice(early?-6:-1);
     const fut=all.filter(x=>new Date(x.startTime)>=base);
-    return {g,past,fut:fut.slice(0,open?20:5),hasMore:!open&&fut.length>5};
+    return {g,past,fut:fut.slice(0,late?20:5),early,late};
   }));
+  if(my!==S.nseq)return;
+  S.deps=[];
   const row=(x,gone)=>{S.deps.push(x);return `<button class="dep${gone?' gone':''}" data-d="${S.deps.length-1}"><span>${badge(x.mode,lineOf(x))}</span><span class="hs">${esc(x.headsign||'')}</span><span class="mn" data-t="${esc(x.startTime)}">${countdown(x.startTime)}</span></button>`};
-  out.innerHTML=`<h2>${S.when==='now'?tr('leaving_near'):tr('near_from',{t:hm(base)})}</h2>`+blocks.filter(b=>b.past.length||b.fut.length).map(({g,past,fut,hasMore})=>`<div class="stop"><div class="hd"><span>${esc(g.name)}</span><small>${tr('min_walk',{n:Math.max(1,Math.round(g.d/80))})}</small></div>${past.map(x=>row(x,true)).join('')}${fut.map(x=>row(x,false)).join('')}<button class="pager sm" data-open="${esc(g.name)}">${S.open.has(g.name)?tr('show_less'):tr('show_more')}</button></div>`).join('')
+  out.innerHTML=`<h2>${S.when==='now'?tr('leaving_near'):tr('near_from',{t:hm(base)})}</h2>`+blocks.filter(b=>b.past.length||b.fut.length).map(({g,past,fut,early,late})=>`<div class="stop"><div class="hd"><span>${esc(g.name)}</span><small>${tr('min_walk',{n:Math.max(1,Math.round(g.d/80))})}</small></div><button class="pager sm top" data-open="${esc(g.name)}" data-dir="early">${early?tr('hide_earlier'):tr('show_earlier')}</button>${past.map(x=>row(x,true)).join('')}${fut.map(x=>row(x,false)).join('')}<button class="pager sm" data-open="${esc(g.name)}" data-dir="late">${late?tr('hide_later'):tr('show_later')}</button></div>`).join('')
     ||`<div class="empty">${tr('no_deps')}</div>`;
 }
 
@@ -827,10 +860,11 @@ function paintRadar(){
   for(const [id,mk] of VM)if(!keep.has(id)){vehLayer.removeLayer(mk);VM.delete(id)}
   const where=S.from?tr('around_x',{x:esc(S.from.label||S.from.name)}):tr('around_you');
   const n=list.length;
-  $('#live').innerHTML=`<div class="l1"><span class="pulse${S.liveOff?' off':''}"></span><span>${S.liveOff?tr('connecting'):pl(n,'veh',{w:where})}</span></div><div class="l2">${tr('radius_note',{n:store.walk,d:km(t.r)})}${S.here||S.from?'':tr('loc_off_brno')}${n?tr('tap_veh'):''}</div>`;
+  const warm=Date.now()-(S.liveSince||0)<20000;
+  $('#live').innerHTML=`<div class="l1"><span class="pulse${S.liveOff?' off':''}"></span><span>${S.liveOff||(!n&&warm)?tr('connecting'):pl(n,'veh',{w:where})}</span></div><div class="l2">${tr('radius_note',{n:store.walk,d:km(t.r)})}${S.here||S.from?'':tr('loc_off_brno')}${n?tr('tap_veh'):''}</div>`;
   t.list=list;
   $('#steps').innerHTML=list.map(({v,d},i)=>`<div class="vitem"><button class="vrow" data-v="${i}" aria-expanded="${t.openV===v.id}"><span>${badge(VMODE[vKind(v.line)],v.line)}</span><span>${tr('away',{d:km(d)})}${v.delay>0?` · <em class="late">${tr('late',{n:v.delay})}</em>`:v.delay===0?` · <em class="ok">${tr('on_time')}</em>`:''}</span><span class="mn">${tr('show')}</span></button>${t.openV===v.id?vexp(v,i):''}</div>`).join('')
-    ||(S.liveOff?'':`<div class="empty" style="margin-top:12px">${tr('nothing_circle')}</div>`);
+    ||(S.liveOff||warm?'':`<div class="empty" style="margin-top:12px">${tr('nothing_circle')}</div>`);
 }
 function vexp(v,i){
   const c=vehInfo(v),info=c.info;
@@ -852,6 +886,7 @@ $('#steps').addEventListener('click',e=>{
 $('#steps').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.step[data-leg]')){e.preventDefault();e.target.click()}});
 function closeTrip(){$('#trip').hidden=true;S.trip=null;if(ws)ws.close();if(S.to&&S.paged)renderPlan();else refresh()}
 $('#back').onclick=()=>history.back();
+$('#live').addEventListener('click',e=>{if(S.trip&&S.trip.vehicle&&e.target.closest('.l1'))history.back()});
 window.addEventListener('popstate',()=>{if($('#trip').hidden)return;if(S.trip&&S.trip.vehicle&&S.trip.back)S.trip.back();else closeTrip()});
 
 function renderSteps(){
@@ -876,7 +911,7 @@ let ws,wsRetry,paintQueued=false;
 function connectLive(){
   if(ws&&ws.readyState<2)return;
   try{ws=new WebSocket(KORDIS)}catch(e){S.liveOff=true;return}
-  ws.onopen=()=>{S.liveOff=false;paintLive()};
+  ws.onopen=()=>{S.liveOff=false;S.liveSince=Date.now();paintLive()};
   ws.onclose=()=>{S.liveOff=true;clearTimeout(wsRetry);if(S.trip)wsRetry=setTimeout(connectLive,4000);paintLive()};
   ws.onmessage=e=>{
     let m;try{m=JSON.parse(e.data)}catch(x){return}
@@ -905,6 +940,7 @@ function etaSec(leg,best){
 }
 function paintLive(){
   if(!S.trip)return;
+  $('#live').classList.toggle('vmode',!!S.trip.vehicle);
   if(S.trip.radar)return paintRadar();
   if(S.trip.vehicle)return paintVehicle();
   const tl=S.trip.legs.filter(l=>l.mode!=='WALK');
@@ -1068,7 +1104,7 @@ function paintVehicle(){
   if(map){
     const html=`<div class="vb mine">${badge(mode,v.line)}</div>`;
     let mk=VM.get(v.id);
-    if(!mk){mk=L.marker([v.lat,v.lon],{icon:vIcon(v,html),zIndexOffset:1000}).addTo(vehLayer);VM.set(v.id,mk)}
+    if(!mk){mk=L.marker([v.lat,v.lon],{icon:vIcon(v,html),zIndexOffset:1000}).on('click',()=>history.back()).addTo(vehLayer);VM.set(v.id,mk)}
     else{mk.setLatLng([v.lat,v.lon]);mk.setIcon(vIcon(v,html))}
   }
   const c=VINFO.get(v.id)||vehInfo(v),info=c.info;
@@ -1087,7 +1123,7 @@ function paintVehicle(){
     const el=$('#steps .vnow')||$('#steps .vs.cur');
     if(el)el.scrollIntoView({block:'center'});
   }
-  $('#live').innerHTML=`<div class="l1"><span class="pulse"></span><span>${badge(mode,v.line)} \u2192 <b>${esc(info.headsign)}</b>${v.delay>0?` <em class="late">${tr('late',{n:v.delay})}</em>`:''}</span></div><div class="l2">${posText(info.stops,pos)}</div>`;
+  $('#live').innerHTML=`<div class="l1" role="button" title="${tr('back')}"><span class="pulse"></span><span>${badge(mode,v.line)} \u2192 <b>${esc(info.headsign)}</b>${v.delay>0?` <em class="late">${tr('late',{n:v.delay})}</em>`:''}</span></div><div class="l2">${posText(info.stops,pos)}</div>`;
 }
 
 /* ---------- sharing ---------- */
@@ -1234,11 +1270,71 @@ $('#fbSend').onclick=async()=>{
   btn.disabled=false;btn.textContent=tr('fb_send');
 };
 
-/* ---------- welcome popup (once per WELCOME_ID) ---------- */
+/* ---------- changelog ---------- */
+const CHANGES={
+en:[
+ {v:'0.8',n:[
+  'Tap any tram, bus or trolleybus on the map to see all its stops, where it is right now and any delay. Tap it again to go back',
+  'Tap the tram/bus step in your trip to see its stops, with a live \u201cNow\u201d marker as you ride',
+  'In Live, tap a vehicle in the list to see where it\u2019s heading and where it is now',
+  'Countdown in seconds when your tram or bus is less than a minute away',
+  'Search shows what each result is (stop, station, town, street, address) with its own icon, the lines at each stop and the distance from your start. Far-away results go last',
+  'Search works without accents: \u201cstef\u201d finds \u201c\u0160tef\u00e1nikova\u201d',
+  'Separate \u201cShow earlier\u201d and \u201cShow later\u201d buttons for departures at each stop',
+  'Walking distance starts at 5 min and remembers your choice',
+  'Anonymous usage stats to help improve the app (no location or places, can be turned off in Settings)'],
+  f:['\u201cWalk to END\u201d now shows your destination\u2019s name','The map no longer zooms in so far that it looks empty','Live says \u201cConnecting\u2026\u201d while vehicles load','Past departures say \u201cLeft X min ago\u201d','\u201cPhone info\u201d in feedback is now \u201cDevice info\u201d']},
+ {v:'0.6',n:[
+  'Live button: every tram, bus and trolleybus moving around you, within your walking distance',
+  'Vehicles sit on the correct side of the road, with an arrow showing direction',
+  'Earlier and later departures: when the last one left, or look further ahead',
+  'Name and save your own favourites, beyond Home and Work',
+  'Share favourites, or share a trip so others can follow your tram live',
+  'Send feedback straight from Settings',
+  'The app follows your device\u2019s language (English or Czech)'],
+  f:['Stop names always stay in Czech, to match the signs and displays','\u201cStand\u201d is now \u201cPlatform\u201d']}
+],
+cs:[
+ {v:'0.8',n:[
+  'Klepněte na tramvaj, autobus nebo trolejbus na mapě a uvidíte všechny jeho zastávky, kde právě je a případné zpoždění. Dalším klepnutím se vrátíte',
+  'Klepnutím na tramvaj/autobus v cestě uvidíte jeho zastávky se značkou \u201eTeď\u201c, která se během jízdy posouvá',
+  'V režimu Živě klepněte na vozidlo v seznamu a uvidíte, kam jede a kde právě je',
+  'Odpočet v sekundách, když je váš spoj méně než minutu daleko',
+  'Hledání ukazuje, o co jde (zastávka, stanice, obec, ulice, adresa), s vlastní ikonou, linky na zastávce a vzdálenost od startu. Vzdálená místa jsou až na konci',
+  'Hledání funguje i bez diakritiky: \u201estef\u201c najde \u201e\u0160tef\u00e1nikova\u201c',
+  'Samostatná tlačítka \u201eDřívější\u201c a \u201ePozdější odjezdy\u201c u každé zastávky',
+  'Docházková vzdálenost začíná na 5 min a pamatuje si vaši volbu',
+  'Anonymní statistiky používání pro zlepšení aplikace (bez polohy a míst, lze vypnout v Nastavení)'],
+  f:['\u201ePěšky na END\u201c teď ukazuje název vašeho cíle','Mapa se už nepřiblíží tak moc, že vypadá prázdná','Režim Živě ukazuje \u201ePřipojuji\u2026\u201c, dokud se vozidla načítají','U ujetých spojů je \u201eOdjel před X min\u201c','\u201eInformace o telefonu\u201c ve zpětné vazbě jsou teď \u201eInformace o zařízení\u201c']},
+ {v:'0.6',n:[
+  'Tlačítko Živě: všechny tramvaje, autobusy a trolejbusy kolem vás v dosahu chůze',
+  'Vozidla jsou na správné straně silnice a šipka ukazuje směr jízdy',
+  'Dřívější a pozdější odjezdy: kdy jel poslední spoj a co jede později',
+  'Vlastní pojmenovaná oblíbená místa vedle Domova a Práce',
+  'Sdílení oblíbených míst a cest, sledování spoje živě',
+  'Zpětná vazba přímo z Nastavení',
+  'Aplikace se řídí jazykem zařízení (čeština nebo angličtina)'],
+  f:['Názvy zastávek jsou vždy česky, stejně jako na zastávce a ve voze','\u201eStand\u201c je teď \u201eNástupiště\u201c']}
+]};
+function openNotes(){
+  const list=CHANGES[LANG]||CHANGES.en,ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  $('#nBody').innerHTML=list.map(c=>`<h4>${tr('ver_new',{v:c.v})}</h4><h5>${tr('sec_new')}</h5>${ul(c.n)}${c.f.length?`<h5>${tr('sec_fix')}</h5>${ul(c.f)}`:''}`).join('');
+  $('#notes').hidden=false;track('whats-new');
+}
+$('#nOk').onclick=()=>{$('#notes').hidden=true};
+$('#notes').onclick=e=>{if(e.target.id==='notes')$('#notes').hidden=true};
+$('#verLink').onclick=e=>{e.preventDefault();openNotes()};
+
+/* ---------- welcome popup (once per version) ---------- */
 function closeWelcome(){$('#welcome').hidden=true;store.welcome=WELCOME_ID;save()}
 $('#wOk').onclick=()=>{track('welcome-ok');closeWelcome()};
 $('#wLink').onclick=e=>{e.preventDefault();track('welcome-feedback-link');closeWelcome();$('#fbBtn').click()};
-function maybeWelcome(){if(store.welcome!==WELCOME_ID&&!/^#[ft]=/.test(location.hash))$('#welcome').hidden=false}
+function paintVersion(){
+  $('#wVer').innerHTML=`${esc(tr('w_ver',{v:APP_VERSION}))} <a href="#" id="wNew">${esc(tr('whats_new'))}</a>`;
+  $('#wNew').onclick=e=>{e.preventDefault();openNotes()};
+  $('#verLink').textContent=`v${APP_VERSION} \u00b7 ${tr('whats_new')}`;
+}
+function maybeWelcome(){paintVersion();if(store.welcome!==WELCOME_ID&&!/^#[ft]=/.test(location.hash))$('#welcome').hidden=false}
 
 /* ---------- start ---------- */
 $('#statsOk').checked=!store.noStats;
