@@ -319,7 +319,7 @@ const CARTO_KEY='cb1_5iix_1_716e7100f0068780881e6189';
 const FEEDBACK_KEY='cd29dc35-4c5b-4ae1-b160-c74fe7ad90aa';
 /* Usage stats: paste your Umami website ID here (cloud.umami.is). Empty = no tracking at all. */
 const UMAMI_ID='c4ae5b1a-9d0d-4188-8879-0bdffba30498';
-const APP_VERSION='0.11';
+const APP_VERSION='0.12';
 /* The welcome popup shows once per device for each new version. */
 const WELCOME_ID=APP_VERSION;
 const API='https://api.transitous.org/api';
@@ -900,8 +900,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#trip'
 /* ---------- trip map + live ---------- */
 let map,routeLayer,vehLayer,meMarker;
 const V=new Map(),VM=new Map();
-/* The feed sends each vehicle about every 10 s, so markers glide to each new position instead of jumping. */
-const GLIDE=new Set(),calm=matchMedia("(prefers-reduced-motion: reduce)"),GLIDE_MS=1200;
+/* The feed sends each vehicle about every 10 s. Each marker glides from where it is drawn to the new position over 9 s,
+   so it keeps moving until the next report instead of jumping and then waiting. */
+const GLIDE=new Set(),calm=matchMedia("(prefers-reduced-motion: reduce)"),GLIDE_MS=9000;
 function newMk(v,icon,opt){const mk=L.marker([v.lat,v.lon],{icon,...opt});mk._to=v.lat+","+v.lon;mk._ik=icon.options.html+icon.options.iconAnchor;return mk}
 function moveMk(mk,v,icon){
   const k=icon.options.html+icon.options.iconAnchor;
@@ -917,7 +918,7 @@ function moveMk(mk,v,icon){
 }
 function glide(now){
   for(const mk of GLIDE){
-    const g=mk._g,p=Math.min(1,Math.max(0,(now-g.t0)/GLIDE_MS)),e=p*(2-p);
+    const g=mk._g,p=Math.min(1,Math.max(0,(now-g.t0)/GLIDE_MS)),e=p;
     mk.setLatLng([g.a[0]+(g.b[0]-g.a[0])*e,g.a[1]+(g.b[1]-g.a[1])*e]);
     if(p>=1)GLIDE.delete(mk);
   }
@@ -1422,6 +1423,7 @@ $('#fbSend').onclick=async()=>{
 /* ---------- changelog ---------- */
 const CHANGES={
 en:[
+ {v:'0.12',n:['Vehicles on the map now keep moving between live updates instead of stopping and waiting. They show where the vehicle was at its last report, a few seconds ago']},
  {v:'0.11',n:['Trams, buses and trolleybuses now glide smoothly on the map instead of jumping. The live feed still reports each vehicle only about every 10 seconds']},
  {v:'0.10',n:[
   'Live delays on departures and routes, such as +3 min, and a delay label on vehicles on the map',
@@ -1460,6 +1462,7 @@ en:[
   f:['Stop names always stay in Czech, to match the signs and displays','\u201cStand\u201d is now \u201cPlatform\u201d']}
 ],
 cs:[
+ {v:'0.12',n:['Vozidla na mapě se teď mezi živými aktualizacemi plynule pohybují, místo aby zastavila a čekala. Ukazují, kde vozidlo bylo při posledním hlášení před pár sekundami']},
  {v:'0.11',n:['Tramvaje, autobusy a trolejbusy se teď po mapě plynule posouvají místo skákání. Živá data ale o každém vozidle přicházejí jen zhruba každých 10 sekund']},
  {v:'0.10',n:[
   'Živé zpoždění u odjezdů a spojení, např. +3 min, a štítek se zpožděním u vozidel na mapě',
