@@ -124,6 +124,23 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
 .pulse.off{background:var(--mute);animation:none}
 @keyframes pu{70%{box-shadow:0 0 0 10px rgba(10,138,85,0)}100%{box-shadow:0 0 0 0 rgba(10,138,85,0)}}
 .steps{flex:1;overflow:auto;padding:8px 16px calc(16px + env(safe-area-inset-bottom))}
+#trip.full #map{height:auto;flex:1}
+#trip.full .live,#trip.full #scroller{display:none}
+.mapfull{width:44px;height:44px;border-radius:12px;border:0;background:var(--card);color:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer}
+.mapfull svg{width:22px;height:22px}
+.pin{width:100%;height:100%;border-radius:50%;background:#ffb300;color:#111;border:2px solid #111;display:grid;place-items:center;font-weight:800;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.pin.on{background:#111;color:#ffb300;border-color:#ffb300;font-size:16px}
+.pl{grid-template-columns:28px minmax(0,1fr) auto!important}
+.pl .num{width:26px;height:26px;border-radius:50%;background:#ffb300;color:#111;display:grid;place-items:center;font-weight:800;font-size:13px}
+.pl.sel .num{background:var(--ink);color:var(--bg)}
+.pl.sel .nm b{color:#ffb300}
+.choose{display:grid;gap:8px;padding:10px 0 12px 38px;border-bottom:1px solid var(--line)}
+.choose button{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;min-height:44px;padding:8px 12px;font:inherit}
+.choose small{display:block;color:var(--mute)}
+.after{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--card);border:1px solid #ffb300;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.after span{flex:1 1 200px}
+.after button{min-height:44px;border-radius:10px;border:0;background:#ffb300;color:#111;font-weight:700;padding:0 12px}
+.after .x{background:transparent;color:var(--ink);font-size:22px;min-width:44px;padding:0}
 #near{padding-top:14px}
 #near .open{display:flex;align-items:center;justify-content:center;gap:8px}
 #near .cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
@@ -336,7 +353,7 @@ const UMAMI_ID='c4ae5b1a-9d0d-4188-8879-0bdffba30498';
 /* Places near your destination: address of the places relay (Cloudflare Worker in the relay folder,
    which holds the Foursquare key). Empty = the "What's near" section is hidden. */
 const PLACES_RELAY='https://watcz-places.watcz.workers.dev';
-const APP_VERSION='0.14-beta';
+const APP_VERSION='0.14-beta.2';
 /* The welcome popup shows once per device for each new version. */
 const WELCOME_ID=APP_VERSION;
 const API='https://api.transitous.org/api';
@@ -368,7 +385,7 @@ no_conn:'<b>No connections found.</b><br>Try a different time, or allow a longer
 walk_to:'Walk {n} min to ',from_:'From ',stand:'platform {s}',arrive_l:'arrive',chg1:'{n} change',chg5:'{n} changes',last_left:'Last one left at {t}',same_way:'Same way also at {l}',
 leaving_near:'Leaving near you',near_from:'Near you from {t}',loc_off_near:'<b>Location is off.</b> Allow location to see departures around you, or type a destination above.',err_stops:'Couldn’t load nearby stops.',no_stops:'<b>No stops within a {n}-minute walk.</b><br>Try a longer walk in Settings.',min_walk:'{n} min walk',show_earlier:'\u25b4 Show earlier',hide_earlier:'\u25be Hide earlier',show_later:'\u25be Show later',hide_later:'\u25b4 Show fewer',no_deps:'No departures around this time.',
 map_fail:'Map couldn’t load.',live_around:'Live around you',connecting:'Connecting to live vehicles…',veh1:'<b>{n}</b> vehicle moving {w}',veh5:'<b>{n}</b> vehicles moving {w}',around_you:'around you',around_x:'around {x}',radius_note:'Within a {n}-minute walk ({d}). Change it in Settings.',loc_off_brno:' Location is off, showing Brno centre.',
-away:'{d} away',late:'+{n} min late',on_time:'on time',show:'Show',nothing_circle:'Nothing moving inside the circle right now. Try a longer walk in Settings.',toward:'Toward {h}',get_off:'get off at',stop1:'{n} stop',stop5:'{n} stops',arrive:'Arrive',near_btn:'What’s near {x}?',near_pop:'Popular',near_coffee:'Coffee',near_food:'Food',near_drinks:'Drinks',near_shop:'Groceries',near_search:'Search near {x}',near_go:'Search',near_none:'Nothing found within {d}.',near_err:'Couldn’t load places.',near_route:'Go here',near_src:'Places from Foursquare',walking_route:'Walking route',
+away:'{d} away',late:'+{n} min late',on_time:'on time',show:'Show',nothing_circle:'Nothing moving inside the circle right now. Try a longer walk in Settings.',toward:'Toward {h}',get_off:'get off at',stop1:'{n} stop',stop5:'{n} stops',arrive:'Arrive',near_btn:'What’s near {x}?',near_pop:'Popular',near_coffee:'Coffee',near_food:'Food',near_drinks:'Drinks',near_shop:'Groceries',near_search:'Search near {x}',near_go:'Search',near_none:'Nothing found within {d}.',near_err:'Couldn’t load places.',near_route:'Go here',near_src:'Places from Foursquare',go_dest:'Make it my destination',go_dest_s:'Instead of {x}',go_via:'Stop here on the way',go_via_s:'Then {n} min walk to {x}',go_walk:'Walk there after getting off',go_walk_s:'{n} min walk from {s}',after_note:'Stop on the way: {x}, then {n} min walk to {y}.',after_go:'Continue to {y}',after_x:'Cancel the stop on the way',map_full:'Full-screen map',map_exit:'Exit full screen',walking_route:'Walking route',
 departs_in:'Departs in {n} min',departing_now:'Departing now',on_board:'On board',arriving_s:'Arriving in {n} s',left_ago:'Left {n} min ago',from_x:'from {x}',their_is:'Their {b} is <b>{d}</b> from {x}',your_is:'Your {b} is <b>{d}</b> from {x}',is_from:'{b} is <b>{d}</b> from {x}',no_train_live:'Live position isn’t available for trains yet',looking_for:'Looking for {b} on its way to you…',
 link_copied:'Link copied. Paste it into a message.',share_fail:'Couldn’t share from this browser.',no_favs:'No favourites to share yet.',favs_title:'WATcz-App favourites',favs_text:'My {n} WATcz-App favourites. Tap to add them:',my_route:'My route:',
 trip_text:'I’m taking {c}: leaving {f} at {t}, arriving {a} at {e}. Follow my tram live:',trip_text2:'I’m catching {c} from {f} at {t}. Follow it live:',my_trip:'My trip',bad_link:'That link looks broken.',add_n:'Add {n} favourites?',add_one:'Add this favourite?',shared_sfx:' (shared)',favs_added:'Favourites added',fav_added:'Favourite added',shared_trip:'Shared trip',to_x:' to {x}',trip_done:'This trip has already finished.',
@@ -383,7 +400,7 @@ no_conn:'<b>Žádné spojení.</b><br>Zkuste jiný čas, nebo v Nastavení povol
 walk_to:'{n} min pěšky na ',from_:'Z ',stand:'nástupiště {s}',arrive_l:'příjezd',chg1:'{n} přestup',chg2:'{n} přestupy',chg5:'{n} přestupů',last_left:'Poslední odjel v {t}',same_way:'Stejnou cestou také v {l}',
 leaving_near:'Odjezdy kolem vás',near_from:'Kolem vás od {t}',loc_off_near:'<b>Poloha je vypnutá.</b> Povolte polohu a uvidíte odjezdy kolem sebe, nebo nahoře zadejte cíl.',err_stops:'Okolní zastávky se nepodařilo načíst.',no_stops:'<b>Do {n} min chůze není žádná zastávka.</b><br>Zkuste v Nastavení delší chůzi.',min_walk:'{n} min pěšky',show_earlier:'\u25b4 Dřívější odjezdy',hide_earlier:'\u25be Skrýt dřívější',show_later:'\u25be Pozdější odjezdy',hide_later:'\u25b4 Méně',no_deps:'V tuto dobu nic neodjíždí.',
 map_fail:'Mapu se nepodařilo načíst.',live_around:'Živě kolem vás',connecting:'Připojuji živá vozidla…',veh1:'<b>{n}</b> vozidlo v pohybu {w}',veh2:'<b>{n}</b> vozidla v pohybu {w}',veh5:'<b>{n}</b> vozidel v pohybu {w}',around_you:'kolem vás',around_x:'kolem místa {x}',radius_note:'Do {n} min chůze ({d}). Změníte v Nastavení.',loc_off_brno:' Poloha je vypnutá, ukazuji centrum Brna.',
-away:'{d} daleko',late:'zpoždění +{n} min',on_time:'včas',show:'Ukázat',nothing_circle:'V kruhu se teď nic nepohybuje. Zkuste v Nastavení delší chůzi.',toward:'Směr {h}',get_off:'vystupte na',stop1:'{n} zastávka',stop2:'{n} zastávky',stop5:'{n} zastávek',arrive:'Příjezd',near_btn:'Co je poblíž: {x}',near_pop:'Oblíbené',near_coffee:'Káva',near_food:'Jídlo',near_drinks:'Pití',near_shop:'Potraviny',near_search:'Hledat poblíž: {x}',near_go:'Hledat',near_none:'Do {d} nic nenalezeno.',near_err:'Místa se nepodařilo načíst.',near_route:'Jet sem',near_src:'Místa z Foursquare',walking_route:'Pěší trasa',
+away:'{d} daleko',late:'zpoždění +{n} min',on_time:'včas',show:'Ukázat',nothing_circle:'V kruhu se teď nic nepohybuje. Zkuste v Nastavení delší chůzi.',toward:'Směr {h}',get_off:'vystupte na',stop1:'{n} zastávka',stop2:'{n} zastávky',stop5:'{n} zastávek',arrive:'Příjezd',near_btn:'Co je poblíž: {x}',near_pop:'Oblíbené',near_coffee:'Káva',near_food:'Jídlo',near_drinks:'Pití',near_shop:'Potraviny',near_search:'Hledat poblíž: {x}',near_go:'Hledat',near_none:'Do {d} nic nenalezeno.',near_err:'Místa se nepodařilo načíst.',near_route:'Jet sem',near_src:'Místa z Foursquare',go_dest:'Nastavit jako cíl',go_dest_s:'Místo cíle {x}',go_via:'Zastavit se tu po cestě',go_via_s:'Potom {n} min pěšky: {x}',go_walk:'Dojít sem po vystoupení',go_walk_s:'{n} min pěšky ze zastávky {s}',after_note:'Zastávka po cestě: {x}, potom {n} min pěšky: {y}.',after_go:'Pokračovat: {y}',after_x:'Zrušit zastávku po cestě',map_full:'Mapa na celou obrazovku',map_exit:'Zavřít mapu na celou obrazovku',walking_route:'Pěší trasa',
 departs_in:'Odjezd za {n} min',departing_now:'Právě odjíždí',on_board:'Ve voze',arriving_s:'Přijede za {n} s',left_ago:'Odjel před {n} min',from_x:'z {x}',their_is:'Jejich {b} je <b>{d}</b> od {x}',your_is:'Váš {b} je <b>{d}</b> od {x}',is_from:'{b} je <b>{d}</b> od {x}',no_train_live:'Živá poloha vlaků zatím není k dispozici',looking_for:'Hledám {b} na cestě k vám…',
 link_copied:'Odkaz zkopírován. Vložte ho do zprávy.',share_fail:'Z tohoto prohlížeče nejde sdílet.',no_favs:'Zatím nemáte žádná oblíbená místa.',favs_title:'Oblíbená místa WATcz-App',favs_text:'Moje oblíbená místa ve WATcz-App ({n}). Klepněte a přidejte si je:',my_route:'Moje trasa:',
 trip_text:'Jedu {c}: odjezd z {f} v {t}, příjezd {a} v {e}. Sledujte můj spoj živě:',trip_text2:'Chytám {c} z {f} v {t}. Sledujte ho živě:',my_trip:'Moje cesta',bad_link:'Odkaz je poškozený.',add_n:'Přidat oblíbená místa ({n})?',add_one:'Přidat toto oblíbené místo?',shared_sfx:' (sdílené)',favs_added:'Oblíbená místa přidána',fav_added:'Oblíbené místo přidáno',shared_trip:'Sdílená cesta',to_x:' do {x}',trip_done:'Tato cesta už skončila.',
@@ -716,6 +733,7 @@ window.addEventListener('appinstalled',()=>track('installed'));
 
 /* ---------- planner UI ---------- */
 function setTo(p){
+  S.after=null; /* a new destination drops any "then on to…" from a stop on the way */
   if(p)track('destination',{source:p.label===tr('home')?'home':p.label===tr('work')?'work':p.label?'favourite':'search'});
   S.to=p;$('#toIn').value=p?(p.label||p.name):'';$('#toX').hidden=!p;
   if(p&&!p.label){store.recents=[{name:p.name,sub:p.sub,lat:p.lat,lon:p.lon}].concat(store.recents.filter(r=>r.name!==p.name)).slice(0,6);save()}
@@ -846,11 +864,18 @@ function renderPlan(){
   const fastest=up.reduce((b,g)=>!b||new Date(g.it.endTime)<new Date(b.it.endTime)?g:b,null);
   const minCh=Math.min(...up.map(g=>legsT(g.it).length));
   const fewest=fastest&&legsT(fastest.it).length>minCh?up.find(g=>legsT(g.it).length===minCh):null;
+  const af=S.after&&S.to?S.after:null;
   out.innerHTML=`<h2>${tr('ways')}</h2>`
+    +(af?`<div class="after"><span>${tr('after_note',{x:`<b>${esc(S.to.label||S.to.name)}</b>`,n:walkMin(S.to,af),y:`<b>${esc(af.label||af.name)}</b>`})}</span><button type="button" id="afterGo">${tr('after_go',{y:esc(af.label||af.name)})}</button><button type="button" class="x" id="afterX" aria-label="${tr('after_x')}">×</button></div>`:'')
     +(S.prevCur?`<button class="pager" id="earlier">${tr('earlier')}</button>`:'')
     +S.groups.map((g,i)=>card(g,i,g===fastest?tr('fastest'):g===fewest?tr('fewest'):'')).join('')
     +(S.nextCur?`<button class="pager" id="later">${tr('later')}</button>`:'')
     +(S.walkOnly?`<div class="card" style="cursor:default"><div class="lv"><span class="big">${Math.round(S.walkOnly.duration/60)}</span><span class="cap">min</span></div><div><div class="via"><b>${tr('walk_all')}</b></div><div class="meta">${km(S.walkOnly.legs.reduce((s,l)=>s+(l.distance||0),0))} · ${tr('no_wait')}</div></div></div>`:'');
+  if(af){
+    /* carry on from the stop on the way: start there, go to the old destination */
+    $('#afterGo').onclick=()=>{const st=S.to;track('near-continue');S.from={name:st.label||st.name,sub:st.sub||'',lat:st.lat,lon:st.lon};$('#fromIn').value=S.from.name;$('#fromX').hidden=false;setTo(af)};
+    $('#afterX').onclick=()=>{S.after=null;renderPlan()};
+  }
   const e=$('#earlier'),l=$('#later');
   if(e)e.onclick=()=>pagePlan(-1,e);
   if(l)l.onclick=()=>pagePlan(1,l);
@@ -961,6 +986,17 @@ function glide(now){
   }
   if(GLIDE.size)requestAnimationFrame(glide);
 }
+/* full-screen map: hides the trip details; Back (or the button again) brings them back */
+function setFull(on){
+  const t=$('#trip'),was=t.classList.contains('full');if(was===on)return;
+  t.classList.toggle('full',on);if(on){history.pushState({full:1},'');track('map-full')}
+  paintFull();if(map)setTimeout(()=>map.invalidateSize(),50);
+}
+function paintFull(){
+  const b=$('#mapFull');if(!b)return;const on=$('#trip').classList.contains('full');
+  b.setAttribute('aria-label',tr(on?'map_exit':'map_full'));b.title=tr(on?'map_exit':'map_full');
+  b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${on?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'}"/></svg>`;
+}
 function ensureMap(){
   if(map||!window.L)return;
   map=L.map('map',{zoomControl:false});
@@ -968,6 +1004,12 @@ function ensureMap(){
   if(CARTO_KEY)L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/${dark?'dark_all':'light_all'}/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(CARTO_KEY)}`,{maxZoom:19,attribution:'&copy; OpenStreetMap contributors, &copy; CARTO'}).addTo(map);
   else L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
   routeLayer=L.layerGroup().addTo(map);vehLayer=L.layerGroup().addTo(map);
+  map.createPane('nearPane').style.zIndex=590; /* place pins: above the route, under live vehicles */
+  const Full=L.Control.extend({options:{position:'topright'},onAdd(){
+    const b=L.DomUtil.create('button','mapfull');b.type='button';b.id='mapFull';
+    L.DomEvent.disableClickPropagation(b);b.onclick=()=>$('#trip').classList.contains('full')?history.back():setFull(true);
+    return b}});
+  map.addControl(new Full());paintFull();
   map.on('zoomend',()=>{const z=map.getZoom();$('#map').style.setProperty('--vs',Math.max(.55,Math.min(1.15,(z-10)/5)))});
 }
 function openTrip(legs,title,follow,again){
@@ -1070,14 +1112,14 @@ $('#steps').addEventListener('click',e=>{
 });
 $('#steps').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.step[data-leg]')){e.preventDefault();e.target.click()}});
 function closeTrip(){
-  $('#trip').hidden=true;S.trip=null;if(ws)ws.close();
+  $('#trip').hidden=true;$('#trip').classList.remove('full');paintFull();S.trip=null;if(ws)ws.close();
   /* "Go here" from the places list: plan to that place instead */
-  if(S.goTo){const p=S.goTo;S.goTo=null;return setTo(p)}
+  if(S.goTo){const p=S.goTo,a=S.goAfter;S.goTo=S.goAfter=null;setTo(p);S.after=a;return}
   if(S.to&&S.paged)renderPlan();else refresh();
 }
 $('#back').onclick=()=>history.back();
 $('#live').addEventListener('click',e=>{if(S.trip&&S.trip.vehicle&&e.target.closest('.l1'))history.back()});
-window.addEventListener('popstate',()=>{if($('#trip').hidden)return;if(S.trip&&S.trip.vehicle&&S.trip.back)S.trip.back();else closeTrip()});
+window.addEventListener('popstate',()=>{if($('#trip').hidden)return;if($('#trip').classList.contains('full'))return setFull(false);if(S.trip&&S.trip.vehicle&&S.trip.back)S.trip.back();else closeTrip()});
 
 function renderSteps(){
   const legs=S.trip.legs;
@@ -1116,25 +1158,74 @@ function nearPlaces(c,query){
   return NEARC.get(k);
 }
 const nearEnd=t=>t&&!t.radar&&!t.vehicle&&t.legs?.length?t.legs.at(-1).to:null;
+/* the stop where you get off the last tram/bus/train, if the trip has one */
+const getOff=t=>{const l=(t?.legs||[]).filter(l=>l.mode!=='WALK').at(-1);return l&&l.to?{name:l.to.name,lat:l.to.lat,lon:l.to.lon,leg:l}:null};
+const walkMin=(a,b)=>Math.max(1,Math.round(dist(a,b)*1.25/mPerMin()));
 function paintNear(){
   const t=S.trip,el=$('#near'),end=nearEnd(t);
   if(!PLACES_RELAY||!end){el.hidden=true;el.innerHTML='';return}
   el.hidden=false;
-  const N=t.near||(t.near={open:false,cat:'pop',q:'',items:[],err:false,loading:false});
+  const N=t.near||(t.near={open:false,cat:'pop',q:'',items:[],err:false,loading:false,sel:null,choose:null});
   const x=esc(placeName(end));
   if(!N.open){el.innerHTML=`<button class="pager open" data-near="1">${tr('near_btn',{x})}</button>`;return}
   el.innerHTML=`<div class="cats" role="group">${NEAR_CATS.map(([c])=>`<button type="button" data-cat="${c}" aria-pressed="${N.cat===c&&!N.q}">${tr('near_'+c)}</button>`).join('')}</div>`
     +`<form id="nearF"><input id="nearIn" type="search" enterkeyhint="search" autocomplete="off" placeholder="${tr('near_search',{x})}" aria-label="${tr('near_search',{x})}" value="${esc(N.q)}"><button>${tr('near_go')}</button></form>`
     +(N.loading?skel(3):N.err?`<div class="empty">${tr('near_err')}</div>`:!N.items.length?`<div class="empty">${tr('near_none',{d:km(NEAR_R)})}</div>`
-      :N.items.map((p,i)=>`<div class="pl"><button type="button" class="nm" data-pl="${i}"><b>${esc(p.name)}</b><small>${esc([p.cat,p.street].filter(Boolean).join(' · '))} · ${km(p.d)}</small></button><button type="button" class="go" data-plgo="${i}">${tr('near_route')}</button></div>`).join(''))
+      :N.items.map((p,i)=>`<div class="pl${N.sel===i?' sel':''}" data-row="${i}"><span class="num" aria-hidden="true">${i+1}</span><button type="button" class="nm" data-pl="${i}"><b>${esc(p.name)}</b><small>${esc([p.cat,p.street].filter(Boolean).join(' · '))} · ${km(p.d)}</small></button><button type="button" class="go" data-plgo="${i}" aria-expanded="${N.choose===i}">${tr('near_route')}</button></div>${N.choose===i?chooser(t,p):''}`).join(''))
     +`<div class="src">${tr('near_src')}</div>`;
+}
+/* "Go here": new destination, a stop on the way, or a walk from where you get off */
+function chooser(t,p){
+  const end=nearEnd(t),x=esc(placeName(end)),off=getOff(t);
+  const opt=(act,b,s)=>`<button type="button" data-act="${act}"><b>${b}</b><small>${s}</small></button>`;
+  return `<div class="choose">${opt('dest',tr('go_dest'),tr('go_dest_s',{x}))}${opt('via',tr('go_via'),tr('go_via_s',{n:walkMin(p,end),x}))}${off?opt('walk',tr('go_walk'),tr('go_walk_s',{n:walkMin(off,p),s:esc(off.name)})):''}</div>`;
+}
+/* numbered pins on the map, matching the numbers in the list; they sit under live vehicles */
+function drawPins(fit){
+  const t=S.trip,N=t?.near;if(!map||!N)return;
+  (t.pins||[]).forEach(m=>routeLayer.removeLayer(m));t.pins=[];
+  if(!N.open||N.loading||!N.items.length)return;
+  t.pins=N.items.map((p,i)=>L.marker([p.lat,p.lon],{pane:'nearPane',icon:pinIcon(i,N.sel===i),zIndexOffset:N.sel===i?1000:-i,title:p.name,alt:p.name})
+    .on('click',()=>selectPlace(i,true)).addTo(routeLayer));
+  if(N.sel!=null&&t.pins[N.sel])t.pins[N.sel].bindTooltip(esc(N.items[N.sel].name),{permanent:true,direction:'top',offset:[0,-16]});
+  if(fit){const end=nearEnd(t);map.fitBounds(L.latLngBounds(N.items.map(p=>[p.lat,p.lon]).concat([[end.lat,end.lon]])),{padding:[36,36],maxZoom:17})}
+}
+const pinIcon=(i,on)=>L.divIcon({className:'',html:`<div class="pin${on?' on':''}">${i+1}</div>`,iconSize:on?[34,34]:[26,26],iconAnchor:on?[17,17]:[13,13]});
+function selectPlace(i,fromMap){
+  const t=S.trip,N=t?.near,p=N?.items[i];if(!p)return;
+  const old=N.sel;N.sel=i;
+  if(t.pins){
+    if(old!=null&&t.pins[old]){t.pins[old].unbindTooltip().setIcon(pinIcon(old,false)).setZIndexOffset(-old)}
+    t.pins[i].setIcon(pinIcon(i,true)).setZIndexOffset(1000).bindTooltip(esc(p.name),{permanent:true,direction:'top',offset:[0,-16]});
+  }
+  document.querySelectorAll('#near .pl').forEach(r=>r.classList.toggle('sel',+r.dataset.row===i));
+  if(fromMap){const r=$(`#near .pl[data-row="${i}"]`);if(r&&!$('#trip').classList.contains('full'))r.scrollIntoView({block:'nearest'})}
+  else if(map)map.setView([p.lat,p.lon],Math.max(map.getZoom(),17));
+}
+/* walk from the stop where you get off to the place, instead of to the old destination */
+async function walkAfter(t,p){
+  const off=getOff(t),l=off.leg,i=t.legs.indexOf(l);
+  const start=l.endTime||l.startTime;
+  let w;
+  try{
+    const q=new URLSearchParams({fromPlace:`${off.lat},${off.lon}`,toPlace:`${p.lat},${p.lon}`,time:new Date(start).toISOString(),directModes:'WALK',maxDirectTime:3600,numItineraries:1});
+    const d=await fetchPlan(q.toString());
+    w=(d.direct||[]).map(it=>it.legs.length===1&&it.legs[0].mode==='WALK'?it.legs[0]:null).find(Boolean);
+  }catch(e){}
+  if(!w){const m=dist(off,p)*1.25;w={mode:'WALK',distance:m,duration:m/mPerMin()*60}}
+  const s=+new Date(start);
+  w={...w,mode:'WALK',from:{...(w.from||{}),name:off.name,lat:off.lat,lon:off.lon},to:{...(w.to||{}),name:p.name,lat:p.lat,lon:p.lon},
+    startTime:new Date(s).toISOString(),endTime:new Date(s+w.duration*1000).toISOString()};
+  if(S.trip!==t)return;
+  openTrip([...t.legs.slice(0,i+1),w],tr('trip_to',{x:p.name}),t.follow,true);
 }
 async function loadNear(){
   const t=S.trip,N=t.near,end=nearEnd(t);if(!end)return;
   N.loading=true;N.err=false;paintNear();
+  N.sel=N.choose=null;drawPins(false);
   try{const r=await nearPlaces(end,N.q||NEAR_CATS.find(c=>c[0]===N.cat)[1]);if(S.trip!==t)return;N.items=r.map(p=>({...p,d:dist(end,p)})).sort((a,b)=>N.q||N.cat!=='pop'?a.d-b.d:0)}
   catch(e){if(S.trip!==t)return;N.err=true;N.items=[]}
-  N.loading=false;paintNear();
+  N.loading=false;paintNear();drawPins(true);
 }
 $('#near').addEventListener('click',e=>{
   const t=S.trip,N=t?.near;if(!N)return;
@@ -1142,15 +1233,19 @@ $('#near').addEventListener('click',e=>{
   const c=e.target.closest('[data-cat]');
   if(c){N.cat=c.dataset.cat;N.q='';track('near-category',{c:N.cat});loadNear();return}
   const a=e.target.closest('[data-pl]');
-  if(a&&map){
-    /* show the place on the map */
-    const p=N.items[+a.dataset.pl];if(!p)return;
-    if(t.nearMk)routeLayer.removeLayer(t.nearMk);
-    t.nearMk=L.circleMarker([p.lat,p.lon],{radius:9,color:'#111',weight:2,fillColor:'#ffb300',fillOpacity:1}).bindTooltip(esc(p.name),{permanent:true,direction:'top',offset:[0,-8]}).addTo(routeLayer);
-    map.setView([p.lat,p.lon],17);return;
-  }
+  if(a){selectPlace(+a.dataset.pl,false);return}
   const g=e.target.closest('[data-plgo]');
-  if(g){const p=N.items[+g.dataset.plgo];if(!p)return;track('near-go');S.goTo={name:p.name,sub:p.cat,lat:p.lat,lon:p.lon};history.back()}
+  if(g){const i=+g.dataset.plgo;N.choose=N.choose===i?null:i;paintNear();if(N.choose!=null)selectPlace(i,false);return}
+  const b=e.target.closest('[data-act]');
+  if(b&&N.choose!=null){
+    const p=N.items[N.choose],act=b.dataset.act;if(!p)return;
+    track('near-go',{how:act});
+    const place={name:p.name,sub:p.cat,lat:p.lat,lon:p.lon};
+    if(act==='walk'){b.disabled=true;b.querySelector('small').textContent=tr('loading');walkAfter(t,p);return}
+    /* "via": go to the place first; the results then offer to carry on to the old destination */
+    const end=nearEnd(t);
+    S.goTo=place;S.goAfter=act==='via'?(S.to?{...S.to}:{name:placeName(end),lat:end.lat,lon:end.lon}):null;history.back();
+  }
 });
 $('#near').addEventListener('submit',e=>{
   e.preventDefault();const N=S.trip?.near;if(!N)return;
@@ -1526,7 +1621,10 @@ $('#fbSend').onclick=async()=>{
 /* ---------- changelog ---------- */
 const CHANGES={
 en:[
- {v:'0.14-beta',n:['Under a route, tap “What’s near” to see popular places around where you’re going: coffee, food, drinks, groceries, or search for something. Tap a place to see it on the map, or “Go here” to plan a route to it']},
+ {v:'0.14-beta.2',n:['Under a route, tap “What’s near” to see popular places around where you’re going: coffee, food, drinks, groceries, or search for something',
+  'Places are numbered, with matching pins on the map. Tap a pin or a place to highlight it',
+  '“Go here”: make it your destination, stop there on the way, or walk there after getting off',
+  'Full-screen map button in the top corner of the map']},
  {v:'0.13',f:[
   '“Earlier departures” now lists every trip that has already left, each with its arrival time, handy when you’re already on board. Before, trips on the same line were hidden behind “Last one left at”',
   'Searching for an exact address such as “Čebín 272” now shows that address first',
@@ -1570,7 +1668,10 @@ en:[
   f:['Stop names always stay in Czech, to match the signs and displays','\u201cStand\u201d is now \u201cPlatform\u201d']}
 ],
 cs:[
- {v:'0.14-beta',n:['Pod trasou klepněte na „Co je poblíž“ a uvidíte oblíbená místa v cíli: kávu, jídlo, pití, potraviny, nebo si něco vyhledejte. Klepnutím místo ukážete na mapě, „Jet sem“ k němu naplánuje trasu']},
+ {v:'0.14-beta.2',n:['Pod trasou klepněte na „Co je poblíž“ a uvidíte oblíbená místa v cíli: kávu, jídlo, pití, potraviny, nebo si něco vyhledejte',
+  'Místa jsou očíslovaná a na mapě mají stejně očíslované špendlíky. Klepnutím na špendlík nebo místo ho zvýrazníte',
+  '„Jet sem“: nastavit jako cíl, zastavit se tu po cestě, nebo sem dojít po vystoupení',
+  'Tlačítko pro mapu na celou obrazovku v rohu mapy']},
  {v:'0.13',f:[
   '„Dřívější odjezdy“ teď ukážou každý spoj, který už odjel, i s časem příjezdu – hodí se, když už sedíte ve voze. Dřív se spoje stejné linky schovaly za „Poslední odjel v“',
   'Hledání přesné adresy, např. „Čebín 272“, ji teď ukáže jako první',
