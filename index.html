@@ -124,6 +124,20 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
 .pulse.off{background:var(--mute);animation:none}
 @keyframes pu{70%{box-shadow:0 0 0 10px rgba(10,138,85,0)}100%{box-shadow:0 0 0 0 rgba(10,138,85,0)}}
 .steps{flex:1;overflow:auto;padding:8px 16px calc(16px + env(safe-area-inset-bottom))}
+#near{padding-top:14px}
+#near .open{display:flex;align-items:center;justify-content:center;gap:8px}
+#near .cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+#near .cats button{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px}
+#near .cats button[aria-pressed="true"]{background:#ffb300;border-color:#ffb300;color:#111}
+#near form{display:flex;gap:8px;margin-bottom:6px}
+#near input{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 12px;font:inherit;font-size:16px}
+#near form button{min-width:44px;min-height:44px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:700;padding:0 14px}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.pl b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl small{display:block;color:var(--mute)}
+.pl .go{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;min-height:44px;padding:0 10px;font-weight:600}
+.pl .nm{border:0;background:transparent;color:inherit;text-align:left;padding:0;min-height:44px;font:inherit;cursor:pointer}
+#near .src{color:var(--mute);font-size:12px;margin-top:10px}
 .step{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
 .step .tm{font-weight:700;text-align:right;white-space:nowrap}
 .step small{display:block;color:var(--mute);font-size:13px}
@@ -245,7 +259,7 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
   <div class="bar"><button class="icon" id="back" data-ia="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button><div class="t" id="tripT"></div><button class="icon" id="shareTrip" data-ia="share_trip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div>
   <div id="map"></div>
   <div class="live" id="live"></div>
-  <div class="steps" id="steps"></div>
+  <div class="steps" id="scroller"><div id="steps"></div><div id="near" hidden></div></div>
 </section>
 
 <div id="sheet" hidden><div class="pane">
@@ -319,7 +333,10 @@ const CARTO_KEY='cb1_5iix_1_716e7100f0068780881e6189';
 const FEEDBACK_KEY='cd29dc35-4c5b-4ae1-b160-c74fe7ad90aa';
 /* Usage stats: paste your Umami website ID here (cloud.umami.is). Empty = no tracking at all. */
 const UMAMI_ID='c4ae5b1a-9d0d-4188-8879-0bdffba30498';
-const APP_VERSION='0.12';
+/* Places near your destination: address of the places relay (Cloudflare Worker in the relay folder,
+   which holds the Foursquare key). Empty = the "What's near" section is hidden. */
+const PLACES_RELAY='';
+const APP_VERSION='0.13';
 /* The welcome popup shows once per device for each new version. */
 const WELCOME_ID=APP_VERSION;
 const API='https://api.transitous.org/api';
@@ -351,7 +368,7 @@ no_conn:'<b>No connections found.</b><br>Try a different time, or allow a longer
 walk_to:'Walk {n} min to ',from_:'From ',stand:'platform {s}',arrive_l:'arrive',chg1:'{n} change',chg5:'{n} changes',last_left:'Last one left at {t}',same_way:'Same way also at {l}',
 leaving_near:'Leaving near you',near_from:'Near you from {t}',loc_off_near:'<b>Location is off.</b> Allow location to see departures around you, or type a destination above.',err_stops:'Couldn’t load nearby stops.',no_stops:'<b>No stops within a {n}-minute walk.</b><br>Try a longer walk in Settings.',min_walk:'{n} min walk',show_earlier:'\u25b4 Show earlier',hide_earlier:'\u25be Hide earlier',show_later:'\u25be Show later',hide_later:'\u25b4 Show fewer',no_deps:'No departures around this time.',
 map_fail:'Map couldn’t load.',live_around:'Live around you',connecting:'Connecting to live vehicles…',veh1:'<b>{n}</b> vehicle moving {w}',veh5:'<b>{n}</b> vehicles moving {w}',around_you:'around you',around_x:'around {x}',radius_note:'Within a {n}-minute walk ({d}). Change it in Settings.',loc_off_brno:' Location is off, showing Brno centre.',
-away:'{d} away',late:'+{n} min late',on_time:'on time',show:'Show',nothing_circle:'Nothing moving inside the circle right now. Try a longer walk in Settings.',toward:'Toward {h}',get_off:'get off at',stop1:'{n} stop',stop5:'{n} stops',arrive:'Arrive',walking_route:'Walking route',
+away:'{d} away',late:'+{n} min late',on_time:'on time',show:'Show',nothing_circle:'Nothing moving inside the circle right now. Try a longer walk in Settings.',toward:'Toward {h}',get_off:'get off at',stop1:'{n} stop',stop5:'{n} stops',arrive:'Arrive',near_btn:'What’s near {x}?',near_pop:'Popular',near_coffee:'Coffee',near_food:'Food',near_drinks:'Drinks',near_shop:'Groceries',near_search:'Search near {x}',near_go:'Search',near_none:'Nothing found within {d}.',near_err:'Couldn’t load places.',near_route:'Go here',near_src:'Places from Foursquare',walking_route:'Walking route',
 departs_in:'Departs in {n} min',departing_now:'Departing now',on_board:'On board',arriving_s:'Arriving in {n} s',left_ago:'Left {n} min ago',from_x:'from {x}',their_is:'Their {b} is <b>{d}</b> from {x}',your_is:'Your {b} is <b>{d}</b> from {x}',is_from:'{b} is <b>{d}</b> from {x}',no_train_live:'Live position isn’t available for trains yet',looking_for:'Looking for {b} on its way to you…',
 link_copied:'Link copied. Paste it into a message.',share_fail:'Couldn’t share from this browser.',no_favs:'No favourites to share yet.',favs_title:'WATcz-App favourites',favs_text:'My {n} WATcz-App favourites. Tap to add them:',my_route:'My route:',
 trip_text:'I’m taking {c}: leaving {f} at {t}, arriving {a} at {e}. Follow my tram live:',trip_text2:'I’m catching {c} from {f} at {t}. Follow it live:',my_trip:'My trip',bad_link:'That link looks broken.',add_n:'Add {n} favourites?',add_one:'Add this favourite?',shared_sfx:' (shared)',favs_added:'Favourites added',fav_added:'Favourite added',shared_trip:'Shared trip',to_x:' to {x}',trip_done:'This trip has already finished.',
@@ -366,7 +383,7 @@ no_conn:'<b>Žádné spojení.</b><br>Zkuste jiný čas, nebo v Nastavení povol
 walk_to:'{n} min pěšky na ',from_:'Z ',stand:'nástupiště {s}',arrive_l:'příjezd',chg1:'{n} přestup',chg2:'{n} přestupy',chg5:'{n} přestupů',last_left:'Poslední odjel v {t}',same_way:'Stejnou cestou také v {l}',
 leaving_near:'Odjezdy kolem vás',near_from:'Kolem vás od {t}',loc_off_near:'<b>Poloha je vypnutá.</b> Povolte polohu a uvidíte odjezdy kolem sebe, nebo nahoře zadejte cíl.',err_stops:'Okolní zastávky se nepodařilo načíst.',no_stops:'<b>Do {n} min chůze není žádná zastávka.</b><br>Zkuste v Nastavení delší chůzi.',min_walk:'{n} min pěšky',show_earlier:'\u25b4 Dřívější odjezdy',hide_earlier:'\u25be Skrýt dřívější',show_later:'\u25be Pozdější odjezdy',hide_later:'\u25b4 Méně',no_deps:'V tuto dobu nic neodjíždí.',
 map_fail:'Mapu se nepodařilo načíst.',live_around:'Živě kolem vás',connecting:'Připojuji živá vozidla…',veh1:'<b>{n}</b> vozidlo v pohybu {w}',veh2:'<b>{n}</b> vozidla v pohybu {w}',veh5:'<b>{n}</b> vozidel v pohybu {w}',around_you:'kolem vás',around_x:'kolem místa {x}',radius_note:'Do {n} min chůze ({d}). Změníte v Nastavení.',loc_off_brno:' Poloha je vypnutá, ukazuji centrum Brna.',
-away:'{d} daleko',late:'zpoždění +{n} min',on_time:'včas',show:'Ukázat',nothing_circle:'V kruhu se teď nic nepohybuje. Zkuste v Nastavení delší chůzi.',toward:'Směr {h}',get_off:'vystupte na',stop1:'{n} zastávka',stop2:'{n} zastávky',stop5:'{n} zastávek',arrive:'Příjezd',walking_route:'Pěší trasa',
+away:'{d} daleko',late:'zpoždění +{n} min',on_time:'včas',show:'Ukázat',nothing_circle:'V kruhu se teď nic nepohybuje. Zkuste v Nastavení delší chůzi.',toward:'Směr {h}',get_off:'vystupte na',stop1:'{n} zastávka',stop2:'{n} zastávky',stop5:'{n} zastávek',arrive:'Příjezd',near_btn:'Co je poblíž: {x}',near_pop:'Oblíbené',near_coffee:'Káva',near_food:'Jídlo',near_drinks:'Pití',near_shop:'Potraviny',near_search:'Hledat poblíž: {x}',near_go:'Hledat',near_none:'Do {d} nic nenalezeno.',near_err:'Místa se nepodařilo načíst.',near_route:'Jet sem',near_src:'Místa z Foursquare',walking_route:'Pěší trasa',
 departs_in:'Odjezd za {n} min',departing_now:'Právě odjíždí',on_board:'Ve voze',arriving_s:'Přijede za {n} s',left_ago:'Odjel před {n} min',from_x:'z {x}',their_is:'Jejich {b} je <b>{d}</b> od {x}',your_is:'Váš {b} je <b>{d}</b> od {x}',is_from:'{b} je <b>{d}</b> od {x}',no_train_live:'Živá poloha vlaků zatím není k dispozici',looking_for:'Hledám {b} na cestě k vám…',
 link_copied:'Odkaz zkopírován. Vložte ho do zprávy.',share_fail:'Z tohoto prohlížeče nejde sdílet.',no_favs:'Zatím nemáte žádná oblíbená místa.',favs_title:'Oblíbená místa WATcz-App',favs_text:'Moje oblíbená místa ve WATcz-App ({n}). Klepněte a přidejte si je:',my_route:'Moje trasa:',
 trip_text:'Jedu {c}: odjezd z {f} v {t}, příjezd {a} v {e}. Sledujte můj spoj živě:',trip_text2:'Chytám {c} z {f} v {t}. Sledujte ho živě:',my_trip:'Moje cesta',bad_link:'Odkaz je poškozený.',add_n:'Přidat oblíbená místa ({n})?',add_one:'Přidat toto oblíbené místo?',shared_sfx:' (sdílené)',favs_added:'Oblíbená místa přidána',fav_added:'Oblíbené místo přidáno',shared_trip:'Sdílená cesta',to_x:' do {x}',trip_done:'Tato cesta už skončila.',
@@ -551,16 +568,23 @@ function autocomplete(input,list,onPick,withFavs=true){
     const p=list._items[+li.dataset.i];list.hidden=true;
     onPick({name:p.name,sub:p.sub||'',lat:p.lat,lon:p.lon,label:p.label});
   });
+  let rk={qn:'',rn:'',st:false};
   async function run(q){
     const my=++seq,qn=norm(q);
+    /* "Čebín nádraží": also look up the town on its own and keep its train stations,
+       because stations are often named just after the town (e.g. "Cebin") */
+    const rest=q.replace(STATION_WORDS,' ').replace(/\s+/g,' ').trim(),st=rest!==q&&rest.length>=2;
+    rk={qn,rn:st?norm(rest):'',st};
     /* 1. favourites (and recent places) as chips */
     const local=withFavs?favs().filter(p=>norm((p.label||'')+' '+p.name).includes(qn)):[];
     render(local,[],true);
-    const b=origin(),e=encodeURIComponent(q);
+    const b=origin();
+    const geo=t=>{const e=encodeURIComponent(t);return getJSON([`${API}/v1/geocode?text=${e}&language=cs&place=${b.lat},${b.lon}`,`${API}/v1/geocode?text=${e}`]).catch(()=>[])};
+    const mk=x=>{const k=placeKind(x);return {name:k==='station'?stationName(x):x.type==='ADDRESS'&&x.street&&x.houseNumber&&!x.name.includes(x.houseNumber)?`${x.street} ${x.houseNumber}`:x.name,k,sub:placeSub(k,x.areas,x.name),lat:x.lat,lon:x.lon,type:x.type,id:x.id}};
     let res=[];
     try{
-      const m=await getJSON([`${API}/v1/geocode?text=${e}&language=cs&place=${b.lat},${b.lon}`,`${API}/v1/geocode?text=${e}`]);
-      res=(m||[]).map(x=>{const k=placeKind(x);return {name:x.type==='ADDRESS'&&x.street&&x.houseNumber&&!x.name.includes(x.houseNumber)?`${x.street} ${x.houseNumber}`:x.name,k,sub:placeSub(k,x.areas,x.name),lat:x.lat,lon:x.lon,type:x.type,id:x.id}});
+      const [m,m2]=await Promise.all([geo(q),st?geo(rest):[]]);
+      res=(m||[]).map(mk).concat((m2||[]).map(mk).filter(x=>x.k==='station'));
     }catch(err){}
     if(my!==seq)return;
     /* top up towns, streets and addresses from OpenStreetMap when the planner found few */
@@ -580,14 +604,16 @@ function autocomplete(input,list,onPick,withFavs=true){
   }
   function render(local,res,loading){
     const here=origin(),seen=new Map();
-    const byDist=(a,b)=>a.d-b.d;
-    res=res.map(x=>({...x,d:dist(here,x)})).filter(x=>x.d<FAR_MAX);
+    /* what you typed exactly first, then names starting with it, then the rest; closest first within each */
+    const rank=x=>{const n=norm(x.name),{qn,rn,st}=rk;return (st&&x.k==='station'?-1:0)+(n===qn||n===rn?0:n.startsWith(qn)||(rn&&n.startsWith(rn))?1:2)};
+    const byDist=(a,b)=>a.r-b.r||a.d-b.d;
+    res=res.map(x=>({...x,d:dist(here,x),r:rank(x)})).filter(x=>x.d<FAR_MAX);
     /* one row per name; platforms of the same stop are merged (their ids kept for the line lookup) */
-    const pick=ks=>{const out=[];for(const x of res){if(!ks.includes(x.k))continue;const key=x.k+norm(x.name)+(x.k==='town'?x.sub:'');const f=seen.get(key);if(f){if(x.id&&dist(f,x)<400)f.ids.push(x.id);continue}const c={...x,ids:x.id?[x.id]:[]};seen.set(key,c);out.push(c)}return out.sort(byDist)};
+    const pick=ks=>{const out=[];for(const x of res){if(!ks.includes(x.k))continue;const key=x.k+norm(x.name)+(x.k==='town'?x.sub:'');const f=seen.get(key);if(f){if(x.id&&dist(f,x)<400&&!f.ids.includes(x.id))f.ids.push(x.id);continue}const c={...x,ids:x.id?[x.id]:[]};seen.set(key,c);out.push(c)}return out.sort(byDist)};
     const near=x=>x.d<=FAR_NEAR,far=x=>x.d>FAR_NEAR;
     const all={stops:pick(['stop','station']),places:pick(['town','place']),addr:pick(['street','address'])};
-    /* nearby results in their groups (closest first); far-away ones together at the bottom */
-    const groups=[['grp_stops',all.stops.filter(near).slice(0,6)],['grp_places',all.places.filter(near).sort((x,y)=>(x.k==='town'?0:1)-(y.k==='town'?0:1)||x.d-y.d).slice(0,4)],['grp_addr',all.addr.filter(near).slice(0,5)],
+    /* nearby results in their groups; far-away ones together at the bottom */
+    const groups=[['grp_stops',all.stops.filter(near).slice(0,6)],['grp_places',all.places.filter(near).sort((x,y)=>x.r-y.r||(x.k==='town'?0:1)-(y.k==='town'?0:1)||x.d-y.d).slice(0,4)],['grp_addr',all.addr.filter(near).slice(0,5)],
       ['grp_far',[...all.stops,...all.places,...all.addr].filter(far).sort(byDist).slice(0,5)]];
     const items=[...local,...groups.flatMap(g=>g[1])];list._items=items;
     let i=0,h='';
@@ -632,11 +658,19 @@ const KICON={
   street:KSVG('<path d="M8 3 5 21M16 3l3 18"/><path d="M12 4v3M12 10.5v3M12 17v3"/>'),
   address:KSVG('<path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>')
 };
+/* words that mean "train station" in a search; Czech letters need explicit spaces, not \b */
+const STATION_WORDS=/(^|\s)(nádraží|nadrazi|nádr\.?|nadr\.?|žst\.?|zst\.?|žel\.?\s?st\.?|zel\.?\s?st\.?|vlak|vlakové|vlakove|station|train)(?=\s|$)/gi;
+const RAIL_MODES=/RAIL|LONG_DISTANCE|SUBURBAN|NIGHT_RAIL|HIGHSPEED/;
 function placeKind(x){
-  if(x.type==='STOP')return /žel\.? ?st|nádraží|station|\bhl\.? ?n\./i.test(x.name)?'station':'stop';
+  if(x.type==='STOP')return RAIL_MODES.test((x.modes||[]).join())||/žel\.? ?st|nádraží|station|\bhl\.? ?n\./i.test(x.name)?'station':'stop';
   if(x.type==='ADDRESS')return x.houseNumber?'address':'street';
   const own=(x.areas||[]).find(a=>norm(a.name)===norm(x.name));
   return own?'town':'place';
+}
+/* train data sometimes names a station without accents ("Cebin"); show the town's proper name ("Čebín") */
+function stationName(x){
+  const t=(x.areas||[]).find(a=>a.default)||(x.areas||[]).find(a=>a.adminLevel===8);
+  return t&&t.name!==x.name&&norm(t.name)===norm(x.name)?t.name:x.name;
 }
 function osmKind(x){
   const t=x.addresstype||x.type||'';
@@ -766,7 +800,7 @@ async function plan(){
     const m=[];if(modeOn('tram'))m.push('TRAM');if(modeOn('bus')||modeOn('trolley'))m.push('BUS','COACH');if(modeOn('train'))m.push('RAIL');m.push('FERRY');
     q.set('transitModes',m.join(','));
   }
-  S.planQ=q.toString();S.paged=false;
+  S.planQ=q.toString();S.paged=false;S.showPast=false;
   let d;
   try{d=await fetchPlan(S.planQ)}catch(e){return fail(tr('err_routes'))}
   S.itins=d.itineraries||[];S.prevCur=d.previousPageCursor;S.nextCur=d.nextPageCursor;
@@ -779,7 +813,7 @@ const planDelays=()=>updateDelays(S.itins.map(it=>legsT(it)[0]).filter(Boolean),
 const fetchPlan=q=>getJSON(['v5','v4','v3','v2'].map(v=>`${API}/${v}/plan?${q}`));
 async function pagePlan(dir,btn){
   const c=dir<0?S.prevCur:S.nextCur;if(!c)return;
-  btn.textContent=tr('loading');btn.disabled=true;S.paged=true;track(dir<0?'earlier':'later');
+  btn.textContent=tr('loading');btn.disabled=true;S.paged=true;if(dir<0)S.showPast=true;track(dir<0?'earlier':'later');
   const q=new URLSearchParams(S.planQ);q.set('pageCursor',c);
   try{
     const d=await fetchPlan(q.toString()),its=d.itineraries||[];
@@ -800,9 +834,12 @@ function renderPlan(){
       const k=sig+legsT(it)[0].startTime;if(seen.has(k))return;seen.add(k);
       if(!groups.has(sig))groups.set(sig,[]);groups.get(sig).push(it);
     });
-  S.groups=[...groups.values()].map(items=>{
+  S.groups=[...groups.values()].flatMap(items=>{
     let mi=items.findIndex(it=>minsTo(leaveReal(it))>=0);if(mi<0)mi=items.length-1;
-    return {it:items[mi],past:items.slice(0,mi),more:items.slice(mi+1)};
+    const g={it:items[mi],past:items.slice(0,mi),more:items.slice(mi+1)};
+    /* after "Earlier departures", every trip that has left gets its own card, so you can find the one you're on */
+    if(!S.showPast||!g.past.length)return [g];
+    return [...g.past.map(x=>({it:x,past:[],more:[]})),{...g,past:[]}];
   }).sort((a,b)=>leaveReal(a.it)-leaveReal(b.it));
   if(!S.groups.length&&!S.walkOnly){out.innerHTML=`<h2>${tr('ways')}</h2><div class="empty">${tr('no_conn')}</div>`;return}
   const up=S.groups.filter(g=>minsTo(leaveReal(g.it))>=0);
@@ -832,7 +869,7 @@ function card(g,i,tag){
     <div><div class="chain">${tl.map(l=>badge(l.mode,lineOf(l))).join('<i class="arr"></i>')}</div>
       <div class="via">${w1?tr('walk_to',{n:w1}):tr('from_')}<b>${esc(f.from.name)}</b>${f.from.track?' · '+tr('stand',{s:esc(f.from.track)}):''}</div>
       <div class="meta">${hm(shownMs(f))}${delayTag(f)} · ${tr('arrive_l')} <b>${hm(arrive)}</b> · ${Math.round(it.duration/60)} min${ch?` · ${pl(ch,'chg')}`:''}</div>
-      ${last?`<div class="more">${tr('last_left',{t:hm(legsT(last)[0].startTime)})} (<span data-t="${esc(legsT(last)[0].startTime)}">${countdown(legsT(last)[0].startTime)}</span>)</div>`:''}
+      ${last?`<div class="more">${tr('last_left',{t:hm(legsT(last)[0].startTime)})}${minsTo(legsT(last)[0].startTime)>=-59?` (<span data-t="${esc(legsT(last)[0].startTime)}">${countdown(legsT(last)[0].startTime)}</span>)`:''}</div>`:''}
       ${more.length?`<div class="more">${tr('same_way',{l:more.join(', ')})}</div>`:''}
     </div>${tag?`<span class="tag">${tag}</span>`:''}</button>`;
 }
@@ -939,9 +976,10 @@ function openTrip(legs,title,follow,again){
   $('#tripT').textContent=title;$('#trip').hidden=false;
   if(!again)history.pushState({trip:1},'');
   ensureMap();
-  if(!map){$('#live').innerHTML=`<div class="l1">${tr('map_fail')}</div>`;renderSteps();return}
+  if(!map){$('#live').innerHTML=`<div class="l1">${tr('map_fail')}</div>`;renderSteps();paintNear();return}
   setTimeout(()=>map.invalidateSize(),50);
   routeLayer.clearLayers();vehLayer.clearLayers();VM.clear();GLIDE.clear();
+  paintNear();
   const pts=[];
   legs.forEach(l=>{
     const g=l.legGeometry?decode(l.legGeometry.points,l.legGeometry.precision):l.to?[[l.from.lat,l.from.lon],[l.to.lat,l.to.lon]]:[[l.from.lat,l.from.lon]];
@@ -965,7 +1003,7 @@ function openRadar(again){
   $('#tripT').textContent=tr('live_around');$('#shareTrip').hidden=true;$('#trip').hidden=false;
   if(!again)history.pushState({trip:1},'');
   ensureMap();
-  $('#steps').innerHTML='';
+  $('#steps').innerHTML='';paintNear();
   if(!map){$('#live').innerHTML=`<div class="l1">${tr('map_fail')}</div>`;return}
   setTimeout(()=>map.invalidateSize(),50);
   routeLayer.clearLayers();vehLayer.clearLayers();VM.clear();GLIDE.clear();
@@ -1031,7 +1069,12 @@ $('#steps').addEventListener('click',e=>{
   const x=t.list[+b.dataset.v];if(x)openVehicle(x.v.id);
 });
 $('#steps').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.step[data-leg]')){e.preventDefault();e.target.click()}});
-function closeTrip(){$('#trip').hidden=true;S.trip=null;if(ws)ws.close();if(S.to&&S.paged)renderPlan();else refresh()}
+function closeTrip(){
+  $('#trip').hidden=true;S.trip=null;if(ws)ws.close();
+  /* "Go here" from the places list: plan to that place instead */
+  if(S.goTo){const p=S.goTo;S.goTo=null;return setTo(p)}
+  if(S.to&&S.paged)renderPlan();else refresh();
+}
 $('#back').onclick=()=>history.back();
 $('#live').addEventListener('click',e=>{if(S.trip&&S.trip.vehicle&&e.target.closest('.l1'))history.back()});
 window.addEventListener('popstate',()=>{if($('#trip').hidden)return;if(S.trip&&S.trip.vehicle&&S.trip.back)S.trip.back();else closeTrip()});
@@ -1053,6 +1096,66 @@ function renderSteps(){
     return `<div class="step tap${open?' open':''}" data-leg="${li}" role="button" tabindex="0" aria-expanded="${open}"><span>${badge(l.mode,lineOf(l))}</span><span><b>${esc(l.from.name)}</b>${l.from.track?' · '+tr('stand',{s:esc(l.from.track)}):''}<small>${tr('toward',{h:esc(l.headsign||'')})}${l.to?` · ${tr('get_off')} <b>${esc(l.to.name)}</b> (${pl(n,'stop')})`:''}</small></span><span class="tm">${hm(shownMs(l))}${delayTag(l)}<span class="chev" aria-hidden="true">▾</span></span></div>${x}`;
   }).join('')+(legs.at(-1).to?`<div class="step"><span></span><span><b>${tr('arrive')}</b></span><span class="tm">${hm(legs.at(-1).endTime)}</span></div>`:'');
 }
+
+/* ---------- places near the destination (Foursquare) ---------- */
+/* A button under "Arrive" opens popular places around where you're going, with quick categories and a search.
+   Only what you tap is fetched (once per place and category per session), to stay inside the free tier. */
+const NEAR_R=600,NEAR_CATS=[['pop',''],['coffee','coffee'],['food','restaurant'],['drinks','bar'],['shop','supermarket']];
+const NEARC=new Map();
+function nearPlaces(c,query){
+  const k=`${c.lat.toFixed(4)},${c.lon.toFixed(4)}|${query}`;
+  if(!NEARC.has(k)){
+    /* a plain request to the relay (no extra headers, so the browser needs no pre-check); the relay adds the key */
+    const q=new URLSearchParams({ll:`${c.lat.toFixed(5)},${c.lon.toFixed(5)}`,radius:NEAR_R,limit:15,sort:query?'RELEVANCE':'POPULARITY',lang:LANG});
+    if(query)q.set('query',query);
+    NEARC.set(k,fetch(`${PLACES_RELAY.replace(/\/$/,'')}/search?${q}`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+      .then(d=>(d.results||[]).map(x=>({name:String(x.name||''),cat:String(x.categories?.[0]?.name||''),street:String(x.location?.address||''),
+        lat:+(x.latitude??x.geocodes?.main?.latitude),lon:+(x.longitude??x.geocodes?.main?.longitude)})).filter(p=>p.name&&isFinite(p.lat)&&isFinite(p.lon)))
+      .catch(e=>{NEARC.delete(k);throw e}));
+  }
+  return NEARC.get(k);
+}
+const nearEnd=t=>t&&!t.radar&&!t.vehicle&&t.legs?.length?t.legs.at(-1).to:null;
+function paintNear(){
+  const t=S.trip,el=$('#near'),end=nearEnd(t);
+  if(!PLACES_RELAY||!end){el.hidden=true;el.innerHTML='';return}
+  el.hidden=false;
+  const N=t.near||(t.near={open:false,cat:'pop',q:'',items:[],err:false,loading:false});
+  const x=esc(placeName(end));
+  if(!N.open){el.innerHTML=`<button class="pager open" data-near="1">${tr('near_btn',{x})}</button>`;return}
+  el.innerHTML=`<div class="cats" role="group">${NEAR_CATS.map(([c])=>`<button type="button" data-cat="${c}" aria-pressed="${N.cat===c&&!N.q}">${tr('near_'+c)}</button>`).join('')}</div>`
+    +`<form id="nearF"><input id="nearIn" type="search" enterkeyhint="search" autocomplete="off" placeholder="${tr('near_search',{x})}" aria-label="${tr('near_search',{x})}" value="${esc(N.q)}"><button>${tr('near_go')}</button></form>`
+    +(N.loading?skel(3):N.err?`<div class="empty">${tr('near_err')}</div>`:!N.items.length?`<div class="empty">${tr('near_none',{d:km(NEAR_R)})}</div>`
+      :N.items.map((p,i)=>`<div class="pl"><button type="button" class="nm" data-pl="${i}"><b>${esc(p.name)}</b><small>${esc([p.cat,p.street].filter(Boolean).join(' · '))} · ${km(p.d)}</small></button><button type="button" class="go" data-plgo="${i}">${tr('near_route')}</button></div>`).join(''))
+    +`<div class="src">${tr('near_src')}</div>`;
+}
+async function loadNear(){
+  const t=S.trip,N=t.near,end=nearEnd(t);if(!end)return;
+  N.loading=true;N.err=false;paintNear();
+  try{const r=await nearPlaces(end,N.q||NEAR_CATS.find(c=>c[0]===N.cat)[1]);if(S.trip!==t)return;N.items=r.map(p=>({...p,d:dist(end,p)})).sort((a,b)=>N.q||N.cat!=='pop'?a.d-b.d:0)}
+  catch(e){if(S.trip!==t)return;N.err=true;N.items=[]}
+  N.loading=false;paintNear();
+}
+$('#near').addEventListener('click',e=>{
+  const t=S.trip,N=t?.near;if(!N)return;
+  if(e.target.closest('[data-near]')){N.open=true;track('near-open');loadNear().then(()=>$('#near').scrollIntoView({block:'start'}));return}
+  const c=e.target.closest('[data-cat]');
+  if(c){N.cat=c.dataset.cat;N.q='';track('near-category',{c:N.cat});loadNear();return}
+  const a=e.target.closest('[data-pl]');
+  if(a&&map){
+    /* show the place on the map */
+    const p=N.items[+a.dataset.pl];if(!p)return;
+    if(t.nearMk)routeLayer.removeLayer(t.nearMk);
+    t.nearMk=L.circleMarker([p.lat,p.lon],{radius:9,color:'#111',weight:2,fillColor:'#ffb300',fillOpacity:1}).bindTooltip(esc(p.name),{permanent:true,direction:'top',offset:[0,-8]}).addTo(routeLayer);
+    map.setView([p.lat,p.lon],17);return;
+  }
+  const g=e.target.closest('[data-plgo]');
+  if(g){const p=N.items[+g.dataset.plgo];if(!p)return;track('near-go');S.goTo={name:p.name,sub:p.cat,lat:p.lat,lon:p.lon};history.back()}
+});
+$('#near').addEventListener('submit',e=>{
+  e.preventDefault();const N=S.trip?.near;if(!N)return;
+  N.q=$('#nearIn').value.trim();$('#nearIn').blur();if(N.q)track('near-search');loadNear();
+});
 
 let ws,wsRetry,paintQueued=false;
 function connectLive(){
@@ -1244,7 +1347,7 @@ function openVehicle(id){
   history.pushState({trip:1},'');
   routeLayer.clearLayers();vehLayer.clearLayers();VM.clear();GLIDE.clear();
   map.setView([v.lat,v.lon],15);
-  $('#steps').innerHTML='';
+  $('#steps').innerHTML='';paintNear();
   vehInfo(v);paintLive();
 }
 function paintVehicle(){
@@ -1423,6 +1526,10 @@ $('#fbSend').onclick=async()=>{
 /* ---------- changelog ---------- */
 const CHANGES={
 en:[
+ {v:'0.13',f:[
+  '“Earlier departures” now lists every trip that has already left, each with its arrival time, handy when you’re already on board. Before, trips on the same line were hidden behind “Last one left at”',
+  'Searching for an exact address such as “Čebín 272” now shows that address first',
+  'Train stations named after their town, such as Čebín, can now be found, also by typing “Čebín nádraží”']},
  {v:'0.12',n:['Vehicles on the map now keep moving between live updates instead of stopping and waiting. They show where the vehicle was at its last report, a few seconds ago']},
  {v:'0.11',n:['Trams, buses and trolleybuses now glide smoothly on the map instead of jumping. The live feed still reports each vehicle only about every 10 seconds']},
  {v:'0.10',n:[
@@ -1462,6 +1569,10 @@ en:[
   f:['Stop names always stay in Czech, to match the signs and displays','\u201cStand\u201d is now \u201cPlatform\u201d']}
 ],
 cs:[
+ {v:'0.13',f:[
+  '„Dřívější odjezdy“ teď ukážou každý spoj, který už odjel, i s časem příjezdu – hodí se, když už sedíte ve voze. Dřív se spoje stejné linky schovaly za „Poslední odjel v“',
+  'Hledání přesné adresy, např. „Čebín 272“, ji teď ukáže jako první',
+  'Nádraží pojmenovaná podle obce, např. Čebín, už jdou najít, i když napíšete „Čebín nádraží“']},
  {v:'0.12',n:['Vozidla na mapě se teď mezi živými aktualizacemi plynule pohybují, místo aby zastavila a čekala. Ukazují, kde vozidlo bylo při posledním hlášení před pár sekundami']},
  {v:'0.11',n:['Tramvaje, autobusy a trolejbusy se teď po mapě plynule posouvají místo skákání. Živá data ale o každém vozidle přicházejí jen zhruba každých 10 sekund']},
  {v:'0.10',n:[
@@ -1502,7 +1613,7 @@ cs:[
 ]};
 function openNotes(){
   const list=CHANGES[LANG]||CHANGES.en,ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
-  $('#nBody').innerHTML=list.map(c=>`<h4>${tr('ver_new',{v:c.v})}</h4><h5>${tr('sec_new')}</h5>${ul(c.n)}${c.f.length?`<h5>${tr('sec_fix')}</h5>${ul(c.f)}`:''}`).join('');
+  $('#nBody').innerHTML=list.map(c=>`<h4>${tr('ver_new',{v:c.v})}</h4>${c.n?.length?`<h5>${tr('sec_new')}</h5>${ul(c.n)}`:''}${c.f?.length?`<h5>${tr('sec_fix')}</h5>${ul(c.f)}`:''}`).join('');
   $('#notes').hidden=false;track('whats-new');
 }
 $('#nOk').onclick=()=>{$('#notes').hidden=true};
