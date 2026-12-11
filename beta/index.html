@@ -155,6 +155,7 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
 .pl .go{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;min-height:44px;padding:0 10px;font-weight:600}
 .pl .nm{border:0;background:transparent;color:inherit;text-align:left;padding:0;min-height:44px;font:inherit;cursor:pointer}
 .dcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.addr{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:copy}
 .dcard small{display:block;color:var(--mute);margin-top:2px}
 .dcard .pbtns{margin-top:10px}
 .pcard{padding:0 0 10px 38px;color:var(--mute);font-size:14px}
@@ -359,7 +360,7 @@ const UMAMI_ID='c4ae5b1a-9d0d-4188-8879-0bdffba30498';
 /* Places near your destination: address of the places relay (Cloudflare Worker in the relay folder,
    which holds the Foursquare key). Empty = the "What's near" section is hidden. */
 const PLACES_RELAY='https://watcz-places.watcz.workers.dev';
-const APP_VERSION='0.14-beta.4';
+const APP_VERSION='0.14-beta.5';
 /* The welcome popup shows once per device for each new version. */
 const WELCOME_ID=APP_VERSION;
 const API='https://api.transitous.org/api';
@@ -391,7 +392,7 @@ no_conn:'<b>No connections found.</b><br>Try a different time, or allow a longer
 walk_to:'Walk {n} min to ',from_:'From ',stand:'platform {s}',arrive_l:'arrive',chg1:'{n} change',chg5:'{n} changes',last_left:'Last one left at {t}',same_way:'Same way also at {l}',
 leaving_near:'Leaving near you',near_from:'Near you from {t}',loc_off_near:'<b>Location is off.</b> Allow location to see departures around you, or type a destination above.',err_stops:'Couldn’t load nearby stops.',no_stops:'<b>No stops within a {n}-minute walk.</b><br>Try a longer walk in Settings.',min_walk:'{n} min walk',show_earlier:'\u25b4 Show earlier',hide_earlier:'\u25be Hide earlier',show_later:'\u25be Show later',hide_later:'\u25b4 Show fewer',no_deps:'No departures around this time.',
 map_fail:'Map couldn’t load.',live_around:'Live around you',connecting:'Connecting to live vehicles…',veh1:'<b>{n}</b> vehicle moving {w}',veh5:'<b>{n}</b> vehicles moving {w}',around_you:'around you',around_x:'around {x}',radius_note:'Within a {n}-minute walk ({d}). Change it in Settings.',loc_off_brno:' Location is off, showing Brno centre.',
-away:'{d} away',late:'+{n} min late',on_time:'on time',show:'Show',nothing_circle:'Nothing moving inside the circle right now. Try a longer walk in Settings.',toward:'Toward {h}',get_off:'get off at',stop1:'{n} stop',stop5:'{n} stops',arrive:'Arrive',near_btn:'What’s near {x}?',near_pop:'Popular',near_coffee:'Coffee',near_food:'Food',near_drinks:'Drinks',near_shop:'Groceries',near_search:'Search near {x}',near_go:'Search',near_none:'Nothing found within {d}.',near_err:'Couldn’t load places.',near_route:'Go here',near_src:'Places from Foursquare',near_call:'Call',near_web:'Website',go_dest:'Make it my destination',go_dest_s:'Instead of {x}',go_via:'Stop here on the way',go_via_s:'Then {n} min walk to {x}',go_walk:'Walk there after getting off',go_walk_s:'{n} min walk from {s}',after_note:'Stop on the way: {x}, then {n} min walk to {y}.',after_go:'Continue to {y}',after_x:'Cancel the stop on the way',map_full:'Full-screen map',map_exit:'Exit full screen',walking_route:'Walking route',
+away:'{d} away',late:'+{n} min late',on_time:'on time',show:'Show',nothing_circle:'Nothing moving inside the circle right now. Try a longer walk in Settings.',toward:'Toward {h}',get_off:'get off at',stop1:'{n} stop',stop5:'{n} stops',arrive:'Arrive',near_btn:'What’s near {x}?',near_pop:'Popular',near_coffee:'Coffee',near_food:'Food',near_drinks:'Drinks',near_shop:'Groceries',near_search:'Search near {x}',near_go:'Search',near_none:'Nothing found within {d}.',near_err:'Couldn’t load places.',near_route:'Go here',near_src:'Places from Foursquare',addr_hint:'Press and hold to copy.',addr_copied:'Address copied',addr_fail:'Couldn’t copy the address',near_call:'Call',near_web:'Website',go_dest:'Make it my destination',go_dest_s:'Instead of {x}',go_via:'Stop here on the way',go_via_s:'Then {n} min walk to {x}',go_walk:'Walk there after getting off',go_walk_s:'{n} min walk from {s}',after_note:'Stop on the way: {x}, then {n} min walk to {y}.',after_go:'Continue to {y}',after_x:'Cancel the stop on the way',map_full:'Full-screen map',map_exit:'Exit full screen',walking_route:'Walking route',
 departs_in:'Departs in {n} min',departing_now:'Departing now',on_board:'On board',arriving_s:'Arriving in {n} s',left_ago:'Left {n} min ago',from_x:'from {x}',their_is:'Their {b} is <b>{d}</b> from {x}',your_is:'Your {b} is <b>{d}</b> from {x}',is_from:'{b} is <b>{d}</b> from {x}',no_train_live:'Live position isn’t available for trains yet',looking_for:'Looking for {b} on its way to you…',
 link_copied:'Link copied. Paste it into a message.',share_fail:'Couldn’t share from this browser.',no_favs:'No favourites to share yet.',favs_title:'WATcz-App favourites',favs_text:'My {n} WATcz-App favourites. Tap to add them:',my_route:'My route:',
 trip_text:'I’m taking {c}: leaving {f} at {t}, arriving {a} at {e}. Follow my tram live:',trip_text2:'I’m catching {c} from {f} at {t}. Follow it live:',my_trip:'My trip',bad_link:'That link looks broken.',add_n:'Add {n} favourites?',add_one:'Add this favourite?',shared_sfx:' (shared)',favs_added:'Favourites added',fav_added:'Favourite added',shared_trip:'Shared trip',to_x:' to {x}',trip_done:'This trip has already finished.',
@@ -406,7 +407,7 @@ no_conn:'<b>Žádné spojení.</b><br>Zkuste jiný čas, nebo v Nastavení povol
 walk_to:'{n} min pěšky na ',from_:'Z ',stand:'nástupiště {s}',arrive_l:'příjezd',chg1:'{n} přestup',chg2:'{n} přestupy',chg5:'{n} přestupů',last_left:'Poslední odjel v {t}',same_way:'Stejnou cestou také v {l}',
 leaving_near:'Odjezdy kolem vás',near_from:'Kolem vás od {t}',loc_off_near:'<b>Poloha je vypnutá.</b> Povolte polohu a uvidíte odjezdy kolem sebe, nebo nahoře zadejte cíl.',err_stops:'Okolní zastávky se nepodařilo načíst.',no_stops:'<b>Do {n} min chůze není žádná zastávka.</b><br>Zkuste v Nastavení delší chůzi.',min_walk:'{n} min pěšky',show_earlier:'\u25b4 Dřívější odjezdy',hide_earlier:'\u25be Skrýt dřívější',show_later:'\u25be Pozdější odjezdy',hide_later:'\u25b4 Méně',no_deps:'V tuto dobu nic neodjíždí.',
 map_fail:'Mapu se nepodařilo načíst.',live_around:'Živě kolem vás',connecting:'Připojuji živá vozidla…',veh1:'<b>{n}</b> vozidlo v pohybu {w}',veh2:'<b>{n}</b> vozidla v pohybu {w}',veh5:'<b>{n}</b> vozidel v pohybu {w}',around_you:'kolem vás',around_x:'kolem místa {x}',radius_note:'Do {n} min chůze ({d}). Změníte v Nastavení.',loc_off_brno:' Poloha je vypnutá, ukazuji centrum Brna.',
-away:'{d} daleko',late:'zpoždění +{n} min',on_time:'včas',show:'Ukázat',nothing_circle:'V kruhu se teď nic nepohybuje. Zkuste v Nastavení delší chůzi.',toward:'Směr {h}',get_off:'vystupte na',stop1:'{n} zastávka',stop2:'{n} zastávky',stop5:'{n} zastávek',arrive:'Příjezd',near_btn:'Co je poblíž: {x}',near_pop:'Oblíbené',near_coffee:'Káva',near_food:'Jídlo',near_drinks:'Pití',near_shop:'Potraviny',near_search:'Hledat poblíž: {x}',near_go:'Hledat',near_none:'Do {d} nic nenalezeno.',near_err:'Místa se nepodařilo načíst.',near_route:'Jet sem',near_src:'Místa z Foursquare',near_call:'Zavolat',near_web:'Web',go_dest:'Nastavit jako cíl',go_dest_s:'Místo cíle {x}',go_via:'Zastavit se tu po cestě',go_via_s:'Potom {n} min pěšky: {x}',go_walk:'Dojít sem po vystoupení',go_walk_s:'{n} min pěšky ze zastávky {s}',after_note:'Zastávka po cestě: {x}, potom {n} min pěšky: {y}.',after_go:'Pokračovat: {y}',after_x:'Zrušit zastávku po cestě',map_full:'Mapa na celou obrazovku',map_exit:'Zavřít mapu na celou obrazovku',walking_route:'Pěší trasa',
+away:'{d} daleko',late:'zpoždění +{n} min',on_time:'včas',show:'Ukázat',nothing_circle:'V kruhu se teď nic nepohybuje. Zkuste v Nastavení delší chůzi.',toward:'Směr {h}',get_off:'vystupte na',stop1:'{n} zastávka',stop2:'{n} zastávky',stop5:'{n} zastávek',arrive:'Příjezd',near_btn:'Co je poblíž: {x}',near_pop:'Oblíbené',near_coffee:'Káva',near_food:'Jídlo',near_drinks:'Pití',near_shop:'Potraviny',near_search:'Hledat poblíž: {x}',near_go:'Hledat',near_none:'Do {d} nic nenalezeno.',near_err:'Místa se nepodařilo načíst.',near_route:'Jet sem',near_src:'Místa z Foursquare',addr_hint:'Podržením zkopírujete.',addr_copied:'Adresa zkopírována',addr_fail:'Adresu se nepodařilo zkopírovat',near_call:'Zavolat',near_web:'Web',go_dest:'Nastavit jako cíl',go_dest_s:'Místo cíle {x}',go_via:'Zastavit se tu po cestě',go_via_s:'Potom {n} min pěšky: {x}',go_walk:'Dojít sem po vystoupení',go_walk_s:'{n} min pěšky ze zastávky {s}',after_note:'Zastávka po cestě: {x}, potom {n} min pěšky: {y}.',after_go:'Pokračovat: {y}',after_x:'Zrušit zastávku po cestě',map_full:'Mapa na celou obrazovku',map_exit:'Zavřít mapu na celou obrazovku',walking_route:'Pěší trasa',
 departs_in:'Odjezd za {n} min',departing_now:'Právě odjíždí',on_board:'Ve voze',arriving_s:'Přijede za {n} s',left_ago:'Odjel před {n} min',from_x:'z {x}',their_is:'Jejich {b} je <b>{d}</b> od {x}',your_is:'Váš {b} je <b>{d}</b> od {x}',is_from:'{b} je <b>{d}</b> od {x}',no_train_live:'Živá poloha vlaků zatím není k dispozici',looking_for:'Hledám {b} na cestě k vám…',
 link_copied:'Odkaz zkopírován. Vložte ho do zprávy.',share_fail:'Z tohoto prohlížeče nejde sdílet.',no_favs:'Zatím nemáte žádná oblíbená místa.',favs_title:'Oblíbená místa WATcz-App',favs_text:'Moje oblíbená místa ve WATcz-App ({n}). Klepněte a přidejte si je:',my_route:'Moje trasa:',
 trip_text:'Jedu {c}: odjezd z {f} v {t}, příjezd {a} v {e}. Sledujte můj spoj živě:',trip_text2:'Chytám {c} z {f} v {t}. Sledujte ho živě:',my_trip:'Moje cesta',bad_link:'Odkaz je poškozený.',add_n:'Přidat oblíbená místa ({n})?',add_one:'Přidat toto oblíbené místo?',shared_sfx:' (sdílené)',favs_added:'Oblíbená místa přidána',fav_added:'Oblíbené místo přidáno',shared_trip:'Sdílená cesta',to_x:' do {x}',trip_done:'Tato cesta už skončila.',
@@ -765,7 +766,7 @@ async function loadDestInfo(p){
 function destCard(){
   const i=S.dInfo;if(!i||!S.to||S.to.k!=='place')return '';
   const tel=i.tel.replace(/[^\d+]/g,'');
-  return `<div class="dcard"><b>${esc(S.to.label||S.to.name)}</b>${i.addr?`<small>${esc(i.addr)}</small>`:''}<div class="pbtns">${tel?`<a class="pbtn" href="tel:${esc(tel)}">${tr('near_call')}</a>`:''}${i.web?`<a class="pbtn" href="${esc(i.web)}" target="_blank" rel="noopener noreferrer">${tr('near_web')}</a>`:''}</div></div>`;
+  return `<div class="dcard"><b>${esc(S.to.label||S.to.name)}</b>${i.addr?addrLine('small',i.addr):''}<div class="pbtns">${tel?`<a class="pbtn" href="tel:${esc(tel)}">${tr('near_call')}</a>`:''}${i.web?`<a class="pbtn" href="${esc(i.web)}" target="_blank" rel="noopener noreferrer">${tr('near_web')}</a>`:''}</div></div>`;
 }
 function setFrom(p){S.from=p;$('#fromIn').value=p?(p.label||p.name):'';$('#fromX').hidden=!p;refresh()}
 autocomplete($('#toIn'),$('#toList'),setTo);
@@ -1237,11 +1238,35 @@ function paintNear(){
       :N.items.map((p,i)=>`<div class="pl${N.sel===i?' sel':''}" data-row="${i}"><span class="num" aria-hidden="true">${i+1}</span><button type="button" class="nm" data-pl="${i}"><b>${esc(p.name)}</b><small>${esc([catName(p.cat),p.street].filter(Boolean).join(' · '))} · ${km(p.d)}</small></button><button type="button" class="go" data-plgo="${i}" aria-expanded="${N.choose===i}">${tr('near_route')}</button></div>${N.sel===i?placeCard(p):''}${N.choose===i?chooser(t,p):''}`).join(''))
     +`<div class="src">${tr('near_src')}</div>`;
 }
+/* an address you can press and hold to copy (Enter or Space does the same from a keyboard) */
+const addrLine=(tag,a)=>`<${tag} class="addr" data-copy="${esc(a)}" tabindex="0" role="button" aria-label="${esc(a)}. ${tr('addr_hint')}">${esc(a)}</${tag}>`;
+async function copyText(s){
+  try{await navigator.clipboard.writeText(s)}
+  catch(e){
+    /* older browsers / insecure pages */
+    const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();
+    const ok=document.execCommand&&document.execCommand('copy');ta.remove();if(!ok)throw e;
+  }
+}
+(()=>{
+  let timer,x0,y0;
+  const stop=()=>clearTimeout(timer);
+  const doCopy=el=>copyText(el.dataset.copy).then(()=>{navigator.vibrate?.(25);track('address-copy');toast(tr('addr_copied'))},()=>toast(tr('addr_fail')));
+  document.addEventListener('pointerdown',e=>{
+    const el=e.target.closest('[data-copy]');if(!el)return;
+    x0=e.clientX;y0=e.clientY;stop();timer=setTimeout(()=>doCopy(el),550);
+  });
+  document.addEventListener('pointermove',e=>{if(timer&&Math.hypot(e.clientX-x0,e.clientY-y0)>10)stop()});
+  ['pointerup','pointercancel','scroll'].forEach(ev=>document.addEventListener(ev,stop,true));
+  /* stop the phone's own text-selection menu from popping up over ours */
+  document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-copy]'))e.preventDefault()});
+  document.addEventListener('keydown',e=>{const el=e.target.closest?.('[data-copy]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();doCopy(el)}});
+})();
 /* the selected place's details: full address, Call and Website when Foursquare has them */
 function placeCard(p){
   const tel=p.tel.replace(/[^\d+]/g,'');
   const btns=(tel?`<a class="pbtn" href="tel:${esc(tel)}">${tr('near_call')}</a>`:'')+(p.web?`<a class="pbtn" href="${esc(p.web)}" target="_blank" rel="noopener noreferrer">${tr('near_web')}</a>`:'');
-  return p.addr||btns?`<div class="pcard">${p.addr?`<div>${esc(p.addr)}</div>`:''}${btns?`<div class="pbtns">${btns}</div>`:''}</div>`:'';
+  return p.addr||btns?`<div class="pcard">${p.addr?addrLine('div',p.addr):''}${btns?`<div class="pbtns">${btns}</div>`:''}</div>`:'';
 }
 /* "Go here": new destination, a stop on the way, or a walk from where you get off */
 function chooser(t,p){
@@ -1690,6 +1715,7 @@ $('#fbSend').onclick=async()=>{
 /* ---------- changelog ---------- */
 const CHANGES={
 en:[
+ {v:'0.14-beta.5',n:['Press and hold an address on a place card to copy it']},
  {v:'0.14-beta.4',n:['When you search for a place such as a caf\u00e9 or shop, a card with its address, phone and website appears above the routes']},
  {v:'0.14-beta.3',n:['Tap a place to see its address, with Call and Website buttons when available','Better categories: Coffee, Food, Drinks and Groceries show only those places, and Popular leaves out squares and statues','Category names in Czech when your phone is in Czech']},
  {v:'0.14-beta.2',n:['Under a route, tap “What’s near” to see popular places around where you’re going: coffee, food, drinks, groceries, or search for something',
@@ -1739,6 +1765,7 @@ en:[
   f:['Stop names always stay in Czech, to match the signs and displays','\u201cStand\u201d is now \u201cPlatform\u201d']}
 ],
 cs:[
+ {v:'0.14-beta.5',n:['Podržením adresy na kartě místa ji zkopírujete']},
  {v:'0.14-beta.4',n:['Když vyhledáte místo, např. kavárnu nebo obchod, nad trasami se zobrazí karta s adresou, telefonem a webem']},
  {v:'0.14-beta.3',n:['Klepnutím na místo uvidíte adresu a tlačítka Zavolat a Web, pokud jsou k dispozici','Lepší kategorie: Káva, Jídlo, Pití a Potraviny ukazují jen tato místa a Oblíbené vynechávají náměstí a sochy','Názvy kategorií česky, když máte telefon v češtině']},
  {v:'0.14-beta.2',n:['Pod trasou klepněte na „Co je poblíž“ a uvidíte oblíbená místa v cíli: kávu, jídlo, pití, potraviny, nebo si něco vyhledejte',
