@@ -360,7 +360,7 @@ const UMAMI_ID='c4ae5b1a-9d0d-4188-8879-0bdffba30498';
 /* Places near your destination: address of the places relay (Cloudflare Worker in the relay folder,
    which holds the Foursquare key). Empty = the "What's near" section is hidden. */
 const PLACES_RELAY='https://watcz-places.watcz.workers.dev';
-const APP_VERSION='0.14-beta.5';
+const APP_VERSION='0.14-beta.6';
 /* The welcome popup shows once per device for each new version. */
 const WELCOME_ID=APP_VERSION;
 const API='https://api.transitous.org/api';
@@ -383,7 +383,7 @@ const modeOn=k=>store.modes[k]!==false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
 /* ---------- languages ---------- */
 const L10N={
-en:{live:'Live',live_aria:'Live vehicles around you',settings:'Settings',from:'From',from_ph:'My location',use_loc:'Use my location',to_ph:'Where to?',clear_to:'Clear destination',walk_upto:'Walk up to',now:'Now',leave_at:'Leave at',arrive_by:'Arrive by',date_time:'Date and time',back:'Back',share_trip:'Share this trip',
+en:{live:'Live',live_aria:'Live vehicles around you',settings:'Settings',from:'From',from_ph:'From: my location',my_loc:'My location',use_loc:'Use my location',to_ph:'Where to?',clear_to:'Clear destination',walk_upto:'Walk up to',now:'Now',leave_at:'Leave at',arrive_by:'Arrive by',date_time:'Date and time',back:'Back',share_trip:'Share this trip',
 home:'Home',work:'Work',search_ph:'Search a stop or address',other_favs:'Other favourites',sec_places:'Places',pace:'Walking pace',pace_normal:'Normal',pace_slow:'Slow',pace_slower:'Very slow',pace_hint:'Slower settings allow more time to walk and to change.',use_modes:'Travel by',m_tram:'Trams',m_bus:'Buses',m_trolley:'Trolleybuses',m_train:'Trains',delays:'Delays',max_chg:'Most changes',chg_any:'Any',chg_none:'Direct',delay_add:'Add to time',delay_show:'Timetable time',delay_hint:'The delay is always shown, e.g. +3 min. It is blank when there is no live information.',min_short:'min',sec_about:'About',fav_place_ph:'Add a stop or address',fav_place:'Favourite place',fav_hint:'Tap a name to rename it. Typing it in the From or Where to? box finds it first.',share_all:'Share all favourites',clr_rec:'Clear recent trips',cleared:'Cleared',done:'Done',
 note:'Routes and stops: Transitous (open data for IDS JMK, DPMB and ČD). Live vehicles: KORDIS JMK. Everything you save stays on this device.',cancel:'Cancel',add:'Add',feedback:'Send feedback',
 min_ago:'{n} min ago',now_cd:'Now',searching:'Searching…',no_match:'No matches. Try a stop name or street.',set_home:'+ Set Home',leave_now:'Leave now',leave_t:'Leave {t}',arrive_t:'Arrive by {t}',
@@ -398,7 +398,7 @@ link_copied:'Link copied. Paste it into a message.',share_fail:'Couldn’t share
 trip_text:'I’m taking {c}: leaving {f} at {t}, arriving {a} at {e}. Follow my tram live:',trip_text2:'I’m catching {c} from {f} at {t}. Follow it live:',my_trip:'My trip',bad_link:'That link looks broken.',add_n:'Add {n} favourites?',add_one:'Add this favourite?',shared_sfx:' (shared)',favs_added:'Favourites added',fav_added:'Favourite added',shared_trip:'Shared trip',to_x:' to {x}',trip_done:'This trip has already finished.',
 saved:'Saved: {x}',not_set:'Not set',rename_fav:'Rename favourite',share_x:'Share {x}',remove_x:'Remove {x}',fav_share_title:'{x} in WATcz-App',fav_share_text:'{x}: {n}. Tap to add it to your WATcz-App favourites:',
 fb_title:'Send feedback',fb_ph:'What works, what’s broken, what’s missing?',fb_reply_ph:'Your email, if you’d like a reply (optional)',fb_info:'Include device info',fb_what:'Device info is the app version, device model, browser, screen size, language and time zone. Never your location or favourites.',fb_send:'Send',fb_sending:'Sending…',fb_thanks:'Thanks! Your feedback was sent.',fb_fail:'Couldn’t send. Check your connection and try again.',fb_empty:'Write a few words first.',fb_off:'Feedback isn’t set up yet.',w_title:'Thanks for being a guinea pig!',w_body:'Please give me feedback, both good and bad are welcomed!',w_how:'Any time: tap ⚙ Settings (top right), then Send feedback.',w_link:'Send feedback now',w_ver:'You\u2019re now on version {v}.',whats_new:'What\u2019s new',ver_new:'Version {v}',sec_new:'New',sec_fix:'Fixed',destination:'Destination',start_pt:'Start',veh_loading:'Finding this vehicle’s route…',veh_fail:'Couldn’t match this vehicle to a timetable. It may be off its usual route or not in service.',veh_gone:'Lost the live signal for this vehicle.',veh_at:'At {x}',veh_between:'Between {a} and {b}',veh_next:'next stop {x} at {t}',veh_end:'At the last stop',veh_unknown:'Position on the route is unknown',now_here:'Now',tram_stops:'All stops of this vehicle',grp_stops:'Stops',grp_places:'Towns and places',grp_addr:'Streets and addresses',grp_far:'Further away',k_stop:'Stop',k_station:'Station',k_town:'Town',k_place:'Place',k_street:'Street',k_address:'Address',trip_to:'To {x}',stats_lbl:'Share anonymous usage stats',stats_what:'Helps improve the app: which features get used, and the type of device and browser. Never your location, places or favourites.',tap_veh:' Tap a vehicle to see its stops.'},
-cs:{live:'Živě',live_aria:'Živá vozidla kolem vás',settings:'Nastavení',from:'Odkud',from_ph:'Moje poloha',use_loc:'Použít moji polohu',to_ph:'Kam?',clear_to:'Smazat cíl',walk_upto:'Pěšky max.',now:'Teď',leave_at:'Odjezd v',arrive_by:'Příjezd do',date_time:'Datum a čas',back:'Zpět',share_trip:'Sdílet cestu',
+cs:{live:'Živě',live_aria:'Živá vozidla kolem vás',settings:'Nastavení',from:'Odkud',from_ph:'Odkud: moje poloha',my_loc:'Moje poloha',use_loc:'Použít moji polohu',to_ph:'Kam?',clear_to:'Smazat cíl',walk_upto:'Pěšky max.',now:'Teď',leave_at:'Odjezd v',arrive_by:'Příjezd do',date_time:'Datum a čas',back:'Zpět',share_trip:'Sdílet cestu',
 home:'Domov',work:'Práce',search_ph:'Hledat zastávku nebo adresu',other_favs:'Další oblíbená místa',sec_places:'Místa',pace:'Rychlost chůze',pace_normal:'Běžná',pace_slow:'Pomalá',pace_slower:'Velmi pomalá',pace_hint:'Pomalejší volba nechá víc času na chůzi i na přestup.',use_modes:'Čím jet',m_tram:'Tramvaje',m_bus:'Autobusy',m_trolley:'Trolejbusy',m_train:'Vlaky',delays:'Zpoždění',max_chg:'Nejvíc přestupů',chg_any:'Libovolně',chg_none:'Přímé',delay_add:'Přičíst k času',delay_show:'Čas z řádu',delay_hint:'Zpoždění se vždy zobrazí, např. +3 min. Bez živých údajů zůstane prázdné.',min_short:'min',sec_about:'O aplikaci',fav_place_ph:'Přidat zastávku nebo adresu',fav_place:'Oblíbené místo',fav_hint:'Klepnutím na název ho přejmenujete. Když ho napíšete do pole Odkud nebo Kam?, najde se jako první.',share_all:'Sdílet všechna oblíbená místa',clr_rec:'Smazat nedávné cesty',cleared:'Smazáno',done:'Hotovo',
 note:'Trasy a zastávky: Transitous (otevřená data IDS JMK, DPMB a ČD). Živá vozidla: KORDIS JMK. Vše, co uložíte, zůstává v tomto zařízení.',cancel:'Zrušit',add:'Přidat',feedback:'Poslat zpětnou vazbu',
 min_ago:'před {n} min',now_cd:'Teď',searching:'Hledám…',no_match:'Nic nenalezeno. Zkuste název zastávky nebo ulice.',set_home:'+ Nastavit domov',leave_now:'Jet teď',leave_t:'Odjezd {t}',arrive_t:'Příjezd do {t}',
@@ -582,8 +582,12 @@ function favs(){
   recentsOnly().forEach(r=>f.push({...r}));
   return f;
 }
-function autocomplete(input,list,onPick,withFavs=true){
+/* marks the "My location" choice in the start box's suggestions */
+const HERE_TAG='@here';
+function autocomplete(input,list,onPick,withFavs=true,onFocus=null){
   let t,seq=0;
+  /* the start box: tapping it selects its text and offers My location and your favourites straight away */
+  if(onFocus)input.addEventListener('focus',()=>{input.select();const f=onFocus();if(f.length){seq++;render(f,[],false)}});
   input.addEventListener('input',()=>{clearTimeout(t);const q=input.value.trim();if(q.length<2){list.hidden=true;return}t=setTimeout(()=>run(q),250)});
   input.addEventListener('blur',()=>setTimeout(()=>list.hidden=true,150));
   list.addEventListener('mousedown',e=>e.preventDefault());
@@ -768,9 +772,9 @@ function destCard(){
   const tel=i.tel.replace(/[^\d+]/g,'');
   return `<div class="dcard"><b>${esc(S.to.label||S.to.name)}</b>${i.addr?addrLine('small',i.addr):''}<div class="pbtns">${tel?`<a class="pbtn" href="tel:${esc(tel)}">${tr('near_call')}</a>`:''}${i.web?`<a class="pbtn" href="${esc(i.web)}" target="_blank" rel="noopener noreferrer">${tr('near_web')}</a>`:''}</div></div>`;
 }
-function setFrom(p){S.from=p;$('#fromIn').value=p?(p.label||p.name):'';$('#fromX').hidden=!p;refresh()}
+function setFrom(p){if(p&&p.name===HERE_TAG)p=null;S.from=p;$('#fromIn').value=p?(p.label||p.name):'';$('#fromX').hidden=!p;refresh()}
 autocomplete($('#toIn'),$('#toList'),setTo);
-autocomplete($('#fromIn'),$('#fromList'),setFrom);
+autocomplete($('#fromIn'),$('#fromList'),setFrom,true,()=>[...(S.from?[{name:HERE_TAG,label:tr('my_loc'),sub:'',lat:0,lon:0}]:[]),...favs()]);
 $('#toX').onclick=()=>setTo(null);
 $('#fromX').onclick=()=>setFrom(null);
 $('#toIn').addEventListener('input',()=>{$('#toX').hidden=!$('#toIn').value});
@@ -1715,6 +1719,7 @@ $('#fbSend').onclick=async()=>{
 /* ---------- changelog ---------- */
 const CHANGES={
 en:[
+ {v:'0.14-beta.6',n:['The start box now says \u201cFrom: my location\u201d. Tap it to pick another start, such as Home, Work or any place, handy when you\u2019re looking up a trip for someone else. Tap \u201cMy location\u201d to go back']},
  {v:'0.14-beta.5',n:['Press and hold an address on a place card to copy it']},
  {v:'0.14-beta.4',n:['When you search for a place such as a caf\u00e9 or shop, a card with its address, phone and website appears above the routes']},
  {v:'0.14-beta.3',n:['Tap a place to see its address, with Call and Website buttons when available','Better categories: Coffee, Food, Drinks and Groceries show only those places, and Popular leaves out squares and statues','Category names in Czech when your phone is in Czech']},
@@ -1765,6 +1770,7 @@ en:[
   f:['Stop names always stay in Czech, to match the signs and displays','\u201cStand\u201d is now \u201cPlatform\u201d']}
 ],
 cs:[
+ {v:'0.14-beta.6',n:['Políčko startu nyní říká \u201eOdkud: moje poloha\u201c. Klepnutím vyberete jiný start, např. domov, práci nebo jakékoli místo, což se hodí, když hledáte spoj pro někoho jiného. Klepnutím na \u201eMoje poloha\u201c se vrátíte']},
  {v:'0.14-beta.5',n:['Podržením adresy na kartě místa ji zkopírujete']},
  {v:'0.14-beta.4',n:['Když vyhledáte místo, např. kavárnu nebo obchod, nad trasami se zobrazí karta s adresou, telefonem a webem']},
  {v:'0.14-beta.3',n:['Klepnutím na místo uvidíte adresu a tlačítka Zavolat a Web, pokud jsou k dispozici','Lepší kategorie: Káva, Jídlo, Pití a Potraviny ukazují jen tato místa a Oblíbené vynechávají náměstí a sochy','Názvy kategorií česky, když máte telefon v češtině']},
