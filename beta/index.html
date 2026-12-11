@@ -154,6 +154,9 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
 .pl small{display:block;color:var(--mute)}
 .pl .go{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;min-height:44px;padding:0 10px;font-weight:600}
 .pl .nm{border:0;background:transparent;color:inherit;text-align:left;padding:0;min-height:44px;font:inherit;cursor:pointer}
+.pcard{padding:0 0 10px 38px;color:var(--mute);font-size:14px}
+.pbtns{display:flex;gap:8px;margin-top:8px}
+.pbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#ffb300;color:#111;font-weight:700;text-decoration:none}
 #near .src{color:var(--mute);font-size:12px;margin-top:10px}
 .step{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
 .step .tm{font-weight:700;text-align:right;white-space:nowrap}
@@ -353,7 +356,7 @@ const UMAMI_ID='c4ae5b1a-9d0d-4188-8879-0bdffba30498';
 /* Places near your destination: address of the places relay (Cloudflare Worker in the relay folder,
    which holds the Foursquare key). Empty = the "What's near" section is hidden. */
 const PLACES_RELAY='https://watcz-places.watcz.workers.dev';
-const APP_VERSION='0.14-beta.2';
+const APP_VERSION='0.14-beta.3';
 /* The welcome popup shows once per device for each new version. */
 const WELCOME_ID=APP_VERSION;
 const API='https://api.transitous.org/api';
@@ -385,7 +388,7 @@ no_conn:'<b>No connections found.</b><br>Try a different time, or allow a longer
 walk_to:'Walk {n} min to ',from_:'From ',stand:'platform {s}',arrive_l:'arrive',chg1:'{n} change',chg5:'{n} changes',last_left:'Last one left at {t}',same_way:'Same way also at {l}',
 leaving_near:'Leaving near you',near_from:'Near you from {t}',loc_off_near:'<b>Location is off.</b> Allow location to see departures around you, or type a destination above.',err_stops:'Couldn’t load nearby stops.',no_stops:'<b>No stops within a {n}-minute walk.</b><br>Try a longer walk in Settings.',min_walk:'{n} min walk',show_earlier:'\u25b4 Show earlier',hide_earlier:'\u25be Hide earlier',show_later:'\u25be Show later',hide_later:'\u25b4 Show fewer',no_deps:'No departures around this time.',
 map_fail:'Map couldn’t load.',live_around:'Live around you',connecting:'Connecting to live vehicles…',veh1:'<b>{n}</b> vehicle moving {w}',veh5:'<b>{n}</b> vehicles moving {w}',around_you:'around you',around_x:'around {x}',radius_note:'Within a {n}-minute walk ({d}). Change it in Settings.',loc_off_brno:' Location is off, showing Brno centre.',
-away:'{d} away',late:'+{n} min late',on_time:'on time',show:'Show',nothing_circle:'Nothing moving inside the circle right now. Try a longer walk in Settings.',toward:'Toward {h}',get_off:'get off at',stop1:'{n} stop',stop5:'{n} stops',arrive:'Arrive',near_btn:'What’s near {x}?',near_pop:'Popular',near_coffee:'Coffee',near_food:'Food',near_drinks:'Drinks',near_shop:'Groceries',near_search:'Search near {x}',near_go:'Search',near_none:'Nothing found within {d}.',near_err:'Couldn’t load places.',near_route:'Go here',near_src:'Places from Foursquare',go_dest:'Make it my destination',go_dest_s:'Instead of {x}',go_via:'Stop here on the way',go_via_s:'Then {n} min walk to {x}',go_walk:'Walk there after getting off',go_walk_s:'{n} min walk from {s}',after_note:'Stop on the way: {x}, then {n} min walk to {y}.',after_go:'Continue to {y}',after_x:'Cancel the stop on the way',map_full:'Full-screen map',map_exit:'Exit full screen',walking_route:'Walking route',
+away:'{d} away',late:'+{n} min late',on_time:'on time',show:'Show',nothing_circle:'Nothing moving inside the circle right now. Try a longer walk in Settings.',toward:'Toward {h}',get_off:'get off at',stop1:'{n} stop',stop5:'{n} stops',arrive:'Arrive',near_btn:'What’s near {x}?',near_pop:'Popular',near_coffee:'Coffee',near_food:'Food',near_drinks:'Drinks',near_shop:'Groceries',near_search:'Search near {x}',near_go:'Search',near_none:'Nothing found within {d}.',near_err:'Couldn’t load places.',near_route:'Go here',near_src:'Places from Foursquare',near_call:'Call',near_web:'Website',go_dest:'Make it my destination',go_dest_s:'Instead of {x}',go_via:'Stop here on the way',go_via_s:'Then {n} min walk to {x}',go_walk:'Walk there after getting off',go_walk_s:'{n} min walk from {s}',after_note:'Stop on the way: {x}, then {n} min walk to {y}.',after_go:'Continue to {y}',after_x:'Cancel the stop on the way',map_full:'Full-screen map',map_exit:'Exit full screen',walking_route:'Walking route',
 departs_in:'Departs in {n} min',departing_now:'Departing now',on_board:'On board',arriving_s:'Arriving in {n} s',left_ago:'Left {n} min ago',from_x:'from {x}',their_is:'Their {b} is <b>{d}</b> from {x}',your_is:'Your {b} is <b>{d}</b> from {x}',is_from:'{b} is <b>{d}</b> from {x}',no_train_live:'Live position isn’t available for trains yet',looking_for:'Looking for {b} on its way to you…',
 link_copied:'Link copied. Paste it into a message.',share_fail:'Couldn’t share from this browser.',no_favs:'No favourites to share yet.',favs_title:'WATcz-App favourites',favs_text:'My {n} WATcz-App favourites. Tap to add them:',my_route:'My route:',
 trip_text:'I’m taking {c}: leaving {f} at {t}, arriving {a} at {e}. Follow my tram live:',trip_text2:'I’m catching {c} from {f} at {t}. Follow it live:',my_trip:'My trip',bad_link:'That link looks broken.',add_n:'Add {n} favourites?',add_one:'Add this favourite?',shared_sfx:' (shared)',favs_added:'Favourites added',fav_added:'Favourite added',shared_trip:'Shared trip',to_x:' to {x}',trip_done:'This trip has already finished.',
@@ -400,7 +403,7 @@ no_conn:'<b>Žádné spojení.</b><br>Zkuste jiný čas, nebo v Nastavení povol
 walk_to:'{n} min pěšky na ',from_:'Z ',stand:'nástupiště {s}',arrive_l:'příjezd',chg1:'{n} přestup',chg2:'{n} přestupy',chg5:'{n} přestupů',last_left:'Poslední odjel v {t}',same_way:'Stejnou cestou také v {l}',
 leaving_near:'Odjezdy kolem vás',near_from:'Kolem vás od {t}',loc_off_near:'<b>Poloha je vypnutá.</b> Povolte polohu a uvidíte odjezdy kolem sebe, nebo nahoře zadejte cíl.',err_stops:'Okolní zastávky se nepodařilo načíst.',no_stops:'<b>Do {n} min chůze není žádná zastávka.</b><br>Zkuste v Nastavení delší chůzi.',min_walk:'{n} min pěšky',show_earlier:'\u25b4 Dřívější odjezdy',hide_earlier:'\u25be Skrýt dřívější',show_later:'\u25be Pozdější odjezdy',hide_later:'\u25b4 Méně',no_deps:'V tuto dobu nic neodjíždí.',
 map_fail:'Mapu se nepodařilo načíst.',live_around:'Živě kolem vás',connecting:'Připojuji živá vozidla…',veh1:'<b>{n}</b> vozidlo v pohybu {w}',veh2:'<b>{n}</b> vozidla v pohybu {w}',veh5:'<b>{n}</b> vozidel v pohybu {w}',around_you:'kolem vás',around_x:'kolem místa {x}',radius_note:'Do {n} min chůze ({d}). Změníte v Nastavení.',loc_off_brno:' Poloha je vypnutá, ukazuji centrum Brna.',
-away:'{d} daleko',late:'zpoždění +{n} min',on_time:'včas',show:'Ukázat',nothing_circle:'V kruhu se teď nic nepohybuje. Zkuste v Nastavení delší chůzi.',toward:'Směr {h}',get_off:'vystupte na',stop1:'{n} zastávka',stop2:'{n} zastávky',stop5:'{n} zastávek',arrive:'Příjezd',near_btn:'Co je poblíž: {x}',near_pop:'Oblíbené',near_coffee:'Káva',near_food:'Jídlo',near_drinks:'Pití',near_shop:'Potraviny',near_search:'Hledat poblíž: {x}',near_go:'Hledat',near_none:'Do {d} nic nenalezeno.',near_err:'Místa se nepodařilo načíst.',near_route:'Jet sem',near_src:'Místa z Foursquare',go_dest:'Nastavit jako cíl',go_dest_s:'Místo cíle {x}',go_via:'Zastavit se tu po cestě',go_via_s:'Potom {n} min pěšky: {x}',go_walk:'Dojít sem po vystoupení',go_walk_s:'{n} min pěšky ze zastávky {s}',after_note:'Zastávka po cestě: {x}, potom {n} min pěšky: {y}.',after_go:'Pokračovat: {y}',after_x:'Zrušit zastávku po cestě',map_full:'Mapa na celou obrazovku',map_exit:'Zavřít mapu na celou obrazovku',walking_route:'Pěší trasa',
+away:'{d} daleko',late:'zpoždění +{n} min',on_time:'včas',show:'Ukázat',nothing_circle:'V kruhu se teď nic nepohybuje. Zkuste v Nastavení delší chůzi.',toward:'Směr {h}',get_off:'vystupte na',stop1:'{n} zastávka',stop2:'{n} zastávky',stop5:'{n} zastávek',arrive:'Příjezd',near_btn:'Co je poblíž: {x}',near_pop:'Oblíbené',near_coffee:'Káva',near_food:'Jídlo',near_drinks:'Pití',near_shop:'Potraviny',near_search:'Hledat poblíž: {x}',near_go:'Hledat',near_none:'Do {d} nic nenalezeno.',near_err:'Místa se nepodařilo načíst.',near_route:'Jet sem',near_src:'Místa z Foursquare',near_call:'Zavolat',near_web:'Web',go_dest:'Nastavit jako cíl',go_dest_s:'Místo cíle {x}',go_via:'Zastavit se tu po cestě',go_via_s:'Potom {n} min pěšky: {x}',go_walk:'Dojít sem po vystoupení',go_walk_s:'{n} min pěšky ze zastávky {s}',after_note:'Zastávka po cestě: {x}, potom {n} min pěšky: {y}.',after_go:'Pokračovat: {y}',after_x:'Zrušit zastávku po cestě',map_full:'Mapa na celou obrazovku',map_exit:'Zavřít mapu na celou obrazovku',walking_route:'Pěší trasa',
 departs_in:'Odjezd za {n} min',departing_now:'Právě odjíždí',on_board:'Ve voze',arriving_s:'Přijede za {n} s',left_ago:'Odjel před {n} min',from_x:'z {x}',their_is:'Jejich {b} je <b>{d}</b> od {x}',your_is:'Váš {b} je <b>{d}</b> od {x}',is_from:'{b} je <b>{d}</b> od {x}',no_train_live:'Živá poloha vlaků zatím není k dispozici',looking_for:'Hledám {b} na cestě k vám…',
 link_copied:'Odkaz zkopírován. Vložte ho do zprávy.',share_fail:'Z tohoto prohlížeče nejde sdílet.',no_favs:'Zatím nemáte žádná oblíbená místa.',favs_title:'Oblíbená místa WATcz-App',favs_text:'Moje oblíbená místa ve WATcz-App ({n}). Klepněte a přidejte si je:',my_route:'Moje trasa:',
 trip_text:'Jedu {c}: odjezd z {f} v {t}, příjezd {a} v {e}. Sledujte můj spoj živě:',trip_text2:'Chytám {c} z {f} v {t}. Sledujte ho živě:',my_trip:'Moje cesta',bad_link:'Odkaz je poškozený.',add_n:'Přidat oblíbená místa ({n})?',add_one:'Přidat toto oblíbené místo?',shared_sfx:' (sdílené)',favs_added:'Oblíbená místa přidána',fav_added:'Oblíbené místo přidáno',shared_trip:'Sdílená cesta',to_x:' do {x}',trip_done:'Tato cesta už skončila.',
@@ -1142,17 +1145,50 @@ function renderSteps(){
 /* ---------- places near the destination (Foursquare) ---------- */
 /* A button under "Arrive" opens popular places around where you're going, with quick categories and a search.
    Only what you tap is fetched (once per place and category per session), to stay inside the free tier. */
-const NEAR_R=600,NEAR_CATS=[['pop',''],['coffee','coffee'],['food','restaurant'],['drinks','bar'],['shop','supermarket']];
+/* Category chips: the relay turns each group name into Foursquare category codes. */
+const NEAR_R=600,NEAR_CATS=['pop','coffee','food','drinks','shop'];
+const RELAY=()=>PLACES_RELAY.replace(/\/$/,'');
+/* OFF SWITCH: the relay says whether places are on (PLACES_ON in Cloudflare). Asked once per session;
+   if it's off, unreachable or slow, "What's near" simply stays hidden and the rest of the app carries on. */
+let placesSt=null;
+function placesOn(){
+  if(!PLACES_RELAY)return Promise.resolve(false);
+  return placesSt||(placesSt=fetch(RELAY()+'/status',{signal:AbortSignal.timeout(5000)}).then(r=>r.ok?r.json():{}).then(d=>d.on===true)
+    .catch(()=>{setTimeout(()=>{placesSt=null},60000);return false}));   /* a network blip: ask again in a minute */
+}
+function placesOff(){placesSt=Promise.resolve(false);S.placesOn=false;const t=S.trip;if(t?.pins){t.pins.forEach(m=>routeLayer.removeLayer(m));t.pins=[]}paintNear()}
+/* Popular: leave out squares, statues, streets and stops, which aren't places you'd go to */
+const NOT_A_VENUE=/plaza|square|sculpture|monument|memorial|fountain|statue|street|road|intersection|bridge|neighborhood|city|town|village|bus|tram|metro|train|rail|station|platform|parking|office|building|residential|structure|outdoors/i;
+/* category names come in English; the common ones in Czech */
+const CAT_CS={'Café':'Kavárna','Coffee Shop':'Kavárna','Tea Room':'Čajovna','Bakery':'Pekárna','Dessert Shop':'Cukrárna','Ice Cream Parlor':'Zmrzlinárna',
+  'Restaurant':'Restaurace','Czech Restaurant':'Česká restaurace','Italian Restaurant':'Italská restaurace','Pizzeria':'Pizzerie','Asian Restaurant':'Asijská restaurace',
+  'Vietnamese Restaurant':'Vietnamská restaurace','Chinese Restaurant':'Čínská restaurace','Japanese Restaurant':'Japonská restaurace','Sushi Restaurant':'Sushi',
+  'Indian Restaurant':'Indická restaurace','Mexican Restaurant':'Mexická restaurace','Burger Joint':'Burgery','Fast Food Restaurant':'Rychlé občerstvení',
+  'Vegetarian / Vegan Restaurant':'Vegetariánská restaurace','Bistro':'Bistro','Modern European Restaurant':'Moderní evropská restaurace','Steakhouse':'Steakhouse',
+  'Sandwich Spot':'Sendviče','Breakfast Spot':'Snídaně','Fried Chicken Joint':'Kuřecí speciality','Kebab Restaurant':'Kebab','Food Truck':'Pojízdné občerstvení',
+  'Bar':'Bar','Pub':'Hospoda','Beer Bar':'Pivnice','Brewery':'Pivovar','Cocktail Bar':'Koktejlový bar','Wine Bar':'Vinárna','Karaoke Bar':'Karaoke bar','Night Club':'Klub',
+  'Supermarket':'Supermarket','Miscellaneous Store':'Obchod','Gift Shop':'Dárky','Electronics Store':'Elektronika','Shoe Store':'Obuv','Cosmetics Store':'Kosmetika','Flower Shop':'Květinářství','Grocery Store':'Potraviny','Convenience Store':'Večerka','Health Food Store':'Zdravá výživa','Butcher':'Řeznictví',
+  'Pharmacy':'Lékárna','Drugstore':'Drogerie','Bookstore':'Knihkupectví','Clothing Store':'Oblečení','Shopping Mall':'Nákupní centrum','Department Store':'Obchodní dům',
+  'Movie Theater':'Kino','Theater':'Divadlo','Museum':'Muzeum','Art Gallery':'Galerie','Park':'Park','Gym':'Posilovna','Hotel':'Hotel','Bank':'Banka','ATM':'Bankomat',
+  'Historic and Protected Site':'Historická památka','Church':'Kostel','Library':'Knihovna','Hospital':'Nemocnice','Post Office':'Pošta'};
+const catName=c=>LANG==='cs'&&CAT_CS[c]||c;
 const NEARC=new Map();
-function nearPlaces(c,query){
-  const k=`${c.lat.toFixed(4)},${c.lon.toFixed(4)}|${query}`;
+function nearPlaces(c,group,query){
+  const k=`${c.lat.toFixed(4)},${c.lon.toFixed(4)}|${group}|${query}`;
   if(!NEARC.has(k)){
     /* a plain request to the relay (no extra headers, so the browser needs no pre-check); the relay adds the key */
-    const q=new URLSearchParams({ll:`${c.lat.toFixed(5)},${c.lon.toFixed(5)}`,radius:NEAR_R,limit:15,sort:query?'RELEVANCE':'POPULARITY',lang:LANG});
+    const pop=!group&&!query;
+    const q=new URLSearchParams({ll:`${c.lat.toFixed(5)},${c.lon.toFixed(5)}`,radius:NEAR_R,limit:pop?20:15,sort:query?'RELEVANCE':'POPULARITY',lang:LANG});
+    if(group)q.set('group',group);
     if(query)q.set('query',query);
-    NEARC.set(k,fetch(`${PLACES_RELAY.replace(/\/$/,'')}/search?${q}`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
-      .then(d=>(d.results||[]).map(x=>({name:String(x.name||''),cat:String(x.categories?.[0]?.name||''),street:String(x.location?.address||''),
-        lat:+(x.latitude??x.geocodes?.main?.latitude),lon:+(x.longitude??x.geocodes?.main?.longitude)})).filter(p=>p.name&&isFinite(p.lat)&&isFinite(p.lon)))
+    NEARC.set(k,fetch(`${RELAY()}/search?${q}`,{signal:AbortSignal.timeout(8000)}).then(r=>{
+        /* switched off in Cloudflare (503) or out of Foursquare calls (429): hide the feature for this session */
+        if(r.status===503||r.status===429){const e=new Error('off');e.off=true;throw e}
+        if(!r.ok)throw new Error(r.status);return r.json()})
+      .then(d=>(d.results||[]).map(x=>{const web=String(x.website||'');return {name:String(x.name||''),cat:String(x.categories?.[0]?.name||''),
+        street:String(x.location?.address||''),addr:String(x.location?.formatted_address||''),tel:String(x.tel||''),web:/^https?:\/\//i.test(web)?web:'',
+        lat:+(x.latitude??x.geocodes?.main?.latitude),lon:+(x.longitude??x.geocodes?.main?.longitude)}})
+        .filter(p=>p.name&&isFinite(p.lat)&&isFinite(p.lon)&&!(pop&&NOT_A_VENUE.test(p.cat))).slice(0,15))
       .catch(e=>{NEARC.delete(k);throw e}));
   }
   return NEARC.get(k);
@@ -1164,15 +1200,22 @@ const walkMin=(a,b)=>Math.max(1,Math.round(dist(a,b)*1.25/mPerMin()));
 function paintNear(){
   const t=S.trip,el=$('#near'),end=nearEnd(t);
   if(!PLACES_RELAY||!end){el.hidden=true;el.innerHTML='';return}
+  if(S.placesOn!==true){el.hidden=true;el.innerHTML='';placesOn().then(on=>{if(on&&S.placesOn!==true){S.placesOn=true;if(S.trip===t)paintNear()}});return}
   el.hidden=false;
   const N=t.near||(t.near={open:false,cat:'pop',q:'',items:[],err:false,loading:false,sel:null,choose:null});
   const x=esc(placeName(end));
   if(!N.open){el.innerHTML=`<button class="pager open" data-near="1">${tr('near_btn',{x})}</button>`;return}
-  el.innerHTML=`<div class="cats" role="group">${NEAR_CATS.map(([c])=>`<button type="button" data-cat="${c}" aria-pressed="${N.cat===c&&!N.q}">${tr('near_'+c)}</button>`).join('')}</div>`
+  el.innerHTML=`<div class="cats" role="group">${NEAR_CATS.map(c=>`<button type="button" data-cat="${c}" aria-pressed="${N.cat===c&&!N.q}">${tr('near_'+c)}</button>`).join('')}</div>`
     +`<form id="nearF"><input id="nearIn" type="search" enterkeyhint="search" autocomplete="off" placeholder="${tr('near_search',{x})}" aria-label="${tr('near_search',{x})}" value="${esc(N.q)}"><button>${tr('near_go')}</button></form>`
     +(N.loading?skel(3):N.err?`<div class="empty">${tr('near_err')}</div>`:!N.items.length?`<div class="empty">${tr('near_none',{d:km(NEAR_R)})}</div>`
-      :N.items.map((p,i)=>`<div class="pl${N.sel===i?' sel':''}" data-row="${i}"><span class="num" aria-hidden="true">${i+1}</span><button type="button" class="nm" data-pl="${i}"><b>${esc(p.name)}</b><small>${esc([p.cat,p.street].filter(Boolean).join(' · '))} · ${km(p.d)}</small></button><button type="button" class="go" data-plgo="${i}" aria-expanded="${N.choose===i}">${tr('near_route')}</button></div>${N.choose===i?chooser(t,p):''}`).join(''))
+      :N.items.map((p,i)=>`<div class="pl${N.sel===i?' sel':''}" data-row="${i}"><span class="num" aria-hidden="true">${i+1}</span><button type="button" class="nm" data-pl="${i}"><b>${esc(p.name)}</b><small>${esc([catName(p.cat),p.street].filter(Boolean).join(' · '))} · ${km(p.d)}</small></button><button type="button" class="go" data-plgo="${i}" aria-expanded="${N.choose===i}">${tr('near_route')}</button></div>${N.sel===i?placeCard(p):''}${N.choose===i?chooser(t,p):''}`).join(''))
     +`<div class="src">${tr('near_src')}</div>`;
+}
+/* the selected place's details: full address, Call and Website when Foursquare has them */
+function placeCard(p){
+  const tel=p.tel.replace(/[^\d+]/g,'');
+  const btns=(tel?`<a class="pbtn" href="tel:${esc(tel)}">${tr('near_call')}</a>`:'')+(p.web?`<a class="pbtn" href="${esc(p.web)}" target="_blank" rel="noopener noreferrer">${tr('near_web')}</a>`:'');
+  return p.addr||btns?`<div class="pcard">${p.addr?`<div>${esc(p.addr)}</div>`:''}${btns?`<div class="pbtns">${btns}</div>`:''}</div>`:'';
 }
 /* "Go here": new destination, a stop on the way, or a walk from where you get off */
 function chooser(t,p){
@@ -1198,7 +1241,7 @@ function selectPlace(i,fromMap){
     if(old!=null&&t.pins[old]){t.pins[old].unbindTooltip().setIcon(pinIcon(old,false)).setZIndexOffset(-old)}
     t.pins[i].setIcon(pinIcon(i,true)).setZIndexOffset(1000).bindTooltip(esc(p.name),{permanent:true,direction:'top',offset:[0,-16]});
   }
-  document.querySelectorAll('#near .pl').forEach(r=>r.classList.toggle('sel',+r.dataset.row===i));
+  paintNear(); /* shows the place card under the selected row */
   if(fromMap){const r=$(`#near .pl[data-row="${i}"]`);if(r&&!$('#trip').classList.contains('full'))r.scrollIntoView({block:'nearest'})}
   else if(map)map.setView([p.lat,p.lon],Math.max(map.getZoom(),17));
 }
@@ -1223,8 +1266,8 @@ async function loadNear(){
   const t=S.trip,N=t.near,end=nearEnd(t);if(!end)return;
   N.loading=true;N.err=false;paintNear();
   N.sel=N.choose=null;drawPins(false);
-  try{const r=await nearPlaces(end,N.q||NEAR_CATS.find(c=>c[0]===N.cat)[1]);if(S.trip!==t)return;N.items=r.map(p=>({...p,d:dist(end,p)})).sort((a,b)=>N.q||N.cat!=='pop'?a.d-b.d:0)}
-  catch(e){if(S.trip!==t)return;N.err=true;N.items=[]}
+  try{const r=await nearPlaces(end,N.q||N.cat==='pop'?'':N.cat,N.q);if(S.trip!==t)return;N.items=r.map(p=>({...p,d:dist(end,p)})).sort((a,b)=>N.q||N.cat!=='pop'?a.d-b.d:0)}
+  catch(e){if(S.trip!==t)return;if(e.off)return placesOff();N.err=true;N.items=[]}
   N.loading=false;paintNear();drawPins(true);
 }
 $('#near').addEventListener('click',e=>{
@@ -1621,6 +1664,7 @@ $('#fbSend').onclick=async()=>{
 /* ---------- changelog ---------- */
 const CHANGES={
 en:[
+ {v:'0.14-beta.3',n:['Tap a place to see its address, with Call and Website buttons when available','Better categories: Coffee, Food, Drinks and Groceries show only those places, and Popular leaves out squares and statues','Category names in Czech when your phone is in Czech']},
  {v:'0.14-beta.2',n:['Under a route, tap “What’s near” to see popular places around where you’re going: coffee, food, drinks, groceries, or search for something',
   'Places are numbered, with matching pins on the map. Tap a pin or a place to highlight it',
   '“Go here”: make it your destination, stop there on the way, or walk there after getting off',
@@ -1668,6 +1712,7 @@ en:[
   f:['Stop names always stay in Czech, to match the signs and displays','\u201cStand\u201d is now \u201cPlatform\u201d']}
 ],
 cs:[
+ {v:'0.14-beta.3',n:['Klepnutím na místo uvidíte adresu a tlačítka Zavolat a Web, pokud jsou k dispozici','Lepší kategorie: Káva, Jídlo, Pití a Potraviny ukazují jen tato místa a Oblíbené vynechávají náměstí a sochy','Názvy kategorií česky, když máte telefon v češtině']},
  {v:'0.14-beta.2',n:['Pod trasou klepněte na „Co je poblíž“ a uvidíte oblíbená místa v cíli: kávu, jídlo, pití, potraviny, nebo si něco vyhledejte',
   'Místa jsou očíslovaná a na mapě mají stejně očíslované špendlíky. Klepnutím na špendlík nebo místo ho zvýrazníte',
   '„Jet sem“: nastavit jako cíl, zastavit se tu po cestě, nebo sem dojít po vystoupení',
