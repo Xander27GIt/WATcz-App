@@ -81,6 +81,7 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
 .card .lv{display:flex;flex-direction:column;align-items:flex-start}
 .big{font-size:30px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
 .cap{font-size:12px;color:var(--mute);margin-top:4px}
+.card.gone .big{font-size:17px;line-height:1.2;white-space:normal}
 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:6px}
 .arr{width:14px;height:2px;background:var(--mute);display:inline-block;border-radius:2px}
 .ln{display:inline-block;color:#fff;font-weight:800;font-size:15px;line-height:1;padding:5px 7px;border-radius:7px;white-space:nowrap}
@@ -361,7 +362,7 @@ const UMAMI_ID='c4ae5b1a-9d0d-4188-8879-0bdffba30498';
 /* Places near your destination: address of the places relay (Cloudflare Worker in the relay folder,
    which holds the Foursquare key). Empty = the "What's near" section is hidden. */
 const PLACES_RELAY='https://watcz-places.watcz.workers.dev';
-const APP_VERSION='0.14-beta.7';
+const APP_VERSION='0.14-beta.8';
 /* The welcome popup shows once per device for each new version. */
 const WELCOME_ID=APP_VERSION;
 const API='https://api.transitous.org/api';
@@ -387,7 +388,7 @@ const L10N={
 en:{live:'Live',live_aria:'Live vehicles around you',settings:'Settings',from:'From',from_ph:'From: my location',my_loc:'My location',chips_start:'Start from:',chips_cancel:'Pick the destination instead',use_loc:'Use my location',to_ph:'Where to?',clear_to:'Clear destination',walk_upto:'Walk up to',now:'Now',leave_at:'Leave at',arrive_by:'Arrive by',date_time:'Date and time',back:'Back',share_trip:'Share this trip',
 home:'Home',work:'Work',search_ph:'Search a stop or address',other_favs:'Other favourites',sec_places:'Places',pace:'Walking pace',pace_normal:'Normal',pace_slow:'Slow',pace_slower:'Very slow',pace_hint:'Slower settings allow more time to walk and to change.',use_modes:'Travel by',m_tram:'Trams',m_bus:'Buses',m_trolley:'Trolleybuses',m_train:'Trains',delays:'Delays',max_chg:'Most changes',chg_any:'Any',chg_none:'Direct',delay_add:'Add to time',delay_show:'Timetable time',delay_hint:'The delay is always shown, e.g. +3 min. It is blank when there is no live information.',min_short:'min',sec_about:'About',fav_place_ph:'Add a stop or address',fav_place:'Favourite place',fav_hint:'Tap a name to rename it. Typing it in the From or Where to? box finds it first.',share_all:'Share all favourites',clr_rec:'Clear recent trips',cleared:'Cleared',done:'Done',
 note:'Routes and stops: Transitous (open data for IDS JMK, DPMB and ČD). Live vehicles: KORDIS JMK. Everything you save stays on this device.',cancel:'Cancel',add:'Add',feedback:'Send feedback',
-min_ago:'{n} min ago',now_cd:'Now',searching:'Searching…',no_match:'No matches. Try a stop name or street.',set_home:'+ Set Home',leave_now:'Leave now',leave_t:'Leave {t}',arrive_t:'Arrive by {t}',
+min_ago:'{n} min ago',sec_ago:'{n} s ago',left_x:'left {x}',now_cd:'Now',searching:'Searching…',no_match:'No matches. Try a stop name or street.',set_home:'+ Set Home',leave_now:'Leave now',leave_t:'Leave {t}',arrive_t:'Arrive by {t}',
 check_conn:'Check your connection and try again.',try_again:'Try again',loc_off_plan:'<b>Location is off.</b> Type where you are starting from in the first box.',finding_loc:'Finding your location…',ways:'Ways to go',err_routes:'Couldn’t get routes.',loading:'Loading…',err_retry:'Couldn’t load, tap to retry',
 no_conn:'<b>No connections found.</b><br>Try a different time, or allow a longer walk or more changes in Settings.',earlier:'Earlier departures',later:'Later departures',fastest:'Fastest',fewest:'Fewest changes',walk_all:'Walk all the way',no_wait:'no waiting',cap_left:'left',cap_leave:'leave',
 walk_to:'Walk {n} min to ',from_:'From ',stand:'platform {s}',arrive_l:'arrive',chg1:'{n} change',chg5:'{n} changes',last_left:'Last one left at {t}',same_way:'Same way also at {l}',
@@ -402,7 +403,7 @@ fb_title:'Send feedback',fb_ph:'What works, what’s broken, what’s missing?',
 cs:{live:'Živě',live_aria:'Živá vozidla kolem vás',settings:'Nastavení',from:'Odkud',from_ph:'Odkud: moje poloha',my_loc:'Moje poloha',chips_start:'Odkud:',chips_cancel:'Vybrat místo cíle',use_loc:'Použít moji polohu',to_ph:'Kam?',clear_to:'Smazat cíl',walk_upto:'Pěšky max.',now:'Teď',leave_at:'Odjezd v',arrive_by:'Příjezd do',date_time:'Datum a čas',back:'Zpět',share_trip:'Sdílet cestu',
 home:'Domov',work:'Práce',search_ph:'Hledat zastávku nebo adresu',other_favs:'Další oblíbená místa',sec_places:'Místa',pace:'Rychlost chůze',pace_normal:'Běžná',pace_slow:'Pomalá',pace_slower:'Velmi pomalá',pace_hint:'Pomalejší volba nechá víc času na chůzi i na přestup.',use_modes:'Čím jet',m_tram:'Tramvaje',m_bus:'Autobusy',m_trolley:'Trolejbusy',m_train:'Vlaky',delays:'Zpoždění',max_chg:'Nejvíc přestupů',chg_any:'Libovolně',chg_none:'Přímé',delay_add:'Přičíst k času',delay_show:'Čas z řádu',delay_hint:'Zpoždění se vždy zobrazí, např. +3 min. Bez živých údajů zůstane prázdné.',min_short:'min',sec_about:'O aplikaci',fav_place_ph:'Přidat zastávku nebo adresu',fav_place:'Oblíbené místo',fav_hint:'Klepnutím na název ho přejmenujete. Když ho napíšete do pole Odkud nebo Kam?, najde se jako první.',share_all:'Sdílet všechna oblíbená místa',clr_rec:'Smazat nedávné cesty',cleared:'Smazáno',done:'Hotovo',
 note:'Trasy a zastávky: Transitous (otevřená data IDS JMK, DPMB a ČD). Živá vozidla: KORDIS JMK. Vše, co uložíte, zůstává v tomto zařízení.',cancel:'Zrušit',add:'Přidat',feedback:'Poslat zpětnou vazbu',
-min_ago:'před {n} min',now_cd:'Teď',searching:'Hledám…',no_match:'Nic nenalezeno. Zkuste název zastávky nebo ulice.',set_home:'+ Nastavit domov',leave_now:'Jet teď',leave_t:'Odjezd {t}',arrive_t:'Příjezd do {t}',
+min_ago:'před {n} min',sec_ago:'před {n} s',left_x:'odjel {x}',now_cd:'Teď',searching:'Hledám…',no_match:'Nic nenalezeno. Zkuste název zastávky nebo ulice.',set_home:'+ Nastavit domov',leave_now:'Jet teď',leave_t:'Odjezd {t}',arrive_t:'Příjezd do {t}',
 check_conn:'Zkontrolujte připojení a zkuste to znovu.',try_again:'Zkusit znovu',loc_off_plan:'<b>Poloha je vypnutá.</b> Do prvního pole napište, odkud jedete.',finding_loc:'Zjišťuji vaši polohu…',ways:'Možnosti cesty',err_routes:'Spojení se nepodařilo načíst.',loading:'Načítám…',err_retry:'Nepodařilo se načíst, klepněte znovu',
 no_conn:'<b>Žádné spojení.</b><br>Zkuste jiný čas, nebo v Nastavení povolte delší chůzi či víc přestupů.',earlier:'Dřívější odjezdy',later:'Pozdější odjezdy',fastest:'Nejrychlejší',fewest:'Nejméně přestupů',walk_all:'Celou cestu pěšky',no_wait:'bez čekání',cap_left:'odjelo',cap_leave:'vyrazit',
 walk_to:'{n} min pěšky na ',from_:'Z ',stand:'nástupiště {s}',arrive_l:'příjezd',chg1:'{n} přestup',chg2:'{n} přestupy',chg5:'{n} přestupů',last_left:'Poslední odjel v {t}',same_way:'Stejnou cestou také v {l}',
@@ -454,7 +455,11 @@ async function getJSON(urls){
 }
 const hm=t=>new Date(t).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'});
 const minsTo=t=>Math.round((new Date(t)-Date.now())/60000);
-function countdown(t){const ms=new Date(t)-Date.now();if(ms>0&&ms<60000)return Math.ceil(ms/1000)+' s';const m=minsTo(t);if(m>59||m<-59)return hm(t);if(m<0)return tr('min_ago',{n:-m});if(m===0)return tr('now_cd');return m+' min'}
+function countdown(t){const ms=new Date(t)-Date.now();if(ms>0&&ms<60000)return Math.ceil(ms/1000)+' s';if(ms<=0){const s=Math.floor(-ms/1000);return s<60?tr('sec_ago',{n:Math.max(1,s)}):s<3600?tr('min_ago',{n:Math.floor(s/60)}):hm(t)}const m=minsTo(t);return m>59?hm(t):m+' min'}
+/* a departure row says "left 12 s ago" once it has gone */
+const depText=t=>{const ago=Date.now()-new Date(t);return ago>=0&&ago<3600000?tr('left_x',{x:countdown(t)}):countdown(t)};
+/* what has left stays on screen this long: the list counts from when you last asked for it, not from this second */
+const KEEP=10*60000,anchor=()=>Math.max(S.shownAt||Date.now(),Date.now()-KEEP);
 function dist(a,b){const R=6371000,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r;const x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
 const km=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
 const placeName=p=>!p?'':p.name==='END'?(S.to?(S.to.label||S.to.name):tr('destination')):p.name==='START'?(S.from?(S.from.label||S.from.name):tr('start_pt')):p.name;
@@ -840,21 +845,25 @@ $('#whenIn').onchange=()=>{if($('#whenIn').value){S.time=new Date($('#whenIn').v
 
 /* ---------- results ---------- */
 let refreshTimer;
-function auto(){if(!$('#trip').hidden||document.hidden){refreshTimer=setTimeout(auto,60000);return}if(S.to&&S.paged){renderPlan();refreshTimer=setTimeout(auto,60000)}else refresh()}
-function refresh(){
+function auto(){if(!$('#trip').hidden||document.hidden){refreshTimer=setTimeout(auto,60000);return}refresh(true)}
+function refresh(quiet){
+  quiet=quiet===true;
   clearTimeout(refreshTimer);
-  (S.to?plan():nearby()).finally(()=>{refreshTimer=setTimeout(auto,60000)});
+  if(!quiet||!S.shownAt)S.shownAt=Date.now();
+  if(quiet&&S.to&&S.paged){renderPlan();refreshTimer=setTimeout(auto,60000);return}
+  (S.to?plan(quiet):nearby(quiet)).finally(()=>{refreshTimer=setTimeout(auto,60000)});
 }
 const skel=n=>'<div class="skel"></div>'.repeat(n);
 function fail(msg){track('error',{what:S.to?'routes':'stops'});out.innerHTML=`<h2>&nbsp;</h2><div class="empty"><b>${esc(msg)}</b><br>${tr('check_conn')}<br><button class="retry" id="retry">${tr('try_again')}</button></div>`;$('#retry').onclick=refresh}
 
-async function plan(){
+async function plan(quiet){
+  const my=S.pseq=(S.pseq||0)+1;
   const from=S.from||S.here;
   if(!from){out.innerHTML=`<h2>&nbsp;</h2><div class="empty">${S.noGps?tr('loc_off_plan'):tr('finding_loc')}</div>`;return}
-  out.innerHTML=`<h2>${tr('ways')}</h2>`+skel(3);
+  if(!quiet)out.innerHTML=`<h2>${tr('ways')}</h2>`+skel(3);
   const walk=store.walk*60;
-  const when=S.when==='now'?new Date():new Date(S.time);
-  const q=new URLSearchParams({fromPlace:`${from.lat},${from.lon}`,toPlace:`${S.to.lat},${S.to.lon}`,time:when.toISOString(),arriveBy:S.when==='arrive',maxPreTransitTime:walk,maxPostTransitTime:Math.max(walk,600),numItineraries:10,detailedTransfers:true});
+  const when=S.when==='now'?new Date(anchor()):new Date(S.time);
+  const q=new URLSearchParams({fromPlace:`${from.lat},${from.lon}`,toPlace:`${S.to.lat},${S.to.lon}`,time:when.toISOString(),arriveBy:S.when==='arrive',maxPreTransitTime:walk,maxPostTransitTime:Math.max(walk,600),numItineraries:S.when==='now'&&Date.now()-when>60000?14:10,detailedTransfers:true});
   const pace=PACE[store.pace];
   if(store.maxChg!=null)q.set('maxTransfers',store.maxChg);
   if(pace.speed){q.set('pedestrianSpeed',pace.speed);q.set('additionalTransferTime',pace.extra)}
@@ -864,7 +873,8 @@ async function plan(){
   }
   S.planQ=q.toString();S.paged=false;S.showPast=false;
   let d;
-  try{d=await fetchPlan(S.planQ)}catch(e){return fail(tr('err_routes'))}
+  try{d=await fetchPlan(S.planQ)}catch(e){if(my!==S.pseq||(quiet&&!out.querySelector('.skel')))return;return fail(tr('err_routes'))}
+  if(my!==S.pseq||!S.to)return;
   S.itins=d.itineraries||[];S.prevCur=d.previousPageCursor;S.nextCur=d.nextPageCursor;
   S.walkOnly=(d.direct||[]).find(it=>it.legs.every(l=>l.mode==='WALK')&&it.duration<=25*60);
   track('plan',{results:(d.itineraries||[]).length,walk:store.walk,when:S.when});
@@ -897,14 +907,18 @@ function renderPlan(){
       if(!groups.has(sig))groups.set(sig,[]);groups.get(sig).push(it);
     });
   S.groups=[...groups.values()].flatMap(items=>{
-    let mi=items.findIndex(it=>minsTo(leaveReal(it))>=0);if(mi<0)mi=items.length-1;
-    const g={it:items[mi],past:items.slice(0,mi),more:items.slice(mi+1)};
+    const now=Date.now(),own=it=>({it,past:[],more:[]});
+    let mi=items.findIndex(it=>leaveReal(it)>=anchor());if(mi<0)mi=items.length-1;
+    /* trips that left while you were looking keep their card, and the next one gets a card below */
+    let ni=mi;while(ni<items.length-1&&leaveReal(items[ni])<now)ni++;
+    const left=items.slice(mi,ni).map(own),g={it:items[ni],past:items.slice(0,mi),more:items.slice(ni+1)};
     /* after "Earlier departures", every trip that has left gets its own card, so you can find the one you're on */
-    if(!S.showPast||!g.past.length)return [g];
-    return [...g.past.map(x=>({it:x,past:[],more:[]})),{...g,past:[]}];
+    if(S.showPast)return [...g.past.map(own),...left,{...g,past:[]}];
+    if(left.length)g.past=[];
+    return [...left,g];
   }).sort((a,b)=>leaveReal(a.it)-leaveReal(b.it));
   if(!S.groups.length&&!S.walkOnly){out.innerHTML=`<h2>${tr('ways')}</h2><div class="empty">${tr('no_conn')}</div>`;return}
-  const up=S.groups.filter(g=>minsTo(leaveReal(g.it))>=0);
+  const up=S.groups.filter(g=>leaveReal(g.it)>=Date.now());
   const fastest=up.reduce((b,g)=>!b||new Date(g.it.endTime)<new Date(b.it.endTime)?g:b,null);
   const minCh=Math.min(...up.map(g=>legsT(g.it).length));
   const fewest=fastest&&legsT(fastest.it).length>minCh?up.find(g=>legsT(g.it).length===minCh):null;
@@ -928,14 +942,14 @@ function renderPlan(){
 function card(g,i,tag){
   const it=g.it,tl=legsT(it),f=tl[0];
   const w1=it.legs[0].mode==='WALK'?Math.round(it.legs[0].duration/60):0;
-  const ch=tl.length-1,gone=minsTo(leaveReal(it))<0;
+  const ch=tl.length-1,gone=leaveReal(it)<Date.now();
   const leave=new Date(moved(it,shownMs)).toISOString();
   /* only a direct ride's arrival can safely move with the delay */
   const arrive=+new Date(it.endTime)+(ch?0:shownMs(f)-+new Date(f.startTime));
   const more=g.more.slice(0,3).map(x=>hm(legsT(x)[0].startTime));
   const last=g.past.at(-1);
   return `<button class="card${gone?' gone':''}" data-g="${i}">
-    <div class="lv"><span class="big" data-t="${leave}">${countdown(leave)}</span><span class="cap">${gone?tr('cap_left'):tr('cap_leave')}</span></div>
+    <div class="lv"><span class="big" data-row="card" data-t="${leave}">${countdown(leave)}</span><span class="cap">${gone?tr('cap_left'):tr('cap_leave')}</span></div>
     <div><div class="chain">${tl.map(l=>badge(l.mode,lineOf(l))).join('<i class="arr"></i>')}</div>
       <div class="via">${w1?tr('walk_to',{n:w1}):tr('from_')}<b>${esc(f.from.name)}</b>${f.from.track?' · '+tr('stand',{s:esc(f.from.track)}):''}</div>
       <div class="meta">${hm(shownMs(f))}${delayTag(f)} · ${tr('arrive_l')} <b>${hm(arrive)}</b> · ${Math.round(it.duration/60)} min${ch?` · ${pl(ch,'chg')}`:''}</div>
@@ -947,30 +961,31 @@ out.addEventListener('click',e=>{
   const c=e.target.closest('.card[data-g]');
   if(c){const it=S.groups[+c.dataset.g].it;track('route-open',{changes:legsT(it).length-1,modes:legsT(it).map(l=>kind(l.mode,lineOf(l))).join('+')});return openTrip(it.legs,tr('trip_to',{x:S.to.label||S.to.name}))}
   const o=e.target.closest('[data-open]');
-  if(o){const n=o.dataset.open,set=o.dataset.dir==='early'?S.early:S.late;if(!set.has(n))track(o.dataset.dir==='early'?'stop-earlier':'stop-later');set.has(n)?set.delete(n):set.add(n);o.textContent=tr('loading');return nearby()}
+  if(o){const n=o.dataset.open,set=o.dataset.dir==='early'?S.early:S.late;if(!set.has(n))track(o.dataset.dir==='early'?'stop-earlier':'stop-later');set.has(n)?set.delete(n):set.add(n);o.textContent=tr('loading');return nearby(true)}
   const d=e.target.closest('.dep');
   if(d){const x=S.deps[+d.dataset.d];track('departure-open',{type:kind(x.mode,lineOf(x))});openTrip([x],`${x.stopName}`)}
 });
 
 /* nearby departures when no destination */
-async function nearby(){
+async function nearby(quiet){
   const my=S.nseq=(S.nseq||0)+1;
   const h=S.from||S.here;
   if(!h){out.innerHTML=`<h2>${tr('leaving_near')}</h2><div class="empty">${S.noGps?tr('loc_off_near'):tr('finding_loc')}</div>`;return}
-  out.innerHTML=`<h2>${tr('leaving_near')}</h2>`+skel(3);
+  if(!quiet)out.innerHTML=`<h2>${tr('leaving_near')}</h2>`+skel(3);
   const r=store.walk*mPerMin(),dLa=r/111320,dLo=r/(111320*Math.cos(h.lat*Math.PI/180));
   let stops;
-  try{stops=await getJSON(`${API}/v1/map/stops?min=${h.lat-dLa},${h.lon-dLo}&max=${h.lat+dLa},${h.lon+dLo}`)}catch(e){return fail(tr('err_stops'))}
+  try{stops=await getJSON(`${API}/v1/map/stops?min=${h.lat-dLa},${h.lon-dLo}&max=${h.lat+dLa},${h.lon+dLo}`)}catch(e){if(my!==S.nseq||(quiet&&!out.querySelector('.skel')))return;return fail(tr('err_stops'))}
+  if(my!==S.nseq||S.to)return;
   const by=new Map();
   (stops||[]).forEach(s=>{const d=dist(h,s);if(d>r)return;const g=by.get(s.name)||{name:s.name,d:1e9,ids:[]};const sid=s.parentId||s.stopId;if(!g.ids.includes(sid))g.ids.push(sid);if(d<g.d){g.d=d;g.lat=s.lat;g.lon=s.lon}by.set(s.name,g)});
   const near=[...by.values()].sort((a,b)=>a.d-b.d).slice(0,5);
   if(!near.length){out.innerHTML=`<h2>${tr('leaving_near')}</h2><div class="empty">${tr('no_stops',{n:store.walk})}</div>`;return}
-  const base=S.when==='now'?Date.now():S.time;
+  const base=S.when==='now'?anchor():S.time;
   const blocks=await Promise.all(near.map(async g=>{
     const early=S.early.has(g.name),late=S.late.has(g.name),more=Object.keys(store.modes).some(k=>!modeOn(k))?30:0;
     /* upcoming and recent departures are asked for separately: at busy stations one list never reached "now" */
     const at=new Date(base).toISOString();
-    const lists=await Promise.all(g.ids.slice(0,3).flatMap(id=>[`n=${(late?40:20)+more}`,`n=${(early?20:8)+more}&direction=EARLIER`].map(extra=>getJSON(['v5','v4','v1'].map(v=>`${API}/${v}/stoptimes?stopId=${encodeURIComponent(id)}&${extra}&time=${at}`)).then(x=>x.stopTimes||[]).catch(()=>[]))));
+    const lists=await Promise.all(g.ids.slice(0,3).flatMap(id=>[`n=${(late?60:30)+more}`,`n=${(early?20:8)+more}&direction=EARLIER`].map(extra=>getJSON(['v5','v4','v1'].map(v=>`${API}/${v}/stoptimes?stopId=${encodeURIComponent(id)}&${extra}&time=${at}`)).then(x=>x.stopTimes||[]).catch(()=>[]))));
     const seen=new Set();
     const all=lists.flat().map(st=>({mode:st.mode,routeShortName:st.routeShortName||st.displayName,headsign:st.headsign,realTime:st.realTime,startTime:st.place.departure,scheduledStartTime:st.place.scheduledDeparture,from:{name:g.name,lat:st.place.lat??g.lat,lon:st.place.lon??g.lon,track:st.place.track},stopName:g.name,tripId:st.tripId,tripTo:st.tripTo}))
       .filter(x=>x.startTime&&modeOn(kind(x.mode,lineOf(x))))
@@ -978,7 +993,9 @@ async function nearby(){
       .filter(x=>{const k=lineOf(x)+x.headsign+x.startTime;if(seen.has(k))return false;seen.add(k);return true});
     return {g,all,early,late};
   }));
-  if(my!==S.nseq)return;
+  if(my!==S.nseq||S.to)return;
+  /* a refresh that got nothing back keeps what is already on screen */
+  if(quiet&&blocks.every(b=>!b.all.length)&&out.querySelector('.dep'))return;
   S.near={blocks,base};
   renderNearby();
   if(S.when==='now')updateDelays(blocks.flatMap(b=>{const now=Date.now(),c=b.all.filter(soonLeg);return [...c.filter(x=>schedMs(x)<now).slice(-3),...c.filter(x=>schedMs(x)>=now).slice(0,5)]}),()=>{if(my===S.nseq&&!S.to)renderNearby()});
@@ -989,20 +1006,29 @@ function renderNearby(){
   const row=(x,gone)=>{
     S.deps.push(x);
     const t=new Date(shownMs(x)).toISOString(),pf=x.from.track?`<span class="pf">${tr('stand',{s:esc(x.from.track)})}</span>`:'';
-    return `<button class="dep${gone?' gone':''}" data-d="${S.deps.length-1}"><span>${badge(x.mode,lineOf(x))}</span><span class="hs">${esc(x.headsign||'')}${pf}</span><span class="mn"><span data-t="${t}">${countdown(t)}</span>${delayHTML(delayOf(x))}</span></button>`;
+    return `<button class="dep${gone?' gone':''}" data-d="${S.deps.length-1}"><span>${badge(x.mode,lineOf(x))}</span><span class="hs">${esc(x.headsign||'')}${pf}</span><span class="mn"><span data-row="dep" data-t="${t}">${depText(t)}</span>${delayHTML(delayOf(x))}</span></button>`;
   };
   out.innerHTML=`<h2>${S.when==='now'?tr('leaving_near'):tr('near_from',{t:hm(base)})}</h2>`+(blocks.map(({g,all,early,late})=>{
-    const from=S.when==='now'?Date.now():base;
+    const from=S.when==='now'?anchor():base,now=S.when==='now'?Date.now():base;
     const past=all.filter(x=>realMs(x)<from).slice(early?-6:-1);
-    const fut=all.filter(x=>realMs(x)>=from).sort((a,b)=>realMs(a)-realMs(b)).slice(0,late?20:5);
+    const since=all.filter(x=>realMs(x)>=from).sort((a,b)=>realMs(a)-realMs(b));
+    /* departures that left while you were looking stay, above the next ones */
+    const left=since.filter(x=>realMs(x)<now),fut=since.filter(x=>realMs(x)>=now).slice(0,late?20:5);
+    past.push(...left);
     if(!past.length&&!fut.length)return '';
     return `<div class="stop"><div class="hd"><span>${esc(g.name)}</span><small>${tr('min_walk',{n:Math.max(1,Math.round(g.d/mPerMin()))})}</small></div><button class="pager sm top" data-open="${esc(g.name)}" data-dir="early">${early?tr('hide_earlier'):tr('show_earlier')}</button>${past.map(x=>row(x,true)).join('')}${fut.map(x=>row(x,false)).join('')}<button class="pager sm" data-open="${esc(g.name)}" data-dir="late">${late?tr('hide_later'):tr('show_later')}</button></div>`;
   }).join('')||`<div class="empty">${tr('no_deps')}</div>`);
 }
 
 /* tick countdowns */
-setInterval(()=>{for(const el of document.querySelectorAll('[data-t]')){const x=countdown(el.dataset.t);if(el.textContent!==x)el.textContent=x}if(!$('#trip').hidden)paintLive()},1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#trip').hidden)refresh()});
+const crossed=new Set();
+setInterval(()=>{let left=false;for(const el of document.querySelectorAll('[data-t]')){
+  const t=el.dataset.t,row=el.dataset.row,x=row==='dep'?depText(t):countdown(t);if(el.textContent!==x)el.textContent=x;
+  if(row&&new Date(t)<=Date.now()){const c=el.closest('.card,.dep');if(!c.classList.contains('gone')&&!crossed.has(row+t)){crossed.add(row+t);left=true}c.classList.add('gone');if(row==='card')el.nextElementSibling.textContent=tr('cap_left')}
+}
+/* something just left: draw the list again from what we have, so the next one shows underneath straight away */
+if(left&&$('#trip').hidden){if(S.to)renderPlan();else if(S.near)renderNearby()}if(!$('#trip').hidden)paintLive()},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#trip').hidden)refresh(true)});
 
 /* ---------- trip map + live ---------- */
 let map,routeLayer,vehLayer,meMarker;
@@ -1160,7 +1186,7 @@ function closeTrip(){
   $('#trip').hidden=true;$('#trip').classList.remove('full');paintFull();S.trip=null;if(ws)ws.close();
   /* "Go here" from the places list: plan to that place instead */
   if(S.goTo){const p=S.goTo,a=S.goAfter;S.goTo=S.goAfter=null;setTo(p);S.after=a;return}
-  if(S.to&&S.paged)renderPlan();else refresh();
+  refresh(true);
 }
 $('#back').onclick=()=>history.back();
 $('#live').addEventListener('click',e=>{if(S.trip&&S.trip.vehicle&&e.target.closest('.l1'))history.back()});
@@ -1730,6 +1756,7 @@ $('#fbSend').onclick=async()=>{
 /* ---------- changelog ---------- */
 const CHANGES={
 en:[
+ {v:'0.14-beta.8',n:['Departures that leave while you are looking stay on screen for 10 minutes and count how long ago they left, and the next ones appear underneath. The list no longer blinks when it updates']},
  {v:'0.14-beta.7',n:['Tap the start box and the chips below (Home, Work, your favourites) now set your start instead of the destination. A \u201cStart from:\u201d label shows when they do']},
  {v:'0.14-beta.6',n:['The start box now says \u201cFrom: my location\u201d. Tap it to pick another start, such as Home, Work or any place, handy when you\u2019re looking up a trip for someone else. Tap \u201cMy location\u201d to go back']},
  {v:'0.14-beta.5',n:['Press and hold an address on a place card to copy it']},
@@ -1782,6 +1809,7 @@ en:[
   f:['Stop names always stay in Czech, to match the signs and displays','\u201cStand\u201d is now \u201cPlatform\u201d']}
 ],
 cs:[
+ {v:'0.14-beta.8',n:['Spoje, které odjedou, zatímco se díváte, zůstanou 10 minut na obrazovce a ukazují, před jak dlouhou dobou odjely. Další se přidávají pod ně. Seznam už při aktualizaci neproblikává']},
  {v:'0.14-beta.7',n:['Po klepnutí na políčko startu teď čipy pod ním (domov, práce, oblíbená místa) nastaví start místo cíle. Zobrazí se štítek \u201eOdkud:\u201c']},
  {v:'0.14-beta.6',n:['Políčko startu nyní říká \u201eOdkud: moje poloha\u201c. Klepnutím vyberete jiný start, např. domov, práci nebo jakékoli místo, což se hodí, když hledáte spoj pro někoho jiného. Klepnutím na \u201eMoje poloha\u201c se vrátíte']},
  {v:'0.14-beta.5',n:['Podržením adresy na kartě místa ji zkopírujete']},
