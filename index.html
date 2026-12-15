@@ -377,12 +377,16 @@ const UMAMI_ID='c4ae5b1a-9d0d-4188-8879-0bdffba30498';
 /* Places near your destination: address of the places relay (Cloudflare Worker in the relay folder,
    which holds the Foursquare key). Empty = the "What's near" section is hidden. */
 const PLACES_RELAY='https://watcz-places.watcz.workers.dev';
-const APP_VERSION='0.14';
+const APP_VERSION='0.15';
 /* The welcome popup shows once per device for each new version. */
 const WELCOME_ID=APP_VERSION;
 const API='https://api.transitous.org/api';
 const KORDIS='wss://gis.brno.cz/geoevent/ws/services/Kordis_stream/StreamServer/subscribe?outSR=4326';
 const BRNO={lat:49.1951,lon:16.6068};
+/* where live vehicles exist: IDS JMK (KORDIS feed) and the Prague (PID) region (Golemio, through the relay) */
+const inJMK=p=>p.lat>48.6&&p.lat<49.65&&p.lon>15.85&&p.lon<17.45;
+const inPID=p=>p.lat>49.5&&p.lat<50.6&&p.lon>13.7&&p.lon<15.3;
+const liveSource=p=>inJMK(p)?'kordis':inPID(p)&&PLACES_RELAY?'pid':'none';
 const COL={tram:'#d6001c',bus:'#1f5fbf',trolley:'#0a8a55',train:'#6b3fa0',other:'#555'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -408,7 +412,7 @@ check_conn:'Check your connection and try again.',try_again:'Try again',loc_off_
 no_conn:'<b>No connections found.</b><br>Try a different time, or allow a longer walk or more changes in Settings.',earlier:'Earlier departures',later:'Later departures',fastest:'Fastest',fewest:'Fewest changes',walk_all:'Walk all the way',no_wait:'no waiting',cap_left:'left',cap_leave:'leave',cap_dep:'departs',
 walk_to:'Walk {n} min to ',from_:'From ',stand:'platform {s}',arrive_l:'arrive',chg1:'{n} change',chg5:'{n} changes',last_left:'Last one left at {t}',same_way:'Same way also at {l}',
 leaving_near:'Leaving near you',near_from:'Near you from {t}',loc_off_near:'<b>Location is off.</b> Allow location to see departures around you, or type a destination above.',err_stops:'Couldn’t load nearby stops.',no_stops:'<b>No stops within a {n}-minute walk.</b><br>Try a longer walk in Settings.',min_walk:'{n} min walk',show_earlier:'\u25b4 Show earlier',hide_earlier:'\u25be Hide earlier',show_later:'\u25be Show later',hide_later:'\u25b4 Show fewer',no_deps:'No departures around this time.',
-map_fail:'Map couldn’t load.',live_around:'Live around you',connecting:'Connecting to live vehicles…',veh1:'<b>{n}</b> vehicle moving {w}',veh5:'<b>{n}</b> vehicles moving {w}',around_you:'around you',around_x:'around {x}',radius_note:'Within a {n}-minute walk ({d}). Change it in Settings.',loc_off_brno:' Location is off, showing Brno centre.',
+map_fail:'Map couldn’t load.',live_around:'Live around you',live_na:'Live vehicles are shown in Brno, South Moravia and Prague. Routes and departures work everywhere.',connecting:'Connecting to live vehicles…',veh1:'<b>{n}</b> vehicle moving {w}',veh5:'<b>{n}</b> vehicles moving {w}',around_you:'around you',around_x:'around {x}',radius_note:'Within a {n}-minute walk ({d}). Change it in Settings.',loc_off_brno:' Location is off, showing Brno centre.',
 away:'{d} away',late:'+{n} min late',on_time:'on time',show:'Show',nothing_circle:'Nothing moving inside the circle right now. Try a longer walk in Settings.',toward:'Toward {h}',get_off:'get off at',stop1:'{n} stop',stop5:'{n} stops',arrive:'Arrive',near_btn:'What’s near {x}?',near_pop:'Popular',near_coffee:'Coffee',near_food:'Food',near_drinks:'Drinks',near_shop:'Groceries',near_search:'Search near {x}',near_go:'Search',near_none:'Nothing found within {d}.',near_err:'Couldn’t load places.',near_route:'Go here',near_src:'Places from Foursquare',addr_hint:'Press and hold to copy.',addr_copied:'Address copied',addr_fail:'Couldn’t copy the address',near_call:'Call',near_web:'Website',go_dest:'Make it my destination',go_dest_s:'Instead of {x}',go_via:'Stop here on the way',go_via_s:'Then {n} min walk to {x}',go_walk:'Walk there after getting off',go_walk_s:'{n} min walk from {s}',after_note:'Stop on the way: {x}, then {n} min walk to {y}.',after_go:'Continue to {y}',after_x:'Cancel the stop on the way',map_full:'Full-screen map',map_exit:'Exit full screen',walking_route:'Walking route',
 departs_in:'Departs in {n} min',departing_now:'Departing now',on_board:'On board',arriving_s:'Arriving in {n} s',left_ago:'Left {n} min ago',from_x:'from {x}',their_is:'Their {b} is <b>{d}</b> from {x}',your_is:'Your {b} is <b>{d}</b> from {x}',is_from:'{b} is <b>{d}</b> from {x}',no_train_live:'Live position isn’t available for trains yet',looking_for:'Looking for {b} on its way to you…',
 link_copied:'Link copied. Paste it into a message.',share_fail:'Couldn’t share from this browser.',no_favs:'No favourites to share yet.',favs_title:'WATcz-App favourites',favs_text:'My {n} WATcz-App favourites. Tap to add them:',my_route:'My route:',
@@ -423,7 +427,7 @@ check_conn:'Zkontrolujte připojení a zkuste to znovu.',try_again:'Zkusit znovu
 no_conn:'<b>Žádné spojení.</b><br>Zkuste jiný čas, nebo v Nastavení povolte delší chůzi či víc přestupů.',earlier:'Dřívější odjezdy',later:'Pozdější odjezdy',fastest:'Nejrychlejší',fewest:'Nejméně přestupů',walk_all:'Celou cestu pěšky',no_wait:'bez čekání',cap_left:'odjelo',cap_leave:'vyrazit',cap_dep:'odjezd',
 walk_to:'{n} min pěšky na ',from_:'Z ',stand:'nástupiště {s}',arrive_l:'příjezd',chg1:'{n} přestup',chg2:'{n} přestupy',chg5:'{n} přestupů',last_left:'Poslední odjel v {t}',same_way:'Stejnou cestou také v {l}',
 leaving_near:'Odjezdy kolem vás',near_from:'Kolem vás od {t}',loc_off_near:'<b>Poloha je vypnutá.</b> Povolte polohu a uvidíte odjezdy kolem sebe, nebo nahoře zadejte cíl.',err_stops:'Okolní zastávky se nepodařilo načíst.',no_stops:'<b>Do {n} min chůze není žádná zastávka.</b><br>Zkuste v Nastavení delší chůzi.',min_walk:'{n} min pěšky',show_earlier:'\u25b4 Dřívější odjezdy',hide_earlier:'\u25be Skrýt dřívější',show_later:'\u25be Pozdější odjezdy',hide_later:'\u25b4 Méně',no_deps:'V tuto dobu nic neodjíždí.',
-map_fail:'Mapu se nepodařilo načíst.',live_around:'Živě kolem vás',connecting:'Připojuji živá vozidla…',veh1:'<b>{n}</b> vozidlo v pohybu {w}',veh2:'<b>{n}</b> vozidla v pohybu {w}',veh5:'<b>{n}</b> vozidel v pohybu {w}',around_you:'kolem vás',around_x:'kolem místa {x}',radius_note:'Do {n} min chůze ({d}). Změníte v Nastavení.',loc_off_brno:' Poloha je vypnutá, ukazuji centrum Brna.',
+map_fail:'Mapu se nepodařilo načíst.',live_around:'Živě kolem vás',live_na:'Živé polohy vozidel jsou k dispozici v Brně, na jižní Moravě a v Praze. Spojení a odjezdy fungují všude.',connecting:'Připojuji živá vozidla…',veh1:'<b>{n}</b> vozidlo v pohybu {w}',veh2:'<b>{n}</b> vozidla v pohybu {w}',veh5:'<b>{n}</b> vozidel v pohybu {w}',around_you:'kolem vás',around_x:'kolem místa {x}',radius_note:'Do {n} min chůze ({d}). Změníte v Nastavení.',loc_off_brno:' Poloha je vypnutá, ukazuji centrum Brna.',
 away:'{d} daleko',late:'zpoždění +{n} min',on_time:'včas',show:'Ukázat',nothing_circle:'V kruhu se teď nic nepohybuje. Zkuste v Nastavení delší chůzi.',toward:'Směr {h}',get_off:'vystupte na',stop1:'{n} zastávka',stop2:'{n} zastávky',stop5:'{n} zastávek',arrive:'Příjezd',near_btn:'Co je poblíž: {x}',near_pop:'Oblíbené',near_coffee:'Káva',near_food:'Jídlo',near_drinks:'Pití',near_shop:'Potraviny',near_search:'Hledat poblíž: {x}',near_go:'Hledat',near_none:'Do {d} nic nenalezeno.',near_err:'Místa se nepodařilo načíst.',near_route:'Jet sem',near_src:'Místa z Foursquare',addr_hint:'Podržením zkopírujete.',addr_copied:'Adresa zkopírována',addr_fail:'Adresu se nepodařilo zkopírovat',near_call:'Zavolat',near_web:'Web',go_dest:'Nastavit jako cíl',go_dest_s:'Místo cíle {x}',go_via:'Zastavit se tu po cestě',go_via_s:'Potom {n} min pěšky: {x}',go_walk:'Dojít sem po vystoupení',go_walk_s:'{n} min pěšky ze zastávky {s}',after_note:'Zastávka po cestě: {x}, potom {n} min pěšky: {y}.',after_go:'Pokračovat: {y}',after_x:'Zrušit zastávku po cestě',map_full:'Mapa na celou obrazovku',map_exit:'Zavřít mapu na celou obrazovku',walking_route:'Pěší trasa',
 departs_in:'Odjezd za {n} min',departing_now:'Právě odjíždí',on_board:'Ve voze',arriving_s:'Přijede za {n} s',left_ago:'Odjel před {n} min',from_x:'z {x}',their_is:'Jejich {b} je <b>{d}</b> od {x}',your_is:'Váš {b} je <b>{d}</b> od {x}',is_from:'{b} je <b>{d}</b> od {x}',no_train_live:'Živá poloha vlaků zatím není k dispozici',looking_for:'Hledám {b} na cestě k vám…',
 link_copied:'Odkaz zkopírován. Vložte ho do zprávy.',share_fail:'Z tohoto prohlížeče nejde sdílet.',no_favs:'Zatím nemáte žádná oblíbená místa.',favs_title:'Oblíbená místa WATcz-App',favs_text:'Moje oblíbená místa ve WATcz-App ({n}). Klepněte a přidejte si je:',my_route:'Moje trasa:',
@@ -485,10 +489,12 @@ function kind(mode,line){
   mode=mode||'';
   if(mode==='TRAM')return 'tram';
   if(mode==='TROLLEYBUS')return 'trolley';
-  if(mode==='BUS'||mode==='COACH'){const n=+line;return n>=25&&n<=40?'trolley':'bus'}
+  if(mode==='BUS'||mode==='COACH'){const n=+line;return n>=25&&n<=40&&inJMK(S.from||S.here||BRNO)?'trolley':'bus'}
   if(/RAIL|SUBURBAN|METRO|LONG|HIGHSPEED|NIGHT/.test(mode))return 'train';
   return 'other';
 }
+/* a vehicle from the Prague feed knows its own mode; a Brno one is told apart by its line number */
+const vK=v=>v.mode?kind(v.mode,v.line):vKind(v.line),vMode=v=>v.mode||VMODE[vKind(v.line)];
 function vKind(line){
   const n=+line;
   if(/^(S|R|Os|Sp|EC|IC|Ex)\d*$/i.test(line)&&!/^\d/.test(line))return 'train';
@@ -575,7 +581,7 @@ function snapshot(){
   });
 }
 async function updateDelays(legs,paint){
-  const want=legs.filter(soonLeg);
+  const want=legs.filter(soonLeg).filter(l=>!(l.realTime&&l.scheduledStartTime)&&l.from&&inJMK(l.from));   /* the KORDIS feed only knows IDS JMK */
   if(!want.length||document.hidden)return;
   await snapshot();
   await Promise.all(want.map(matchTrip));
@@ -1157,7 +1163,9 @@ function openRadar(again){
   const circle=L.circle(cc,{radius:S.trip.r,color:'#d6001c',weight:2,fillColor:'#d6001c',fillOpacity:.06,dashArray:'6 6'}).addTo(routeLayer);
   if(S.here)meMarker=L.marker([S.here.lat,S.here.lon],{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18]})}).addTo(routeLayer);
   map.fitBounds(L.latLng(cc).toBounds(S.trip.r*2),{padding:[20,20]});
-  connectLive();paintLive();
+  S.src=liveSource(S.trip.center);S.liveOff=false;S.liveSince=Date.now();
+  if(S.src==='kordis')connectLive();else if(S.src==='pid')startPrague();
+  paintLive();
 }
 $('#liveBtn').onclick=()=>openRadar();
 /* direction of travel, degrees clockwise from north */
@@ -1182,8 +1190,9 @@ function vIcon(v,html){
 }
 function paintRadar(){
   const t=S.trip,c=t.center,list=[];
+  if(S.src==='none'){for(const [id,mk] of VM){vehLayer.removeLayer(mk);VM.delete(id)}t.list=[];$('#steps').innerHTML='';$('#live').innerHTML=`<div class="l1"><span class="pulse off"></span><span>${tr('live_na')}</span></div>`;return}
   for(const v of V.values()){
-    if(Date.now()-v.t>180000||!v.line||!modeOn(vKind(v.line)))continue;
+    if(Date.now()-v.t>180000||!v.line||!modeOn(vK(v)))continue;
     const d=dist(v,c);if(d>t.r)continue;
     list.push({v,d});
   }
@@ -1191,7 +1200,7 @@ function paintRadar(){
   const keep=new Set();
   if(map)list.forEach(({v})=>{
     keep.add(v.id);
-    const html=`<div class="vb">${badge(VMODE[vKind(v.line)],v.line)}</div>`;
+    const html=`<div class="vb">${badge(vMode(v),v.line)}</div>`;
     let mk=VM.get(v.id);
     if(!mk){const id=v.id;mk=newMk(v,vIcon(v,html)).on('click',()=>openVehicle(id)).addTo(vehLayer);VM.set(v.id,mk)}
     else moveMk(mk,v,vIcon(v,html))
@@ -1202,7 +1211,7 @@ function paintRadar(){
   const warm=Date.now()-(S.liveSince||0)<20000;
   $('#live').innerHTML=`<div class="l1"><span class="pulse${S.liveOff?' off':''}"></span><span>${S.liveOff||(!n&&warm)?tr('connecting'):pl(n,'veh',{w:where})}</span></div><div class="l2">${tr('radius_note',{n:store.walk,d:km(t.r)})}${S.here||S.from?'':tr('loc_off_brno')}${n?tr('tap_veh'):''}</div>`;
   t.list=list;
-  $('#steps').innerHTML=list.map(({v,d},i)=>`<button class="vrow" data-v="${i}"><span>${badge(VMODE[vKind(v.line)],v.line)}</span><span>${tr('away',{d:km(d)})}${' · '+delayHTML(v.delay)}</span><span class="mn">${tr('show')}</span></button>`).join('')
+  $('#steps').innerHTML=list.map(({v,d},i)=>`<button class="vrow" data-v="${i}"><span>${badge(vMode(v),v.line)}</span><span>${tr('away',{d:km(d)})}${' · '+delayHTML(v.delay)}</span><span class="mn">${tr('show')}</span></button>`).join('')
     ||(S.liveOff||warm?'':`<div class="empty" style="margin-top:12px">${tr('nothing_circle')}</div>`);
 }
 $('#steps').addEventListener('click',e=>{
@@ -1420,6 +1429,38 @@ $('#near').addEventListener('submit',e=>{
   N.q=$('#nearIn').value.trim();$('#nearIn').blur();if(N.q)track('near-search');loadNear();
 });
 
+/* Prague: real positions from the relay (Golemio), asked for every 10 s while the live map is open */
+let PK=0;
+function startPrague(){
+  const my=++PK,c=S.trip.center,r=S.trip.r+1200,dl=r/111320,dn=r/(111320*Math.cos(c.lat*Math.PI/180));
+  const box=[c.lat-dl,c.lon-dn,c.lat+dl,c.lon+dn].map(x=>x.toFixed(5)).join(',');
+  const tick=async()=>{
+    const t=S.trip;
+    if(my!==PK||!t||$('#trip').hidden||!(t.radar||t.vehicle))return;
+    if(!document.hidden){
+      try{
+        const res=await fetch(`${PLACES_RELAY}/prague?box=${box}`);
+        if(my!==PK)return;
+        if(res.status===503){S.src='none';paintLive();return}      /* switched off at the relay */
+        if(!res.ok)throw res.status;
+        applyPrague((await res.json()).v||[]);S.liveOff=false;
+      }catch(e){if(my===PK){S.liveOff=true;paintLive()}}
+    }
+    setTimeout(tick,10000);
+  };
+  tick();
+}
+function applyPrague(list){
+  const now=Date.now(),seen=new Set();
+  for(const g of list){
+    if(!g.l||!isFinite(g.y)||!isFinite(g.x))continue;
+    const id='g'+g.i,old=V.get(id);seen.add(id);
+    V.set(id,{id,pid:true,line:String(g.l),mode:g.m,lat:g.y,lon:g.x,bearing:g.b,delay:Math.abs(g.d)<=90?g.d:0,head:g.h,last:'',final:'',
+      ...(old&&(old.lat!==g.y||old.lon!==g.x)?{prev:{lat:old.lat,lon:old.lon},pt:old.t}:{prev:old?.prev,pt:old?.pt}),t:now});
+  }
+  for(const [id,v] of V)if(v.pid&&!seen.has(id))V.delete(id);
+  paintLive();
+}
 let ws,wsRetry,paintQueued=false;
 function connectLive(){
   if(ws&&ws.readyState<2)return;
@@ -1602,10 +1643,10 @@ function timeline(stops,pos,color){
 }
 function openVehicle(id){
   const v=V.get(id);if(!v||!map)return;
-  track('vehicle-open',{from:S.trip?.radar?'live':S.trip?.vehicle?'vehicle':'trip',type:vKind(v.line)});
+  track('vehicle-open',{from:S.trip?.radar?'live':S.trip?.vehicle?'vehicle':'trip',type:vK(v)});
   const back=S.trip?(S.trip.vehicle?S.trip.back:S.trip.reopen):null;
   S.trip={vehicle:id,back,drawn:false,key:''};
-  $('#tripT').textContent=lineText(VMODE[vKind(v.line)],v.line);
+  $('#tripT').textContent=lineText(vMode(v),v.line);
   $('#shareTrip').hidden=true;
   history.pushState({trip:1},'');
   routeLayer.clearLayers();vehLayer.clearLayers();VM.clear();GLIDE.clear();
@@ -1616,7 +1657,7 @@ function openVehicle(id){
 function paintVehicle(){
   const t=S.trip,v=V.get(t.vehicle);
   if(!v||Date.now()-v.t>180000){$('#live').innerHTML=`<div class="l1"><span class="pulse off"></span><span>${tr('veh_gone')}</span></div>`;return}
-  const mode=VMODE[vKind(v.line)],col=COL[vKind(v.line)];
+  const mode=vMode(v),col=COL[vK(v)];
   if(map){
     const html=`<div class="vb mine">${badge(mode,v.line)}</div>`;
     let mk=VM.get(v.id);
@@ -1624,7 +1665,7 @@ function paintVehicle(){
     else moveMk(mk,v,vIcon(v,html))
   }
   const c=VINFO.get(v.id)||vehInfo(v),info=c.info;
-  if(!info){$('#live').innerHTML=`<div class="l1"><span class="pulse${c.failed?' off':''}"></span><span>${badge(mode,v.line)} ${c.failed?tr('veh_fail'):tr('veh_loading')}</span></div>`;return}
+  if(!info){$('#live').innerHTML=`<div class="l1"><span class="pulse${c.failed?' off':''}"></span><span>${badge(mode,v.line)} ${c.failed?(v.head?`\u2192 <b>${esc(v.head)}</b>`:tr('veh_fail')):tr('veh_loading')}</span></div>`;return}
   if(!t.drawn&&map){
     t.drawn=true;
     const lg=info.leg.legGeometry,g=lg?decode(lg.points,lg.precision):info.stops.map(x=>[x.lat,x.lon]);
@@ -1789,6 +1830,7 @@ $('#fbSend').onclick=async()=>{
 /* ---------- changelog ---------- */
 const CHANGES={
 en:[
+ {v:'0.15',n:['Live vehicles in Prague: trams, buses, metro and trains move on the map with their direction and delay, and tapping one shows its stops. Outside Brno and Prague, Live now says where it is available'],f:['The Brno live feed is no longer opened in other regions, which saves mobile data']},
  {v:'0.14',n:['Under a route, tap \u201cWhat\u2019s near\u201d to see coffee, food, drinks and shops around your destination, numbered on the map. Press a result for its address, Call and Website, or to go there','Search for a place such as a caf\u00e9 and see its address, phone and website. Press and hold an address to copy it','You can set a different start: tap the From box, then pick Home, Work, a favourite or any place','A full-screen button for the trip map','Departures that leave while you are looking stay on screen and count how long ago they left, with the next ones underneath'],f:['A late bus or tram is no longer shown as left before it reaches your stop','The list no longer blinks when it updates','Long trips show hours, for example 10 h 31 min instead of 631 min']},
  {v:'0.13',f:[
   '“Earlier departures” now lists every trip that has already left, each with its arrival time, handy when you’re already on board. Before, trips on the same line were hidden behind “Last one left at”',
@@ -1833,6 +1875,7 @@ en:[
   f:['Stop names always stay in Czech, to match the signs and displays','\u201cStand\u201d is now \u201cPlatform\u201d']}
 ],
 cs:[
+ {v:'0.15',n:['\u017div\u00e9 polohy v Praze: tramvaje, autobusy, metro a vlaky se pohybuj\u00ed po map\u011b se sm\u011brem a zpo\u017ed\u011bn\u00edm, po klepnut\u00ed uvid\u00edte jejich zast\u00e1vky. Mimo Brno a Prahu \u017div\u011b nyn\u00ed \u0159ekne, kde je k dispozici'],f:['\u017div\u00e1 data z Brna se u\u017e v jin\u00fdch regionech nestahuj\u00ed, \u0161et\u0159\u00ed to mobiln\u00ed data']},
  {v:'0.14',n:['Pod trasou klepn\u011bte na \u201eCo je pobl\u00ed\u017e\u201c a uvid\u00edte k\u00e1vu, j\u00eddlo, pit\u00ed a obchody v okol\u00ed c\u00edle, o\u010d\u00edslovan\u00e9 na map\u011b. U v\u00fdsledku najdete adresu, Zavolat a Web, nebo se tam m\u016f\u017eete vydat','Vyhledejte m\u00edsto, nap\u0159. kav\u00e1rnu, a uvid\u00edte jeho adresu, telefon a web. Podr\u017een\u00edm adresu zkop\u00edrujete','M\u016f\u017eete zvolit jin\u00fd start: klepn\u011bte na pol\u00ed\u010dko Odkud a vyberte domov, pr\u00e1ci, obl\u00edben\u00e9 nebo libovoln\u00e9 m\u00edsto','Tla\u010d\u00edtko pro mapu trasy na celou obrazovku','Spoje, kter\u00e9 odjedou, zat\u00edmco se d\u00edv\u00e1te, z\u016fstanou na obrazovce s \u010dasem od odjezdu a dal\u0161\u00ed se p\u0159id\u00e1vaj\u00ed pod n\u011b'],f:['Zpo\u017ed\u011bn\u00fd autobus nebo tramvaj se u\u017e neukazuje jako odjet\u00fd, dokud nedojede na va\u0161i zast\u00e1vku','Seznam u\u017e p\u0159i aktualizaci neproblik\u00e1v\u00e1','Dlouh\u00e9 cesty se ukazuj\u00ed v hodin\u00e1ch, nap\u0159. 10 h 31 min m\u00edsto 631 min']},
  {v:'0.13',f:[
   '„Dřívější odjezdy“ teď ukážou každý spoj, který už odjel, i s časem příjezdu – hodí se, když už sedíte ve voze. Dřív se spoje stejné linky schovaly za „Poslední odjel v“',
