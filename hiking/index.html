@@ -297,7 +297,7 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
     <div class="opts">
       <button class="when" id="whenBtn"></button>
       <button class="when" id="reachBtn" data-i="reach" hidden>Where can I get?</button>
-      <button class="when" id="hikeBtn" data-i="hike" hidden>Go for a hike</button>
+      <button class="when" id="hikeBtn" data-i="hike" hidden>Hikes there</button>
     </div>
     <div class="whenp" id="whenP" hidden>
       <div class="seg" id="whenSeg"><button data-w="now" data-i="now">Now</button><button data-w="leave" data-i="leave_at">Leave at</button><button data-w="arrive" data-i="arrive_by">Arrive by</button></div>
@@ -388,7 +388,7 @@ const UMAMI_ID='c4ae5b1a-9d0d-4188-8879-0bdffba30498';
 /* Places near your destination: address of the places relay (Cloudflare Worker in the relay folder,
    which holds the Foursquare key). Empty = the "What's near" section is hidden. */
 const PLACES_RELAY='https://watcz-places.watcz.workers.dev';
-const APP_VERSION='0.17-beta.1';
+const APP_VERSION='0.17-beta.2';
 /* The welcome popup shows once per device for each new version. */
 const WELCOME_ID=APP_VERSION;
 const API='https://api.transitous.org/api';
@@ -423,7 +423,7 @@ check_conn:'Check your connection and try again.',try_again:'Try again',loc_off_
 no_conn:'<b>No connections found.</b><br>Try a different time, or allow a longer walk or more changes in Settings.',earlier:'Earlier departures',later:'Later departures',fastest:'Fastest',fewest:'Fewest changes',walk_all:'Walk all the way',no_wait:'no waiting',cap_left:'left',cap_leave:'leave',cap_dep:'departs',
 walk_to:'Walk {n} min to ',from_:'From ',stand:'platform {s}',arrive_l:'arrive',chg1:'{n} change',chg5:'{n} changes',last_left:'Last one left at {t}',same_way:'Same way also at {l}',
 leaving_near:'Leaving near you',near_from:'Near you from {t}',loc_off_near:'<b>Location is off.</b> Allow location to see departures around you, or type a destination above.',err_stops:'Couldn’t load nearby stops.',no_stops:'<b>No stops within a {n}-minute walk.</b><br>Try a longer walk in Settings.',min_walk:'{n} min walk',show_earlier:'\u25b4 Show earlier',hide_earlier:'\u25be Hide earlier',show_later:'\u25be Show later',hide_later:'\u25b4 Show fewer',no_deps:'No departures around this time.',
-map_fail:'Map couldn’t load.',live_around:'Live around you',reach:'Where can I get?',hike:'Go for a hike',hike_t:'Hike',hike_head:'Walk from here',hike_loop:'Loop',hike_one:'One way',hike_again:'Another route',hike_go:'Plan the way to the start',hike_note:'Follows marked trails where there are any. Times are the Mapy.com walking estimate. Tap the map to move the start.',hike_res:'{t} \u00b7 {d} km',hike_start:'Hike start',hike_wait:'Planning\u2026',hike_none:'No walking route found from here',hike_fail:'Couldn\u2019t plan the hike',hike_busy:'Busy right now, try again in a minute',hike_off:'Hikes are switched off for now',reach_t:'Where you can get',reach_head:'Reachable within {n} min',reach_note:'By public transport and walking, leaving {t}. Tap the map to move the start.',reach_here:'My location',reach_busy:'Busy right now, try again in a minute',reach_fail:'Couldn\u2019t load the reach map',reach_off:'The reach map is switched off for now',reach_wait:'Working it out\u2026',reach_none:'Nothing runs from here around that time',live_na:'Live vehicles are shown in Brno, South Moravia and Prague. Routes and departures work everywhere.',connecting:'Connecting to live vehicles…',veh1:'<b>{n}</b> vehicle moving {w}',veh5:'<b>{n}</b> vehicles moving {w}',around_you:'around you',around_x:'around {x}',radius_note:'Within a {n}-minute walk ({d}). Change it in Settings.',loc_off_brno:' Location is off, showing Brno centre.',
+map_fail:'Map couldn’t load.',live_around:'Live around you',reach:'Where can I get?',hike:'Hikes there',hike_t:'Hike',hike_head:'Walks from {x}',hike_back:'Back to {x}',hike_routes:'Routes to {x}',hike_loop:'Loop',hike_one:'One way',hike_again:'Another route',hike_go:'Plan the way to the start',hike_note:'Follows marked trails where there are any. Times are the Mapy.com walking estimate. Tap the map to move the start.',hike_res:'{t} \u00b7 {d} km',hike_start:'Hike start',hike_wait:'Planning\u2026',hike_none:'No walking route found from here',hike_fail:'Couldn\u2019t plan the hike',hike_busy:'Busy right now, try again in a minute',hike_off:'Hikes are switched off for now',reach_t:'Where you can get',reach_head:'Reachable within {n} min',reach_note:'By public transport and walking, leaving {t}. Tap the map to move the start.',reach_here:'My location',reach_busy:'Busy right now, try again in a minute',reach_fail:'Couldn\u2019t load the reach map',reach_off:'The reach map is switched off for now',reach_wait:'Working it out\u2026',reach_none:'Nothing runs from here around that time',live_na:'Live vehicles are shown in Brno, South Moravia and Prague. Routes and departures work everywhere.',connecting:'Connecting to live vehicles…',veh1:'<b>{n}</b> vehicle moving {w}',veh5:'<b>{n}</b> vehicles moving {w}',around_you:'around you',around_x:'around {x}',radius_note:'Within a {n}-minute walk ({d}). Change it in Settings.',loc_off_brno:' Location is off, showing Brno centre.',
 away:'{d} away',late:'+{n} min late',on_time:'on time',show:'Show',nothing_circle:'Nothing moving inside the circle right now. Try a longer walk in Settings.',toward:'Toward {h}',get_off:'get off at',stop1:'{n} stop',stop5:'{n} stops',arrive:'Arrive',near_btn:'What’s near {x}?',near_pop:'Popular',near_coffee:'Coffee',near_food:'Food',near_drinks:'Drinks',near_shop:'Groceries',near_search:'Search near {x}',near_go:'Search',near_none:'Nothing found within {d}.',near_err:'Couldn’t load places.',near_route:'Go here',near_src:'Places from Foursquare',addr_hint:'Press and hold to copy.',addr_copied:'Address copied',addr_fail:'Couldn’t copy the address',near_call:'Call',near_web:'Website',go_dest:'Make it my destination',go_dest_s:'Instead of {x}',go_via:'Stop here on the way',go_via_s:'Then {n} min walk to {x}',go_walk:'Walk there after getting off',go_walk_s:'{n} min walk from {s}',after_note:'Stop on the way: {x}, then {n} min walk to {y}.',after_go:'Continue to {y}',after_x:'Cancel the stop on the way',map_full:'Full-screen map',map_exit:'Exit full screen',walking_route:'Walking route',
 departs_in:'Departs in {n} min',departing_now:'Departing now',on_board:'On board',arriving_s:'Arriving in {n} s',left_ago:'Left {n} min ago',from_x:'from {x}',their_is:'Their {b} is <b>{d}</b> from {x}',your_is:'Your {b} is <b>{d}</b> from {x}',is_from:'{b} is <b>{d}</b> from {x}',no_train_live:'Live position isn’t available for trains yet',looking_for:'Looking for {b} on its way to you…',
 link_copied:'Link copied. Paste it into a message.',share_fail:'Couldn’t share from this browser.',no_favs:'No favourites to share yet.',favs_title:'WATcz-App favourites',favs_text:'My {n} WATcz-App favourites. Tap to add them:',my_route:'My route:',
@@ -438,7 +438,7 @@ check_conn:'Zkontrolujte připojení a zkuste to znovu.',try_again:'Zkusit znovu
 no_conn:'<b>Žádné spojení.</b><br>Zkuste jiný čas, nebo v Nastavení povolte delší chůzi či víc přestupů.',earlier:'Dřívější odjezdy',later:'Pozdější odjezdy',fastest:'Nejrychlejší',fewest:'Nejméně přestupů',walk_all:'Celou cestu pěšky',no_wait:'bez čekání',cap_left:'odjelo',cap_leave:'vyrazit',cap_dep:'odjezd',
 walk_to:'{n} min pěšky na ',from_:'Z ',stand:'nástupiště {s}',arrive_l:'příjezd',chg1:'{n} přestup',chg2:'{n} přestupy',chg5:'{n} přestupů',last_left:'Poslední odjel v {t}',same_way:'Stejnou cestou také v {l}',
 leaving_near:'Odjezdy kolem vás',near_from:'Kolem vás od {t}',loc_off_near:'<b>Poloha je vypnutá.</b> Povolte polohu a uvidíte odjezdy kolem sebe, nebo nahoře zadejte cíl.',err_stops:'Okolní zastávky se nepodařilo načíst.',no_stops:'<b>Do {n} min chůze není žádná zastávka.</b><br>Zkuste v Nastavení delší chůzi.',min_walk:'{n} min pěšky',show_earlier:'\u25b4 Dřívější odjezdy',hide_earlier:'\u25be Skrýt dřívější',show_later:'\u25be Pozdější odjezdy',hide_later:'\u25b4 Méně',no_deps:'V tuto dobu nic neodjíždí.',
-map_fail:'Mapu se nepodařilo načíst.',live_around:'\u017div\u011b kolem v\u00e1s',reach:'Kam se dostanu?',hike:'Vyrazit na t\u016fru',hike_t:'T\u00fara',hike_head:'P\u011b\u0161ky odsud',hike_loop:'Okruh',hike_one:'Jedn\u00edm sm\u011brem',hike_again:'Jin\u00e1 trasa',hike_go:'Napl\u00e1novat cestu na start',hike_note:'Vede po zna\u010den\u00fdch stezk\u00e1ch, kde jsou. \u010casy jsou odhad ch\u016fze z Mapy.com. Klepnut\u00edm na mapu p\u0159esunete start.',hike_res:'{t} \u00b7 {d} km',hike_start:'Start t\u00fary',hike_wait:'Pl\u00e1nuji\u2026',hike_none:'Odsud se p\u011b\u0161\u00ed trasu nena\u0161lo',hike_fail:'T\u00farut se nepoda\u0159ilo napl\u00e1novat',hike_busy:'Pr\u00e1v\u011b je vyt\u00ed\u017eeno, zkuste to za minutu',hike_off:'T\u00fary jsou zat\u00edm vypnut\u00e9',reach_t:'Kam se dostanete',reach_head:'Dosa\u017eiteln\u00e9 do {n} min',reach_note:'Ve\u0159ejnou dopravou a ch\u016fz\u00ed, odjezd {t}. Klepnut\u00edm na mapu p\u0159esunete start.',reach_here:'Moje poloha',reach_busy:'Pr\u00e1v\u011b je vyt\u00ed\u017eeno, zkuste to za minutu',reach_fail:'Mapu dosahu se nepoda\u0159ilo na\u010d\u00edst',reach_off:'Mapa dosahu je zat\u00edm vypnut\u00e1',reach_wait:'Po\u010d\u00edt\u00e1m\u2026',reach_none:'Odsud v tu dobu nic nejede',live_na:'Živé polohy vozidel jsou k dispozici v Brně, na jižní Moravě a v Praze. Spojení a odjezdy fungují všude.',connecting:'Připojuji živá vozidla…',veh1:'<b>{n}</b> vozidlo v pohybu {w}',veh2:'<b>{n}</b> vozidla v pohybu {w}',veh5:'<b>{n}</b> vozidel v pohybu {w}',around_you:'kolem vás',around_x:'kolem místa {x}',radius_note:'Do {n} min chůze ({d}). Změníte v Nastavení.',loc_off_brno:' Poloha je vypnutá, ukazuji centrum Brna.',
+map_fail:'Mapu se nepodařilo načíst.',live_around:'\u017div\u011b kolem v\u00e1s',reach:'Kam se dostanu?',hike:'T\u00fary v okol\u00ed',hike_t:'T\u00fara',hike_head:'P\u011b\u0161ky z m\u00edsta {x}',hike_back:'Zp\u011bt: {x}',hike_routes:'Spoje do c\u00edle {x}',hike_loop:'Okruh',hike_one:'Jedn\u00edm sm\u011brem',hike_again:'Jin\u00e1 trasa',hike_go:'Napl\u00e1novat cestu na start',hike_note:'Vede po zna\u010den\u00fdch stezk\u00e1ch, kde jsou. \u010casy jsou odhad ch\u016fze z Mapy.com. Klepnut\u00edm na mapu p\u0159esunete start.',hike_res:'{t} \u00b7 {d} km',hike_start:'Start t\u00fary',hike_wait:'Pl\u00e1nuji\u2026',hike_none:'Odsud se p\u011b\u0161\u00ed trasu nena\u0161lo',hike_fail:'T\u00farut se nepoda\u0159ilo napl\u00e1novat',hike_busy:'Pr\u00e1v\u011b je vyt\u00ed\u017eeno, zkuste to za minutu',hike_off:'T\u00fary jsou zat\u00edm vypnut\u00e9',reach_t:'Kam se dostanete',reach_head:'Dosa\u017eiteln\u00e9 do {n} min',reach_note:'Ve\u0159ejnou dopravou a ch\u016fz\u00ed, odjezd {t}. Klepnut\u00edm na mapu p\u0159esunete start.',reach_here:'Moje poloha',reach_busy:'Pr\u00e1v\u011b je vyt\u00ed\u017eeno, zkuste to za minutu',reach_fail:'Mapu dosahu se nepoda\u0159ilo na\u010d\u00edst',reach_off:'Mapa dosahu je zat\u00edm vypnut\u00e1',reach_wait:'Po\u010d\u00edt\u00e1m\u2026',reach_none:'Odsud v tu dobu nic nejede',live_na:'Živé polohy vozidel jsou k dispozici v Brně, na jižní Moravě a v Praze. Spojení a odjezdy fungují všude.',connecting:'Připojuji živá vozidla…',veh1:'<b>{n}</b> vozidlo v pohybu {w}',veh2:'<b>{n}</b> vozidla v pohybu {w}',veh5:'<b>{n}</b> vozidel v pohybu {w}',around_you:'kolem vás',around_x:'kolem místa {x}',radius_note:'Do {n} min chůze ({d}). Změníte v Nastavení.',loc_off_brno:' Poloha je vypnutá, ukazuji centrum Brna.',
 away:'{d} daleko',late:'zpoždění +{n} min',on_time:'včas',show:'Ukázat',nothing_circle:'V kruhu se teď nic nepohybuje. Zkuste v Nastavení delší chůzi.',toward:'Směr {h}',get_off:'vystupte na',stop1:'{n} zastávka',stop2:'{n} zastávky',stop5:'{n} zastávek',arrive:'Příjezd',near_btn:'Co je poblíž: {x}',near_pop:'Oblíbené',near_coffee:'Káva',near_food:'Jídlo',near_drinks:'Pití',near_shop:'Potraviny',near_search:'Hledat poblíž: {x}',near_go:'Hledat',near_none:'Do {d} nic nenalezeno.',near_err:'Místa se nepodařilo načíst.',near_route:'Jet sem',near_src:'Místa z Foursquare',addr_hint:'Podržením zkopírujete.',addr_copied:'Adresa zkopírována',addr_fail:'Adresu se nepodařilo zkopírovat',near_call:'Zavolat',near_web:'Web',go_dest:'Nastavit jako cíl',go_dest_s:'Místo cíle {x}',go_via:'Zastavit se tu po cestě',go_via_s:'Potom {n} min pěšky: {x}',go_walk:'Dojít sem po vystoupení',go_walk_s:'{n} min pěšky ze zastávky {s}',after_note:'Zastávka po cestě: {x}, potom {n} min pěšky: {y}.',after_go:'Pokračovat: {y}',after_x:'Zrušit zastávku po cestě',map_full:'Mapa na celou obrazovku',map_exit:'Zavřít mapu na celou obrazovku',walking_route:'Pěší trasa',
 departs_in:'Odjezd za {n} min',departing_now:'Právě odjíždí',on_board:'Ve voze',arriving_s:'Přijede za {n} s',left_ago:'Odjel před {n} min',from_x:'z {x}',their_is:'Jejich {b} je <b>{d}</b> od {x}',your_is:'Váš {b} je <b>{d}</b> od {x}',is_from:'{b} je <b>{d}</b> od {x}',no_train_live:'Živá poloha vlaků zatím není k dispozici',looking_for:'Hledám {b} na cestě k vám…',
 link_copied:'Odkaz zkopírován. Vložte ho do zprávy.',share_fail:'Z tohoto prohlížeče nejde sdílet.',no_favs:'Zatím nemáte žádná oblíbená místa.',favs_title:'Oblíbená místa WATcz-App',favs_text:'Moje oblíbená místa ve WATcz-App ({n}). Klepněte a přidejte si je:',my_route:'Moje trasa:',
@@ -797,7 +797,7 @@ function setTo(p){
   if(p)track('destination',{source:p.label===tr('home')?'home':p.label===tr('work')?'work':p.label?'favourite':'search'});
   S.to=p;$('#toIn').value=p?(p.label||p.name):'';$('#toX').hidden=!p;
   if(p&&!p.label){store.recents=[{name:p.name,sub:p.sub,lat:p.lat,lon:p.lon,...(p.k==='place'?{k:'place'}:{})}].concat(store.recents.filter(r=>r.name!==p.name)).slice(0,6);save()}
-  S.dInfo=null;loadDestInfo(p);
+  S.dInfo=null;loadDestInfo(p);paintReachBtn();
   chips();refresh();
 }
 /* a place you search for (a café, a shop…): look up its phone and website so the results can show a card */
@@ -1279,7 +1279,7 @@ function placesOn(){
     .catch(()=>{setTimeout(()=>{placesSt=null},60000);return false}));   /* a network blip: ask again in a minute */
 }
 /* ---- reach map (TravelTime, through the relay): where you can get in 15-60 minutes ---- */
-function paintReachBtn(){const b=$('#reachBtn');if(b)b.hidden=!(PLACES_RELAY&&S.reachOk);const h=$('#hikeBtn');if(h)h.hidden=!(PLACES_RELAY&&S.hikeOk)}
+function paintReachBtn(){const b=$('#reachBtn');if(b)b.hidden=!(PLACES_RELAY&&S.reachOk);const h=$('#hikeBtn');if(h)h.hidden=!(PLACES_RELAY&&S.hikeOk&&S.to)}
 let RQ=0;
 function openReach(again){
   if(!again)track('reach-open');
@@ -1335,8 +1335,9 @@ let hikeTiles=null,hikeLogo=null,HQ=0;
 const HMINS=[30,60,120,180,240];
 function openHike(again){
   if(!again)track('hike-open');
-  const c=S.from||S.here||BRNO;
-  S.trip={reach:true,hike:true,legs:[],center:c,mins:S.hikeMins||60,loop:S.hikeLoop!==false,b:Math.random()*360,reopen:()=>openHike(true)};
+  const to=S.to;if(!to)return;
+  const c={lat:to.lat,lon:to.lon};
+  S.trip={reach:true,hike:true,to,name:to.label||to.name,legs:[],center:c,mins:S.hikeMins||60,loop:S.hikeLoop!==false,b:Math.random()*360,reopen:()=>openHike(true)};
   $('#tripT').textContent=tr('hike_t');$('#shareTrip').hidden=true;$('#trip').hidden=false;
   if(!again)history.pushState({trip:1},'');
   ensureMap();
@@ -1354,9 +1355,9 @@ function openHike(again){
 async function loadHike(){
   const t=S.trip;if(!t||!t.hike)return;
   const my=++HQ,c=t.center;
-  const head=`<div class="l1"><span>${tr('hike_head')}</span></div>`;
+  const head=`<div class="l1"><span>${tr('hike_head',{x:esc(t.name)})}</span></div>`;
   const ctl=`<div class="rch"><button data-hm="loop" aria-pressed="${t.loop}">${tr('hike_loop')}</button><button data-hm="one" aria-pressed="${!t.loop}">${tr('hike_one')}</button></div>`
-    +`<div class="rch">${HMINS.map(m=>`<button data-hd="${m}" aria-pressed="${m===t.mins}">${dur(m)}</button>`).join('')}${S.here&&dist(c,S.here)>150?`<button data-hd="here">${tr('reach_here')}</button>`:''}</div>`;
+    +`<div class="rch">${HMINS.map(m=>`<button data-hd="${m}" aria-pressed="${m===t.mins}">${dur(m)}</button>`).join('')}${dist(c,t.to)>150?`<button data-hd="dest">${tr('hike_back',{x:esc(t.name)})}</button>`:''}</div>`;
   const note=m=>`<div class="l2">${m}</div>`;
   $('#live').innerHTML=head+ctl+note(tr('hike_wait'));
   routeLayer.clearLayers();
@@ -1377,16 +1378,16 @@ async function loadHike(){
   if(!t.loop){const e=d.line[d.line.length-1];L.circleMarker(e,{radius:8,color:'#fff',weight:3,fillColor:'#d6001c',fillOpacity:1}).addTo(routeLayer)}
   if(t.fit){t.fit=false;map.fitBounds(d.line,{padding:[24,24],maxZoom:16})}
   const res=`<div class="hkres">${tr('hike_res',{t:dur(Math.round(d.sec/60)),d:(d.m/1000).toLocaleString('cs-CZ',{maximumFractionDigits:1})})}</div>`;
-  const acts=`<div class="rch"><button class="hkr" data-hk="again">${tr('hike_again')}</button><button class="hkr alt" data-hk="go">${tr('hike_go')}</button></div>`;
+  const acts=`<div class="rch"><button class="hkr" data-hk="again">${tr('hike_again')}</button><button class="hkr alt" data-hk="go">${dist(c,t.to)>150?tr('hike_go'):tr('hike_routes',{x:esc(t.name)})}</button></div>`;
   $('#live').innerHTML=head+ctl+res+acts+note(tr('hike_note'));
 }
 $('#live').addEventListener('click',e=>{
   const t=S.trip;if(!t||!t.hike)return;
   const m=e.target.closest('[data-hm]'),d=e.target.closest('[data-hd]'),k=e.target.closest('[data-hk]');
   if(m){t.loop=m.dataset.hm==='loop';S.hikeLoop=t.loop;track('hike-mode',{loop:t.loop});t.fit=true;loadHike()}
-  else if(d){if(d.dataset.hd==='here'){t.center={lat:S.here.lat,lon:S.here.lon}}else{t.mins=+d.dataset.hd;S.hikeMins=t.mins;track('hike-mins',{n:t.mins})}t.fit=true;loadHike()}
+  else if(d){if(d.dataset.hd==='dest'){t.center={lat:t.to.lat,lon:t.to.lon}}else{t.mins=+d.dataset.hd;S.hikeMins=t.mins;track('hike-mins',{n:t.mins})}t.fit=true;loadHike()}
   else if(k&&k.dataset.hk==='again'){t.b=(t.b+70+Math.random()*220)%360;t.fit=true;track('hike-again');loadHike()}
-  else if(k&&k.dataset.hk==='go'){track('hike-go');S.goTo={name:tr('hike_start'),lat:t.center.lat,lon:t.center.lon,k:'place'};S.goAfter=null;history.back()}
+  else if(k&&k.dataset.hk==='go'){track('hike-go');if(dist(t.center,t.to)>150)S.goTo={name:tr('hike_start'),lat:t.center.lat,lon:t.center.lon,k:'place'},S.goAfter=null;history.back()}
 });
 $('#hikeBtn').onclick=()=>openHike();
 
@@ -1955,6 +1956,7 @@ $('#fbSend').onclick=async()=>{
 /* ---------- changelog ---------- */
 const CHANGES={
 en:[
+ {v:'0.17-beta.2',n:['Beta: hikes now belong to your destination. Pick where you\u2019re going, then tap \u201cHikes there\u201d for loops and one-way walks starting from that place']},
  {v:'0.17-beta.1',n:['Beta: a \u201cGo for a hike\u201d button. Pick a loop or a one-way walk of 30 minutes up to 4 hours from where you are (or tap the map to start elsewhere). It follows marked trails on the Mapy.com outdoor map. Tap \u201cAnother route\u201d for a different one, or \u201cPlan the way to the start\u201d for the bus or tram there']},
  {v:'0.16-beta.1',n:['Beta: a \u201cWhere can I get?\u201d button next to the time button. It shades the map with everywhere you can reach by public transport and walking in 15, 30, 45 or 60 minutes. Tap the map to move the start']},
  {v:'0.15',n:['Live vehicles in Prague: trams, buses, metro and trains move on the map with their direction and delay, and tapping one shows its stops. Outside Brno and Prague, Live now says where it is available'],f:['The Brno live feed is no longer opened in other regions, which saves mobile data']},
@@ -2002,6 +2004,7 @@ en:[
   f:['Stop names always stay in Czech, to match the signs and displays','\u201cStand\u201d is now \u201cPlatform\u201d']}
 ],
 cs:[
+ {v:'0.17-beta.2',n:['Beta: t\u00fary te\u010f pat\u0159\u00ed k c\u00edli. Vyberte, kam jedete, a klepn\u011bte na \u201eT\u00fary v okol\u00ed\u201c: okruhy i trasy jedn\u00edm sm\u011brem z toho m\u00edsta']},
  {v:'0.17-beta.1',n:['Beta: tla\u010d\u00edtko \u201eVyrazit na t\u016fru\u201c. Vyberte okruh nebo trasu jedn\u00edm sm\u011brem od 30 minut do 4 hodin odkud jste (nebo klepn\u011bte na mapu a za\u010dn\u011bte jinde). Vede po zna\u010den\u00fdch stezk\u00e1ch na turistick\u00e9 map\u011b Mapy.com. \u201eJin\u00e1 trasa\u201c vyp\u00ed\u0161e dal\u0161\u00ed, \u201eNapl\u00e1novat cestu na start\u201c najde spoj tam']},
  {v:'0.16-beta.1',n:['Beta: tla\u010d\u00edtko \u201eKam se dostanu?\u201c vedle tla\u010d\u00edtka \u010dasu. Na map\u011b vybarv\u00ed m\u00edsta, kam se dostanete ve\u0159ejnou dopravou a ch\u016fz\u00ed za 15, 30, 45 nebo 60 minut. Klepnut\u00edm na mapu p\u0159esunete start']},
  {v:'0.15',n:['\u017div\u00e9 polohy v Praze: tramvaje, autobusy, metro a vlaky se pohybuj\u00ed po map\u011b se sm\u011brem a zpo\u017ed\u011bn\u00edm, po klepnut\u00ed uvid\u00edte jejich zast\u00e1vky. Mimo Brno a Prahu \u017div\u011b nyn\u00ed \u0159ekne, kde je k dispozici'],f:['\u017div\u00e1 data z Brna se u\u017e v jin\u00fdch regionech nestahuj\u00ed, \u0161et\u0159\u00ed to mobiln\u00ed data']},
