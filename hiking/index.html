@@ -292,7 +292,7 @@ h2{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 8px;text-trans
 <main class="wrap" id="home">
   <section class="plan">
     <div class="field from"><span class="dot"></span><input id="fromIn" data-ip="from_ph" data-ia="from" autocomplete="off"><button class="x" id="fromX" data-ia="use_loc" hidden>×</button><ul class="suggest" id="fromList" hidden></ul></div>
-    <div class="field"><span class="dot to"></span><input id="toIn" data-ip="to_ph" data-ia="to_ph" autocomplete="off"><button class="x" id="toX" data-ia="clear_to" hidden>×</button><ul class="suggest" id="toList" hidden></ul></div>
+    <div class="field"><span class="dot to"></span><input id="toIn" data-ip="to_ph" data-ia="to_ph" autocomplete="off"><button class="x" id="swapBtn" data-ia="swap" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg></button><button class="x" id="toX" data-ia="clear_to" hidden>×</button><ul class="suggest" id="toList" hidden></ul></div>
     <div class="chips" id="chips"></div>
     <div class="opts">
       <button class="when" id="whenBtn"></button>
@@ -388,7 +388,7 @@ const UMAMI_ID='c4ae5b1a-9d0d-4188-8879-0bdffba30498';
 /* Places near your destination: address of the places relay (Cloudflare Worker in the relay folder,
    which holds the Foursquare key). Empty = the "What's near" section is hidden. */
 const PLACES_RELAY='https://watcz-places.watcz.workers.dev';
-const APP_VERSION='0.17-beta.2';
+const APP_VERSION='0.17-beta.4';
 /* The welcome popup shows once per device for each new version. */
 const WELCOME_ID=APP_VERSION;
 const API='https://api.transitous.org/api';
@@ -415,7 +415,7 @@ const modeOn=k=>store.modes[k]!==false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
 /* ---------- languages ---------- */
 const L10N={
-en:{live:'Live',live_aria:'Live vehicles around you',settings:'Settings',from:'From',from_ph:'From: my location',my_loc:'My location',chips_start:'Start from:',chips_cancel:'Pick the destination instead',use_loc:'Use my location',to_ph:'Where to?',clear_to:'Clear destination',walk_upto:'Walk up to',now:'Now',leave_at:'Leave at',arrive_by:'Arrive by',date_time:'Date and time',back:'Back',share_trip:'Share this trip',
+en:{live:'Live',live_aria:'Live vehicles around you',settings:'Settings',from:'From',from_ph:'From: my location',swap:'Swap start and destination',my_loc:'My location',chips_start:'Start from:',chips_cancel:'Pick the destination instead',use_loc:'Use my location',to_ph:'Where to?',clear_to:'Clear destination',walk_upto:'Walk up to',now:'Now',leave_at:'Leave at',arrive_by:'Arrive by',date_time:'Date and time',back:'Back',share_trip:'Share this trip',
 home:'Home',work:'Work',search_ph:'Search a stop or address',other_favs:'Other favourites',sec_places:'Places',pace:'Walking pace',pace_normal:'Normal',pace_slow:'Slow',pace_slower:'Very slow',pace_hint:'Slower settings allow more time to walk and to change.',use_modes:'Travel by',m_tram:'Trams',m_bus:'Buses',m_trolley:'Trolleybuses',m_train:'Trains',delays:'Delays',max_chg:'Most changes',chg_any:'Any',chg_none:'Direct',delay_add:'Add to time',delay_show:'Timetable time',delay_hint:'The delay is always shown, e.g. +3 min. It is blank when there is no live information.',min_short:'min',sec_about:'About',fav_place_ph:'Add a stop or address',fav_place:'Favourite place',fav_hint:'Tap a name to rename it. Typing it in the From or Where to? box finds it first.',share_all:'Share all favourites',clr_rec:'Clear recent trips',cleared:'Cleared',done:'Done',
 note:'Routes and stops: Transitous (open data for IDS JMK, DPMB and ČD). Live vehicles: KORDIS JMK. Everything you save stays on this device.',cancel:'Cancel',add:'Add',feedback:'Send feedback',
 min_ago:'{n} min ago',sec_ago:'{n} s ago',left_x:'left {x}',now_cd:'Now',searching:'Searching…',no_match:'No matches. Try a stop name or street.',set_home:'+ Set Home',leave_now:'Leave now',leave_t:'Leave {t}',arrive_t:'Arrive by {t}',
@@ -430,7 +430,7 @@ link_copied:'Link copied. Paste it into a message.',share_fail:'Couldn’t share
 trip_text:'I’m taking {c}: leaving {f} at {t}, arriving {a} at {e}. Follow my tram live:',trip_text2:'I’m catching {c} from {f} at {t}. Follow it live:',my_trip:'My trip',bad_link:'That link looks broken.',add_n:'Add {n} favourites?',add_one:'Add this favourite?',shared_sfx:' (shared)',favs_added:'Favourites added',fav_added:'Favourite added',shared_trip:'Shared trip',to_x:' to {x}',trip_done:'This trip has already finished.',
 saved:'Saved: {x}',not_set:'Not set',rename_fav:'Rename favourite',share_x:'Share {x}',remove_x:'Remove {x}',fav_share_title:'{x} in WATcz-App',fav_share_text:'{x}: {n}. Tap to add it to your WATcz-App favourites:',
 fb_title:'Send feedback',fb_ph:'What works, what’s broken, what’s missing?',fb_reply_ph:'Your email, if you’d like a reply (optional)',fb_info:'Include device info',fb_what:'Device info is the app version, device model, browser, screen size, language and time zone. Never your location or favourites.',fb_send:'Send',fb_sending:'Sending…',fb_thanks:'Thanks! Your feedback was sent.',fb_fail:'Couldn’t send. Check your connection and try again.',fb_empty:'Write a few words first.',fb_off:'Feedback isn’t set up yet.',w_title:'Thanks for being a guinea pig!',w_body:'Please give me feedback, both good and bad are welcomed!',w_how:'Any time: tap ⚙ Settings (top right), then Send feedback.',w_link:'Send feedback now',w_ver:'You\u2019re now on version {v}.',whats_new:'What\u2019s new',ver_new:'Version {v}',sec_new:'New',sec_fix:'Fixed',destination:'Destination',start_pt:'Start',veh_loading:'Finding this vehicle’s route…',veh_fail:'Couldn’t match this vehicle to a timetable. It may be off its usual route or not in service.',veh_gone:'Lost the live signal for this vehicle.',veh_at:'At {x}',veh_between:'Between {a} and {b}',veh_next:'next stop {x} at {t}',veh_end:'At the last stop',veh_unknown:'Position on the route is unknown',now_here:'Now',tram_stops:'All stops of this vehicle',grp_stops:'Stops',grp_places:'Towns and places',grp_addr:'Streets and addresses',grp_far:'Further away',k_stop:'Stop',k_station:'Station',k_town:'Town',k_place:'Place',k_street:'Street',k_address:'Address',trip_to:'To {x}',stats_lbl:'Share anonymous usage stats',stats_what:'Helps improve the app: which features get used, and the type of device and browser. Never your location, places or favourites.',tap_veh:' Tap a vehicle to see its stops.'},
-cs:{live:'Živě',live_aria:'Živá vozidla kolem vás',settings:'Nastavení',from:'Odkud',from_ph:'Odkud: moje poloha',my_loc:'Moje poloha',chips_start:'Odkud:',chips_cancel:'Vybrat místo cíle',use_loc:'Použít moji polohu',to_ph:'Kam?',clear_to:'Smazat cíl',walk_upto:'Pěšky max.',now:'Teď',leave_at:'Odjezd v',arrive_by:'Příjezd do',date_time:'Datum a čas',back:'Zpět',share_trip:'Sdílet cestu',
+cs:{live:'Živě',live_aria:'Živá vozidla kolem vás',settings:'Nastavení',from:'Odkud',from_ph:'Odkud: moje poloha',swap:'Prohodit start a c\u00edl',my_loc:'Moje poloha',chips_start:'Odkud:',chips_cancel:'Vybrat místo cíle',use_loc:'Použít moji polohu',to_ph:'Kam?',clear_to:'Smazat cíl',walk_upto:'Pěšky max.',now:'Teď',leave_at:'Odjezd v',arrive_by:'Příjezd do',date_time:'Datum a čas',back:'Zpět',share_trip:'Sdílet cestu',
 home:'Domov',work:'Práce',search_ph:'Hledat zastávku nebo adresu',other_favs:'Další oblíbená místa',sec_places:'Místa',pace:'Rychlost chůze',pace_normal:'Běžná',pace_slow:'Pomalá',pace_slower:'Velmi pomalá',pace_hint:'Pomalejší volba nechá víc času na chůzi i na přestup.',use_modes:'Čím jet',m_tram:'Tramvaje',m_bus:'Autobusy',m_trolley:'Trolejbusy',m_train:'Vlaky',delays:'Zpoždění',max_chg:'Nejvíc přestupů',chg_any:'Libovolně',chg_none:'Přímé',delay_add:'Přičíst k času',delay_show:'Čas z řádu',delay_hint:'Zpoždění se vždy zobrazí, např. +3 min. Bez živých údajů zůstane prázdné.',min_short:'min',sec_about:'O aplikaci',fav_place_ph:'Přidat zastávku nebo adresu',fav_place:'Oblíbené místo',fav_hint:'Klepnutím na název ho přejmenujete. Když ho napíšete do pole Odkud nebo Kam?, najde se jako první.',share_all:'Sdílet všechna oblíbená místa',clr_rec:'Smazat nedávné cesty',cleared:'Smazáno',done:'Hotovo',
 note:'Trasy a zastávky: Transitous (otevřená data IDS JMK, DPMB a ČD). Živá vozidla: KORDIS JMK. Vše, co uložíte, zůstává v tomto zařízení.',cancel:'Zrušit',add:'Přidat',feedback:'Poslat zpětnou vazbu',
 min_ago:'před {n} min',sec_ago:'před {n} s',left_x:'odjel {x}',now_cd:'Teď',searching:'Hledám…',no_match:'Nic nenalezeno. Zkuste název zastávky nebo ulice.',set_home:'+ Nastavit domov',leave_now:'Jet teď',leave_t:'Odjezd {t}',arrive_t:'Příjezd do {t}',
@@ -822,6 +822,18 @@ function destCard(){
   return `<div class="dcard"><b>${esc(S.to.label||S.to.name)}</b>${i.addr?addrLine('small',i.addr):''}<div class="pbtns">${tel?`<a class="pbtn" href="tel:${esc(tel)}">${tr('near_call')}</a>`:''}${i.web?`<a class="pbtn" href="${esc(i.web)}" target="_blank" rel="noopener noreferrer">${tr('near_web')}</a>`:''}</div></div>`;
 }
 function setFrom(p){if(p&&p.name===HERE_TAG)p=null;S.from=p;$('#fromIn').value=p?(p.label||p.name):'';$('#fromX').hidden=!p;S.chipFor='to';chips();refresh()}
+/* swap start and destination; "my location" stands in for an empty start */
+function swapPlaces(){
+  const a=S.from,b=S.to;if(!a&&!b)return;
+  const me=S.here?{name:tr('my_loc'),sub:'',lat:S.here.lat,lon:S.here.lon,mine:true}:null;
+  const nf=b&&b.mine?null:b,nt=a||(b&&b.mine?null:me);
+  track('swap');
+  S.after=null;S.dInfo=null;S.from=nf;S.to=nt;
+  $('#fromIn').value=nf?(nf.label||nf.name):'';$('#fromX').hidden=!nf;
+  $('#toIn').value=nt?(nt.label||nt.name):'';$('#toX').hidden=!nt;
+  S.chipFor='to';loadDestInfo(nt);paintReachBtn();chips();refresh();
+}
+$('#swapBtn').onclick=swapPlaces;
 autocomplete($('#toIn'),$('#toList'),setTo);
 autocomplete($('#fromIn'),$('#fromList'),setFrom,true,()=>[]);   /* tapping the box just selects its text; the chips below then pick the start */
 $('#toX').onclick=()=>setTo(null);
@@ -840,6 +852,7 @@ function chips(){
   store.favs.forEach((x,i)=>c.push(`<button class="chip" data-f="${i}">${esc(x.label)}</button>`));
   recentsOnly().slice(0,4).forEach((r,i)=>c.push(`<button class="chip ghost" data-r="${i}">${esc(r.name)}</button>`));
   $('#chips').innerHTML=c.join('');
+  $('#swapBtn').hidden=!(S.from||S.to);
 }
 $('#chips').onclick=e=>{
   const b=e.target.closest('.chip,.chiplbl');if(!b)return;
@@ -964,6 +977,9 @@ function renderPlan(){
     return [...left,g];
   }).filter(g=>S.showPast||S.when!=='now'||depReal(g.it)>=anchor())
     .sort((a,b)=>leaveReal(a.it)-leaveReal(b.it));
+  /* "Arrive by": the service returns the hour before the time, so start with the trips that get you there close to it
+     (up to 45 min early); "Earlier departures" brings back the rest */
+  if(S.when==='arrive'&&!S.showPast){const near=S.groups.filter(g=>+new Date(g.it.endTime)>=S.time-45*60000);if(near.length)S.groups=near}
   if(!S.groups.length&&!S.walkOnly){out.innerHTML=`<h2>${tr('ways')}</h2><div class="empty">${tr('no_conn')}</div>`;return}
   const up=S.groups.filter(g=>leaveReal(g.it)>=Date.now());
   const fastest=up.reduce((b,g)=>!b||new Date(g.it.endTime)<new Date(b.it.endTime)?g:b,null);
@@ -975,7 +991,7 @@ function renderPlan(){
     +(af?`<div class="after"><span>${tr('after_note',{x:`<b>${esc(S.to.label||S.to.name)}</b>`,n:walkMin(S.to,af),y:`<b>${esc(af.label||af.name)}</b>`})}</span><button type="button" id="afterGo">${tr('after_go',{y:esc(af.label||af.name)})}</button><button type="button" class="x" id="afterX" aria-label="${tr('after_x')}">×</button></div>`:'')
     +(S.prevCur?`<button class="pager" id="earlier">${tr('earlier')}</button>`:'')
     +S.groups.map((g,i)=>card(g,i,g===fastest?tr('fastest'):g===fewest?tr('fewest'):'')).join('')
-    +(S.nextCur?`<button class="pager" id="later">${tr('later')}</button>`:'')
+    +(S.nextCur&&S.when!=='arrive'?`<button class="pager" id="later">${tr('later')}</button>`:'')
     +(S.walkOnly?`<div class="card" style="cursor:default"><div class="lv"><span class="big">${Math.round(S.walkOnly.duration/60)}</span><span class="cap">min</span></div><div><div class="via"><b>${tr('walk_all')}</b></div><div class="meta">${km(S.walkOnly.legs.reduce((s,l)=>s+(l.distance||0),0))} · ${tr('no_wait')}</div></div></div>`:'');
   if(af){
     /* carry on from the stop on the way: start there, go to the old destination */
@@ -995,7 +1011,7 @@ function card(g,i,tag){
   const at=new Date(setOff?leaveReal(it):depReal(it)).toISOString();
   /* only a direct ride's arrival can safely move with the delay */
   const arrive=+new Date(it.endTime)+(ch?0:shownMs(f)-+new Date(f.startTime));
-  const more=g.more.slice(0,3).map(x=>hm(legsT(x)[0].startTime));
+  const more=g.more.slice(0,S.paged?12:3).map(x=>hm(legsT(x)[0].startTime));
   const last=g.past.at(-1);
   return `<button class="card${gone?' gone':''}" data-g="${i}">
     <div class="lv">${late?`<span class="big">${tr('now_cd')}</span>`:`<span class="big" data-row="${setOff?'leave':'card'}" data-t="${at}">${countdown(at)}</span>`}<span class="cap">${gone?tr('cap_left'):setOff?tr('cap_leave'):tr('cap_dep')}</span></div>
@@ -1956,6 +1972,8 @@ $('#fbSend').onclick=async()=>{
 /* ---------- changelog ---------- */
 const CHANGES={
 en:[
+ {v:'0.17-beta.4',f:['\u201cArrive by\u201d now starts with the trips that get you there close to your time (up to 45 minutes early) instead of ones that arrive much sooner; \u201cEarlier departures\u201d shows the rest, and \u201cLater departures\u201d is hidden because those would arrive too late']},
+ {v:'0.17-beta.3',n:['A swap button next to the destination switches start and destination'],f:['\u201cLater departures\u201d now shows the extra times under each route; before, the new trips were hidden behind \u201cSame way also at\u2026\u201d']},
  {v:'0.17-beta.2',n:['Beta: hikes now belong to your destination. Pick where you\u2019re going, then tap \u201cHikes there\u201d for loops and one-way walks starting from that place']},
  {v:'0.17-beta.1',n:['Beta: a \u201cGo for a hike\u201d button. Pick a loop or a one-way walk of 30 minutes up to 4 hours from where you are (or tap the map to start elsewhere). It follows marked trails on the Mapy.com outdoor map. Tap \u201cAnother route\u201d for a different one, or \u201cPlan the way to the start\u201d for the bus or tram there']},
  {v:'0.16-beta.1',n:['Beta: a \u201cWhere can I get?\u201d button next to the time button. It shades the map with everywhere you can reach by public transport and walking in 15, 30, 45 or 60 minutes. Tap the map to move the start']},
@@ -2004,6 +2022,8 @@ en:[
   f:['Stop names always stay in Czech, to match the signs and displays','\u201cStand\u201d is now \u201cPlatform\u201d']}
 ],
 cs:[
+ {v:'0.17-beta.4',f:['\u201ePř\u00edjezd do\u201c te\u010f za\u010d\u00edn\u00e1 spoji, kter\u00e9 doraz\u00ed kr\u00e1tce p\u0159ed va\u0161\u00edm \u010dasem (nejv\u00fd\u0161 45 minut p\u0159edem), ne spoji, kter\u00e9 doraz\u00ed mnohem d\u0159\u00edv. \u201eD\u0159\u00edv\u011bj\u0161\u00ed odjezdy\u201c uk\u00e1\u017e\u00ed zbytek a \u201ePozd\u011bj\u0161\u00ed odjezdy\u201c se skryj\u00ed, proto\u017ee by p\u0159ijely pozd\u011b']},
+ {v:'0.17-beta.3',n:['Tla\u010d\u00edtko pro prohozen\u00ed startu a c\u00edle vedle c\u00edle'],f:['\u201ePozd\u011bj\u0161\u00ed odjezdy\u201c te\u010f p\u0159id\u00e1 dal\u0161\u00ed \u010dasy pod ka\u017edou trasu; d\u0159\u00edv se nov\u00e9 spoje schovaly pod \u201eStejn\u00fdm sm\u011brem tak\u00e9 v\u2026\u201c']},
  {v:'0.17-beta.2',n:['Beta: t\u00fary te\u010f pat\u0159\u00ed k c\u00edli. Vyberte, kam jedete, a klepn\u011bte na \u201eT\u00fary v okol\u00ed\u201c: okruhy i trasy jedn\u00edm sm\u011brem z toho m\u00edsta']},
  {v:'0.17-beta.1',n:['Beta: tla\u010d\u00edtko \u201eVyrazit na t\u016fru\u201c. Vyberte okruh nebo trasu jedn\u00edm sm\u011brem od 30 minut do 4 hodin odkud jste (nebo klepn\u011bte na mapu a za\u010dn\u011bte jinde). Vede po zna\u010den\u00fdch stezk\u00e1ch na turistick\u00e9 map\u011b Mapy.com. \u201eJin\u00e1 trasa\u201c vyp\u00ed\u0161e dal\u0161\u00ed, \u201eNapl\u00e1novat cestu na start\u201c najde spoj tam']},
  {v:'0.16-beta.1',n:['Beta: tla\u010d\u00edtko \u201eKam se dostanu?\u201c vedle tla\u010d\u00edtka \u010dasu. Na map\u011b vybarv\u00ed m\u00edsta, kam se dostanete ve\u0159ejnou dopravou a ch\u016fz\u00ed za 15, 30, 45 nebo 60 minut. Klepnut\u00edm na mapu p\u0159esunete start']},
